@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Poster studio · Antialgorithm</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./poster-data.js" defer></script>
+  <script src="./engine.js" defer></script><script src="./compare.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="wordmark"><span class="mark" aria-hidden="true">✳</span> antialgorithm</div>
+      <span class="edition">Poster studio</span>
+    </div>
+  </header>
+  <main>
+    <form id="brief">
+      <div class="bar"><h1>Poster brief<span>.</span></h1>
+      <div class="examples"><small>Try</small><button type="button">Deep End</button><button type="button">Last Train</button><button type="button">Understory</button></div></div>
+      <div class="fields">
+      <label>Title<input required id="title" maxlength="28" value="Deep End"></label>
+      <label>Event<input required id="event" maxlength="42" value="Ambient music festival"></label>
+      <label>Venue or detail<input required id="place" maxlength="50" value="The drained municipal pool"></label>
+      <label>Date &amp; time<input id="date" maxlength="30" value="18 July / 9 PM"></label>
+      <button id="generate">Generate pair ↗</button></div>
+    </form>
+    <div class="mobile switch"><button aria-pressed="false">Without</button><button aria-pressed="true">With Antialgorithm</button></div>
+    <section class="comparison" aria-label="Festival poster comparison">
+      <article class="sheet baseline">
+        <header class="sheet-head">
+          <h2><span class="dot"></span> Without Antialgorithm</h2>
+          <button type="button" class="view" data-poster="without" aria-label="Enlarge poster without Antialgorithm" title="Enlarge poster"><span class="expand" aria-hidden="true"></span></button>
+        </header>
+        <div class="artboard">
+          <button class="poster" type="button" data-poster="without" aria-label="Preview first idea">
+            <img src="./without.svg" alt="Deep End festival poster with a purple night sky, neon waveform and concentric circles">
+            <span class="annotation baseline-marker" aria-hidden="true">1</span>
+          </button>
+        </div>
+        <div id="baseline-note" class="notes" hidden><span>1</span><p><strong>Start from the genre</strong> A neon waveform signals electronic music. The pool appears in the venue line.</p></div>
+      </article>
+      <article class="sheet guided">
+        <header class="sheet-head">
+          <h2><span class="dot"></span> With Antialgorithm</h2>
+          <button type="button" class="view" data-poster="with" aria-label="Enlarge poster with Antialgorithm" title="Enlarge poster"><span class="expand" aria-hidden="true"></span></button>
+        </header>
+        <div class="artboard">
+          <button class="poster" type="button" data-poster="with" aria-label="Preview alternative">
+            <img src="./with.svg" alt="Deep End festival poster with the title spelled in pale pool tiles beside depth markings and a drain">
+            <span class="annotation guided-marker" aria-hidden="true">2</span>
+          </button>
+        </div>
+        <div id="skill-note" class="notes" hidden><span>2</span><p><strong>Start from the venue</strong> Pool tiles spell the title. Depth markings lead the eye down to the drain.</p></div>
+      </article>
+    </section>
+  </main>
+
+  <dialog id="viewer" aria-labelledby="viewer-label">
+    <div class="viewer-body">
+      <header class="viewer-top">
+        <div id="viewer-label">Poster preview</div>
+        <button id="close-viewer" type="button" aria-label="Close preview">×</button>
+      </header>
+      <img id="viewer-image" alt="">
+      <footer class="viewer-actions">
+        <div class="switch" aria-label="Poster version">
+          <button id="show-without" type="button" aria-pressed="false">Without</button>
+          <button id="show-with" type="button" aria-pressed="false">With</button>
+        </div>
+        <a id="download" href="./with.svg" download="deep-end-with.svg">Save SVG <span aria-hidden="true">↓</span></a>
+      </footer>
+    </div>
+  </dialog>
+</body>
+</html>
