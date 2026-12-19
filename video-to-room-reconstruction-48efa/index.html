@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading Studio</title>
+<link rel="stylesheet" href="studio.css">
+<script defer src="assets/model.js"></script>
+<script defer src="assets/marks.js"></script>
+<script defer src="studio.js"></script>
+</head>
+<body>
+<header class="bar"><div class="bar-inner">
+  <div class="wordmark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 2 12 7v14l-12 7-12-7V9Zm0 0v14m12-7-12 7L4 9m12 7v14"/></svg><span>Room Studies</span></div>
+  <a class="export" href="assets/reading-studio.blend" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Download .blend</span></a>
+</div></header>
+<main>
+  <div class="scene-head">
+    <div><h1>Reading studio</h1><p class="scene-sub">Synthetic walkthrough <span></span> <b id="room-size"></b></p></div>
+    <div class="segmented" aria-label="Workspace view"><button type="button" data-view="compare" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/></svg>Compare</button><button type="button" data-view="model" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9Zm0 9 8-4.5m-8 4.5L4 7.5m8 4.5v9"/></svg>3D model</button></div>
+  </div>
+  <section id="compare" aria-label="Synchronized reconstruction comparison">
+    <div class="stage">
+      <article class="shot"><header class="panel-head"><h2><i class="dot source-dot"></i><span id="left-label">By eye</span></h2><div class="segmented small" aria-label="Left panel"><button data-left="capture" aria-pressed="false">Capture</button><button data-left="baseline" aria-pressed="true">Without skill</button></div></header>
+      <div class="picture"><img id="left-image" alt="By-eye reconstruction without the skill" src="assets/baseline/01.webp"><canvas id="tracks" hidden aria-hidden="true"></canvas><span class="frame-label" id="left-camera">GUESSED CAMERA</span></div></article>
+      <article class="shot"><header class="panel-head"><h2><i class="dot solve-dot"></i>With skill</h2><button class="outline track-toggle" type="button" aria-pressed="false" id="track-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6m9-7v8m-4-4h8"/></svg>Tracks</button></header>
+      <div class="picture"><img id="right-image" alt="Reconstructed view from the solved camera" src="assets/solved/01.webp"><span class="frame-label accent-label">SOLVED CAMERA</span></div></article>
+    </div>
+    <div class="transport">
+      <button id="play" type="button" aria-label="Play walkthrough" class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="play-icon" d="m9 5 11 7-11 7Z"/></svg></button>
+      <div class="time"><b id="time-now">00:00</b><span>/</span><span id="time-total">00:06</span></div>
+      <div class="scrub"><input type="range" id="frame" min="1" max="24" value="1" aria-label="Walkthrough frame"><div class="ticks"><span>START</span><span>CAMERA PATH</span><span>END</span></div></div>
+      <span class="frame-readout" id="frame-readout">01 / 24</span>
+    </div>
+  </section>
+  <section id="model" class="model-panel" aria-label="Scene preview" hidden>
+    <header class="panel-head"><h2><i class="dot solve-dot"></i>Scene geometry</h2><div class="segmented small" aria-label="Model projection"><button data-mode="orbit" aria-pressed="true">Orbit</button><button data-mode="plan" aria-pressed="false">Floor plan</button></div></header>
+    <div id="viewport" class="viewport"><div class="model-tools"><button id="wire" class="outline" aria-pressed="false">Wireframe</button><button id="reset" class="outline">Reset view</button></div><div class="model-help" id="model-help">Drag to orbit · Scroll to zoom</div></div>
+  </section>
+  <section class="evidence" aria-label="Reconstruction evidence">
+    <div class="evidence-title"><h2>Scene evidence</h2><a href="assets/studio-evidence.md" download>Download report <span aria-hidden="true">↗</span></a></div>
+    <div class="evidence-grid">
+      <div><span>Camera solve</span><strong id="camera-count"></strong><small>frames aligned</small></div>
+      <div><span>Reprojection error</span><strong id="pixel-error"></strong><small>median mark error</small></div>
+      <div><span>Scale reference</span><strong id="tile-pitch"></strong><small>limestone tile pitch</small></div>
+      <button type="button" id="selection" aria-label="Inspect scene object"><span id="selected-status">Measured anchor</span><strong id="selected-name">Sofa</strong><small id="selected-error"></small><i aria-hidden="true">↗</i></button>
+    </div>
+  </section>
+</main>
+</body>
+</html>
