@@ -1,0 +1,4 @@
+Open Duck Mini v2 — https://github.com/apirrone/Open_Duck_Mini
+Revision b23317a485b3cec7d8417f352478778b3475173c
+The model in model.js is adapted from this project's MuJoCo scene and meshes, repositioned, simplified and quantized for the web. See LICENSE.txt.
+Three.js is bundled in app.js. See three.txt.
