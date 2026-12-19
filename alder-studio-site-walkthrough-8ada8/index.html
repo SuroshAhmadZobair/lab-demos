@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172725">
+<title>Alder Studio · Site Viewer</title>
+<link rel="stylesheet" href="./viewer.css">
+<script defer src="./viewer.js"></script>
+</head>
+<body data-view="walk">
+<header class="bar">
+  <div class="brand"><div class="mark" data-icon="building"></div><div><h1>Alder Studio</h1><span>LEVEL 02 <i></i> EAST WING</span></div></div>
+  <nav class="modes" aria-label="View">
+    <button data-mode="walk" data-icon="walk" aria-pressed="true">Walk</button>
+    <button data-mode="model" data-icon="cube" aria-pressed="false">Cutaway</button>
+    <button data-mode="plan" data-icon="plan" aria-pressed="false">Plan</button>
+  </nav>
+  <div class="actions">
+    <button id="records" aria-label="Site records" data-icon="plan">Records</button><button id="tour" data-icon="play" aria-label="Play guided walkthrough">Tour</button>
+    <button id="layers" aria-label="Layers" data-icon="layers" aria-expanded="false" aria-controls="layer-panel">Layers</button>
+  </div>
+</header>
+<main>
+  <div id="viewport" aria-label="Interactive three-dimensional office"></div>
+  <div id="full-plan" hidden>
+    <div class="sheet"><div class="sheet-title"><div><span>ALDER STUDIO / EAST WING</span><h2>Level 02 floor plan</h2></div><div class="north"><b>↑</b>N</div></div>
+    <div id="drawing"></div>
+    <div class="sheet-foot"><span>SELECT A ROOM TO ENTER</span></div></div>
+  </div>
+  <div class="scene-tag"><span></span><strong id="scene-title">Open studio</strong><small id="scene-sub">INTERIOR WALKTHROUGH</small></div>
+  <div class="hint" id="hint"><span data-icon="mouse"></span><span id="hint-text">Drag to look <b>·</b> WASD to move</span></div>
+  <div class="walk-pad" aria-label="Walk controls">
+    <button data-key="ArrowUp" aria-label="Walk forward">↑</button><button data-key="ArrowLeft" aria-label="Step left">←</button><button data-key="ArrowDown" aria-label="Walk backward">↓</button><button data-key="ArrowRight" aria-label="Step right">→</button>
+  </div>
+  <button id="minimap" aria-label="Open floor plan"><div><span data-icon="plan"></span> Floor plan <span class="expand" data-icon="expand"></span></div><div id="mini-drawing"></div></button>
+  <section class="section-control" aria-label="Section controls">
+    <div><label for="cut">Section height</label><output id="cut-value" for="cut">1.55 m</output></div>
+    <input id="cut" type="range" min=".25" max="3.40" step=".05" value="1.55">
+    <div class="zoom"><button id="zoom-out" aria-label="Zoom out">−</button><button id="reset" data-icon="expand" aria-label="Reset model view"></button><button id="zoom-in" aria-label="Zoom in">+</button></div>
+  </section>
+  <section id="layer-panel" hidden aria-label="Layers and lighting">
+    <div class="panel-top"><span>MODEL SETTINGS</span><button id="close" aria-label="Close settings">×</button></div>
+    <div class="panel-tabs"><button id="show-assembly" aria-pressed="true">Assembly</button><button id="show-light" aria-pressed="false">Lighting</button></div>
+    <div id="assembly"><div id="layer-list"></div></div>
+    <div id="lighting" hidden>
+      <label for="daylight">Time of day <output id="time">5:30 pm</output></label>
+      <input id="daylight" type="range" min="7" max="20" step=".25" value="17.5">
+      <label>Cloud cover <output id="cloudOut">9%</output><input type="range" id="cloud" value="9"></label>
+      <label>Brightness <output id="brightOut">65%</output><input type="range" id="bright" value="65"></label>
+      <label>Colour temperature <output id="warmOut">3600 K</output><input type="range" id="warm" min="2200" max="6500" step="100" value="3600"></label>
+      <label class="light-switch"><input type="checkbox" id="fixtures" checked> Interior lighting</label>
+    </div>
+  </section>
+<div id="kitchen" hidden><button id="sink">Inspect sink</button><button hidden id="tap">Turn tap on</button></div>
+<dialog id="archive">
+<div class="panel-top">SITE RECORDS<button id="dismiss" aria-label="Close records">×</button></div>
+<h2 id="recordTitle"></h2>
+<div id="media"></div>
+<div id="map"><img id="underlay" hidden><div id="pins"></div></div>
+<div id="mapTools" hidden>Tap the plan to place a record <button id="clearPlan">Use studio plan</button></div>
+<label class="upload">Import floor plan<input id="planFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<label class="upload">Add walkthrough<input id="capture" type="file" accept="video/*,image/*"></label>
+<div id="draft"><input id="note" placeholder="Site note" maxlength="160"><button id="save">Save view</button></div>
+<div id="notice" role="status"></div>
+<div id="history"></div>
+</dialog>
+</main>
+<footer class="stage">
+  <div class="stage-title"><span data-icon="layers"></span><div><strong>Construction stage</strong><small>LEVEL 02 ASSEMBLY</small></div></div>
+  <div class="stages" aria-label="Construction stage">
+    <button data-stage="0" aria-pressed="false">Structure</button><button data-stage="1" aria-pressed="false">Rough-in</button><button data-stage="2" aria-pressed="false">Fit-out</button><button data-stage="3" aria-pressed="true">Handover</button>
+  </div>
+</footer>
+</body>
+</html>
