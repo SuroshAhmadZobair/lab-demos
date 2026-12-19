@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alder Lake House</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./lake.js"></script>
+</head>
+<body>
+<main id="viewer" aria-label="Interactive 3D tour of Alder Lake House">
+  <canvas id="scene" tabindex="0" aria-label="3D model. Use arrow keys to orbit and plus or minus to zoom."></canvas>
+  <div class="masthead">
+    <div class="place">ALDER LAKE RETREAT</div>
+    <h1>Lake house</h1>
+  </div>
+  <div class="light-switch" role="group" aria-label="Time of day">
+    <button data-light="day" aria-pressed="true"><span data-icon="sun"></span>Day</button>
+    <button data-light="sunset" aria-pressed="false"><span data-icon="sunset"></span>Sunset</button>
+    <button data-light="night" aria-pressed="false"><span data-icon="moon"></span>Night</button>
+  </div>
+  <div id="markers" aria-label="Places to explore"></div>
+  <p id="error" hidden>This 3D tour requires WebGL.</p>
+  <aside id="detail" hidden aria-label="Current viewpoint">
+    <div><div class="place" id="detail-index"></div><h2 id="detail-name"></h2></div>
+    <button id="prev" aria-label="Previous viewpoint" data-icon="left"></button>
+    <button id="next" aria-label="Next viewpoint" data-icon="right"></button>
+    <button id="close" aria-label="Close viewpoint" data-icon="close"></button>
+  </aside>
+  <div class="gestures"><span data-icon="move"></span><span class="desktop-hint">Drag to orbit · Scroll to zoom</span><span class="touch-hint">Drag to orbit · Pinch to zoom</span></div>
+  <div class="controls" role="group" aria-label="Camera">
+    <button id="overview" aria-label="Reset to overview"><span data-icon="cube"></span><span>Overview</span></button>
+    <div class="divider"></div>
+    <button id="out" aria-label="Zoom out" data-icon="minus"></button>
+    <button id="in" aria-label="Zoom in" data-icon="plus"></button>
+  </div>
+</main>
+</body>
+</html>
