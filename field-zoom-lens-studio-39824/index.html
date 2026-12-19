@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Zoom · Optics Studio</title>
+<link rel="stylesheet" href="./studio.css">
+<script defer src="./studio.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><span class="optic-icon" aria-hidden="true"></span>Optics Studio</div>
+  <nav aria-label="Workspace"><button id="assembly" aria-pressed="true">Assembly</button><button id="compare" aria-pressed="false">Compare</button></nav>
+</header>
+<section class="studio" aria-label="Field Zoom lens studio">
+  <div class="stage" id="stage">
+    <div class="viewport" id="viewport" tabindex="0" role="region" aria-label="Interactive lens, arrow keys to orbit, plus and minus to zoom"></div>
+    <div class="identity"><div class="eyebrow"><span></span> ZOOM LENS</div><h1>Field<br class="desktop"> Zoom</h1><p>28–70 mm <i></i> Ø 58 mm</p></div>
+    <div class="view-controls" aria-label="Camera views"><button id="reset" title="Reset orbit" aria-label="Reset orbit">↺</button><button id="front" title="Switch to front view" aria-label="Front view">◎</button></div>
+    <div class="panel-labels" aria-hidden="true"><div>Without img2threejs <small>Hand-built blockout</small></div><div>With img2threejs <small id="compare-count">72 zoom-grip ribs</small></div></div>
+    <div class="part-tag" id="part-tag" hidden></div>
+    <div class="stage-foot"><span>Drag to orbit <b>·</b> Scroll to zoom</span><span id="view-label">ASSEMBLED</span></div>
+    <p id="unavailable" hidden>WebGL 2 is required to open the lens.</p>
+  </div>
+  <div class="console">
+    <section class="spread">
+      <div class="spread-line"><label for="separation">Explode assembly</label><output id="percentage" for="separation">0%</output></div>
+      <input id="separation" type="range" min="0" max="100" value="0">
+      <div class="spread-actions"><button id="explode">Explode view <span aria-hidden="true">↗</span></button><button id="clay" aria-pressed="false"><span class="finish-dot"></span>Clay</button></div>
+    </section>
+    <section class="components" aria-label="Select a component">
+      <div class="parts-title"><span>Components</span></div>
+      <div class="parts" id="parts">
+        <button data-part="0" aria-pressed="false" style="--swatch:#89949a"><span>01</span>Mount</button>
+        <button data-part="1" aria-pressed="false" style="--swatch:#424547"><span>02</span>Barrel</button>
+        <button data-part="2" aria-pressed="false" style="--swatch:#a15b46"><span>03</span>Iris</button>
+        <button data-part="3" aria-pressed="false" style="--swatch:#518878"><span>04</span>Inner glass</button>
+        <button data-part="4" aria-pressed="false" style="--swatch:#657ea0"><span>05</span>Front optics</button>
+      </div>
+    </section>
+    <section class="compare-controls"><div class="spread-line"><label for="rib-count">Zoom-grip ribs</label><output id="count" for="rib-count">72</output></div><input id="rib-count" type="range" min="48" max="108" value="72"><div class="range-ends"><span>48</span><span>108</span></div><a class="source" href="./lens-source.zip" download>Download model source ↓</a></section>
+  </div>
+</section>
+</main>
+</body>
+</html>
