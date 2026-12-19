@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f5">
+  <title>Arc One</title>
+  <link rel="stylesheet" href="./launch.css">
+  <script defer src="./launch.js"></script>
+</head>
+<body>
+  <main class="track" id="track" data-stage="0">
+    <div class="sticky">
+      <header class="top">
+        <a class="wordmark" href="#track">arc<span>.</span></a>
+        <div class="view-switch" role="group" aria-label="Layout">
+          <button data-view="compare" aria-pressed="true">Compare</button>
+          <button data-view="baseline" aria-pressed="false">Without guide</button>
+          <button data-view="guided" aria-pressed="false">With guide</button>
+        </div>
+        <button class="quick-link" data-go="1">Inside Arc One <span aria-hidden="true">↘</span></button>
+      </header>
+      <div class="editions" data-view="compare">
+        <article class="edition baseline" aria-label="Without design guide">
+  <div class="edition-tag"><span></span>Without guide</div>
+  <div class="hero-copy">
+    <p class="product-type">Arc One / Smart eyewear</p>
+    <h1>A clearer<br>point of view.</h1>
+    <p>Capture the moment. Hear the world around you.</p>
+    <button class="cta" data-go="1">Explore Arc One <span aria-hidden="true">↗</span></button>
+  </div>
+  <div class="orbit" aria-hidden="true"></div>
+  <div class="orbit orbit-small" aria-hidden="true"></div>
+  <div class="render"><canvas role="img" aria-label="Three-dimensional Arc One glasses"></canvas></div>
+  <div class="features"><span>Hands-free capture</span><span>Open-ear audio</span></div>
+</article>
+
+        <article class="edition guided" aria-label="With design guide">
+  <div class="edition-tag"><span></span>With guide</div>
+  <div class="hero-copy">
+    <h1>Arc One</h1>
+    <p>A clearer point of view.</p>
+    <button class="cta" data-go="1">Explore the design</button>
+  </div>
+  <div class="render"><canvas role="img" aria-label="Three-dimensional Arc One glasses"></canvas></div>
+  <div class="callouts" aria-hidden="true">
+    <span data-part="lens">Optics</span><span data-part="camera">Camera</span>
+    <span data-part="speaker">Open-ear speaker</span><span data-part="battery">Battery</span>
+  </div>
+  <button class="preorder" data-go="2">Pre-order</button>
+  <p class="scroll-hint">Scroll to look inside <span aria-hidden="true">↓</span></p>
+</article>
+
+      </div>
+      <nav class="stages" aria-label="Product views">
+        <div class="step-set">
+          <button data-go="0" aria-current="step">Overview</button>
+          <button data-go="1">Inside</button>
+          <button data-go="2">Reassembled</button>
+        </div>
+        <div class="meter" aria-hidden="true"><i></i></div>
+        <span class="position" aria-hidden="true">01 / 03</span>
+      </nav>
+    </div>
+  </main>
+  <dialog>
+    <form method="dialog">
+      <button class="close" value="close" aria-label="Close">×</button>
+      <h2>Arc One</h2>
+      <p>Graphite · Smart eyewear</p>
+      <p>This concept is unavailable for purchase.</p>
+      <button class="dialog-done" value="done">Done</button>
+    </form>
+  </dialog>
+</body>
+</html>
