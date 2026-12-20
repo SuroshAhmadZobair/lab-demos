@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room Canvas</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./room.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">⌗</span>Room Canvas</div>
+  <div class="tabs" role="group" aria-label="Scene"><button id="blocksTab" aria-pressed="true">Blocks</button><button id="chessTab" aria-pressed="false">Chess</button></div>
+  <span class="live"><i></i>Pip is here</span>
+</header>
+<main class="workspace">
+  <section class="controls" aria-label="Desktop controls">
+    <div class="panel-top"><span class="eyebrow"><i></i> DESKTOP CONTROL</span><button class="icon" id="reset" title="Reset scene" aria-label="Reset scene">↻</button></div>
+    <h1 id="sceneTitle">Block studio</h1>
+    <p class="instruction" id="instructions">Set a point on the grid, then drop a block into the room.</p>
+    <div class="grid-head"><span id="gridTitle">POSITION</span><span id="coords">X +0.00 · Y 1.65</span></div>
+    <div class="plot-frame" id="plotFrame">
+      <div class="axis-top" aria-hidden="true"><span>−X</span><span>+X</span></div>
+      <div class="axis-side" aria-hidden="true"><span>+Y</span><span>−Y</span></div>
+      <div id="plot" tabindex="0" role="group" aria-label="Placement grid. Click or use arrow keys to position the cursor.">
+        <span class="plot-line horizontal"></span><span class="plot-line vertical"></span><span id="dot"></span>
+      </div>
+    </div>
+    <div id="chessBoard" class="chess-board" hidden aria-label="Chess board"></div>
+    <div id="blockControls">
+      <div class="depth-head"><label for="depth">Depth layer</label><output id="depthValue" for="depth">04 / 08</output></div>
+      <input id="depth" type="range" min="1" max="8" value="4" aria-label="Depth layer">
+      <div class="depth-labels"><span>NEAR</span><span>FAR</span></div>
+      <button class="primary" id="drop">＋ <span>Drop block</span></button>
+      <button class="secondary" id="nudge">Nudge stack</button>
+    </div>
+    <div id="chessControls" hidden>
+      <div id="turn" aria-live="polite"></div>
+      <button class="secondary" id="undo">Undo move</button>
+    </div>
+    <div class="panel-foot"><span aria-hidden="true">◈</span><span id="sceneNote" aria-live="polite">2 blocks in the room</span></div>
+  </section>
+  <section class="viewer" aria-label="Live 3D room preview">
+    <video id="feed" muted playsinline hidden></video><div id="viewport"></div>
+    <div class="viewer-top"><div><span class="eyebrow"><i></i> LIVE 3D VIEW</span><p>Table scene</p></div><div class="view-actions"><button id="cam">Camera</button><button id="plane" aria-pressed="true">Slice</button><button id="viewReset" aria-label="Reset camera" title="Reset camera">⌖</button></div></div>
+    <div id="markerLabel" aria-hidden="true">LAYER 04</div>
+    <div id="pip"><svg width="48" height="53" viewBox="0 0 48 53"><path d="M3 6Q1 1 7 3L43 24Q49 29 41 31L29 33L20 47Q16 52 14 45Z" fill="#222632" stroke="white" stroke-width="2.6"/><g fill="#c6ffba"><rect x="16" y="19" width="4" height="8" rx="2"/><rect x="24" y="17" width="4" height="8" rx="2"/></g></svg></div>
+<div id="speech" role="status"></div>
+<form id="chat"><input id="ask" aria-label="Ask Pip" placeholder="Ask Pip to stack, count, play…" autocomplete="off"><button aria-label="Send">↑</button><button type="button" id="magic">✦ Magic trick</button></form>
+<dialog id="setup"><h2>Play on your table</h2><a href="./marker.svg" target="_blank"><img width="154" src="./marker.svg" alt="Open tracking marker"></a><p>Print the marker or open it on another screen. Lay it flat and keep all four corners in view.</p><p id="error"></p><button class="primary" id="start">Start camera</button><button class="secondary" id="cancel">Cancel</button></dialog>
+<div class="viewer-foot"><span id="viewHint">Drag to orbit</span><span class="view-tag">PERSPECTIVE</span></div>
+  </section>
+</main>
+</body>
+</html>
