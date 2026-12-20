@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#26241e">
+<title>Room Studio</title>
+<link rel="stylesheet" href="./studio.css">
+<script defer src="./studio.js"></script>
+</head>
+<body>
+<main id="stage" aria-label="Interactive apartment">
+  <div id="view"></div>
+  <div class="vignette"></div>
+  <header>
+    <div class="brand"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 11 16 5l11 6v12l-11 6-11-6V11Z M5 11l11 6 11-6M16 17v12M16 5v12" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>Room Studio</div>
+    <button id="plan-toggle" class="glass" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4zM4 13h8m0-9v5m4 4h4m-8 4v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Floor plan</span></button>
+  </header>
+  <button id="hotspot" aria-label="Customize pendant" aria-expanded="false"><span>+</span></button>
+  <section id="picker" class="glass" aria-label="Furniture finishes" hidden>
+    <div class="picker-head"><div id="edit-tabs"></div><button id="close-picker" aria-label="Close finishes">×</button></div>
+    <div id="swatches"></div>
+  </section>
+  <div id="spots" class="glass"><button id="prev" aria-label="Previous view">‹</button><button class="dot" aria-label="View 1"></button><button class="dot" aria-label="View 2"></button><button class="dot" aria-label="View 3"></button><button id="next" aria-label="Next view">›</button></div>
+  <footer>
+    <button id="light-toggle" class="glass" aria-pressed="false" aria-label="Switch to evening"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.4"/><path d="M12 2.5v2m0 15v2M2.5 12h2m15 0h2M5.3 5.3l1.5 1.5m10.4 10.4 1.5 1.5m0-13.4-1.5 1.5M6.8 17.2l-1.5 1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+    <nav class="glass" aria-label="Rooms"><button data-room="living" aria-pressed="true">Living</button><button data-room="study" aria-pressed="false">Study</button><button data-room="kitchen" aria-pressed="false">Kitchen</button><button data-room="dining">Dining</button><button data-room="bedroom">Bedroom</button><button data-room="bath">Bath</button><button data-room="entry">Entry</button></nav>
+    <div class="hint"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14M9 8l3-3 3 3m-6 8 3 3 3-3M8 9l-3 3 3 3m8-6 3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Drag to look</div>
+  </footer>
+  <aside id="plan" aria-label="Floor plan" hidden>
+    <div class="plan-head"><h1>Floor plan</h1><button id="close-plan" aria-label="Close floor plan">×</button></div>
+    <svg viewBox="-5 -5 229 322" aria-label="Apartment room layout"></svg>
+  </aside>
+  <div id="fade"></div>
+</main>
+</body>
+</html>
