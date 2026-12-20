@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room Study · Screening Room</title>
+<link rel="stylesheet" href="screening.css">
+<script src="screening.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke-linejoin="round"/></svg></span>Screening Room</div>
+    <a class="download" href="motion.mp4" download="room-study.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11m-4-4 4 4 4-4M5 15v4.5h14V15"/></svg>Download MP4</a>
+  </div>
+</header>
+<main>
+  <div class="intro">
+    <div><p class="type">Launch film</p><h1>Room Study</h1></div>
+    <p class="format">960 × 540 <span></span> 24 FPS <span></span> 00:12</p>
+  </div>
+  <section class="workspace" aria-label="Launch film comparison">
+    <div class="viewers">
+      <figure>
+        <figcaption><span class="dot dot-plain"></span><strong>Without HyperFrames</strong><span class="edit">Static cuts</span></figcaption>
+        <video id="plain" src="plain.mp4" poster="plain.jpg" playsinline muted preload="auto" aria-label="Static cut of Room Study"></video>
+      </figure>
+      <figure>
+        <figcaption><span class="dot"></span><strong>With HyperFrames</strong><span class="edit">Motion cut</span></figcaption>
+        <video id="motion" src="motion.mp4" poster="plan.jpg" playsinline muted preload="auto" aria-label="Animated cut of Room Study"></video>
+      </figure>
+    </div>
+    <div class="controls">
+      <button id="play" class="play" type="button" aria-label="Play both cuts"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="play-shape" d="M9 5.2v13.6c0 .56.62.89 1.08.58l10-6.8a.7.7 0 0 0 0-1.16l-10-6.8A.69.69 0 0 0 9 5.2z"/><path class="pause-shape" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+      <div class="clock"><output id="current">00:00</output><span> / 00:12</span></div>
+      <input id="seek" type="range" min="0" max="12" value="0" step=".01" aria-label="Seek both cuts">
+      <button id="sound" class="sound" type="button" aria-label="Unmute score" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="unmuted" d="M15 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"/><path class="muted" d="m16 10 5 5m0-5-5 5"/></svg></button>
+    </div>
+    <div class="chapter-group">
+      <h2>Chapters</h2>
+      <div class="chapters">
+        <button type="button" class="chapter" data-seek="1.65" data-scene="0" aria-current="true"><img src="plan.jpg" alt=""><span><b>Sketch</b><small>00:00</small></span></button>
+        <button type="button" class="chapter" data-seek="5.85" data-scene="1"><img src="depth.jpg" alt=""><span><b>Preview</b><small>00:04</small></span></button>
+        <button type="button" class="chapter" data-seek="9.85" data-scene="2"><img src="style.jpg" alt=""><span><b>Style</b><small>00:08</small></span></button>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
