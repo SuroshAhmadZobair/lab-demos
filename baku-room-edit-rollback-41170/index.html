@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14151a">
+  <title>Room session</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./mode.js"></script><script src="./records.js"></script><script defer src="./room.js"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div class="identity">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <div><h1>Room session</h1><p><span id="mode">Recorded replay</span> · Cycles CPU</p></div>
+      </div>
+      <button id="restart" class="reset" type="button" aria-label="Restart session"><span aria-hidden="true">↺</span> Restart</button>
+    </header>
+
+    <div class="toolbar" aria-label="Scene edits">
+      <button id="dusk">☾ Blue hour</button>
+      <button id="clay">Clay sofa</button>
+      <button id="move">↗ Move sofa</button>
+      <button id="boundary">Test sandbox</button>
+      <span id="busy" role="status"></span>
+    </div>
+
+    <section class="views" aria-label="Render comparison">
+      <article class="view">
+        <div class="view-header">
+          <h2><i class="dot protected"></i> With Baku</h2>
+          <span class="language">Psychoscript</span>
+        </div>
+        <figure>
+          <img id="baku-image" src="./media/baku-day.webp" alt="Daylit cutaway loft with its sofa against the back wall">
+          <figcaption id="baku-frame">Daylight</figcaption>
+          <button type="button" class="expand" data-render="baku" aria-label="Enlarge Baku render">⤢</button>
+        </figure>
+        <div class="view-footer" id="baku-status" role="status"><i></i><span>Scene opened</span></div>
+      </article>
+      <article class="view">
+        <div class="view-header">
+          <h2><i class="dot plain"></i> Without Baku</h2>
+          <span class="language">Blender Python</span>
+        </div>
+        <figure>
+          <img id="plain-image" src="./media/plain-day.webp" alt="Daylit cutaway loft with its sofa against the back wall">
+          <figcaption id="plain-frame">Daylight</figcaption>
+          <button type="button" class="expand" data-render="plain" aria-label="Enlarge plain Blender render">⤢</button>
+        </figure>
+        <div class="view-footer" id="plain-status" role="status"><i></i><span>Scene opened</span></div>
+      </article>
+    </section>
+
+    <dialog id="launch"><form method="dialog"><button>Close</button></form><h2>Live Baku</h2><p>In the original workspace, run</p><pre>python3 /work/out/live.py</pre><p>Open the local address it prints.</p></dialog>
+    <section class="workbench" aria-label="Session controls">
+      <div class="snapshots">
+        <h2 id="saves">Baku snapshots</h2>
+        <form id="save"><input id="name" maxlength="30" aria-label="Snapshot name" placeholder="Snapshot name"><button>+ Save</button></form>
+        <div class="snapshot-list"></div>
+      </div>
+      <details class="console" open>
+        <summary>Command log</summary>
+        <div class="logs">
+          <pre id="baku-log"></pre><pre id="plain-log"></pre>
+        </div>
+        <details id="raw"><summary>Full responses</summary><pre></pre></details>
+      </details>
+    </section>
+    <dialog id="render-detail" aria-labelledby="detail-title">
+      <div class="detail-header"><h2 id="detail-title"></h2><form method="dialog"><button type="submit">Close</button></form></div>
+      <img id="detail-image" alt="">
+    </dialog>
+  </main>
+</body>
+</html>
