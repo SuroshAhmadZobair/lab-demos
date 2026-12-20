@@ -1,0 +1,5 @@
+Three.js r159 — see LICENSE.
+Material textures from the published Catskills Cabin demo
+https://catskills-cabin-in-3d.marvin471512.chatgpt.site/materials/
+Grass ground, rough wood, rock 05, gravel floor 02, bark brown 01, fir tree 01 and shrub 01. The fir texture was assembled into conifers for this model.
+The eight thumbnail images were rendered locally from the Fern Hollow scene.

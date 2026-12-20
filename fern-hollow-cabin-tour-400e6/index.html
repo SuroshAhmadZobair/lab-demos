@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172219">
+<title>Fern Hollow · Cabin tour</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./three.min.js"></script>
+<script defer src="./maps.js"></script>
+<script defer src="./scene.js"></script>
+</head>
+<body>
+<main id="viewer" aria-label="Fern Hollow interactive 3D cabin tour">
+  <div id="world" aria-label="Drag to look around" role="region"></div>
+  <div class="shade"></div>
+  <header>
+    <div class="identity"><div class="mark" aria-hidden="true">⌂</div><div><h1>Fern Hollow</h1><p>Cabin tour</p></div></div>
+    <div class="light" role="group" aria-label="Time of day">
+      <button data-light="0" aria-label="Day" aria-pressed="true"><span>☀</span> <b>Day</b></button>
+      <button data-light="1" aria-label="Dusk" aria-pressed="false"><span>◒</span> <b>Dusk</b></button>
+      <button data-light="2" aria-label="Night" aria-pressed="false"><span>☾</span> <b>Night</b></button>
+    </div>
+  </header>
+  <div id="markers"></div>
+  <article id="detail" hidden aria-live="polite">
+    <img id="preview" alt="">
+    <div><h2 id="place"></h2><p id="description"></p><button id="inside" hidden></button></div>
+    <button id="close" aria-label="Close location">×</button>
+  </article>
+  <aside class="zoom" aria-label="Camera controls">
+    <button id="closer" aria-label="Zoom in">+</button><button id="farther" aria-label="Zoom out">−</button>
+  </aside>
+  <footer>
+    <div class="hint"><span>⤧</span> <span id="hint">Drag to orbit · Scroll to zoom</span></div>
+    <nav id="places" aria-label="Explore the property"></nav>
+  </footer>
+  <p id="error" hidden>This 3D tour requires a browser with WebGL enabled.</p>
+</main>
+</body>
+</html>
