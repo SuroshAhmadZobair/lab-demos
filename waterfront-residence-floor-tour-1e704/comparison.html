@@ -1,0 +1,7 @@
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>Residence tour comparison</title><link rel="stylesheet" href="tour.css">
+<body style="height:100svh;display:flex;flex-direction:column">
+<header class="compare-head"><strong>Residence tour</strong><button class="compare-play">Play entry ▷</button></header>
+<div class="compare-content">
+<section><h2>Without the skill</h2><iframe title="Without the skill" src="plain.html"></iframe></section>
+<section><h2>With the skill</h2><iframe title="With the skill" src="index.html?pane"></iframe></section>
+</div><script>document.querySelector('button').onclick=()=>document.querySelectorAll('iframe').forEach(f=>f.contentWindow.postMessage('play-residence-entry','*'))</script>

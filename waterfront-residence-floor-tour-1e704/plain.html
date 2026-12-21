@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a20">
+  <title>Stillwater Point — Residence Tour</title>
+  <link rel="stylesheet" href="./tour.css">
+  <script src="./plain.js" defer></script>
+</head>
+<body class="pane plain">
+  <main class="sequence" id="sequence">
+    <div class="stage">
+      <div class="visual"><img class="still" src="./media/tower.webp" alt=""></div>
+      <header class="topbar">
+        <a class="brand" href="./index.html" aria-label="Stillwater Point home">
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>Stillwater <small>Point</small></span>
+        </a>
+      </header>
+      <section class="floor-panel" aria-label="Floor selector">
+        <div class="panel-top"><span class="index">The residences</span><span class="index">01 / 03</span></div>
+        <h1>Choose<br> your floor</h1>
+        <div class="floor-data">
+          <div class="floor-count"><span class="index">Level</span><output for="floor" id="level">14</output></div>
+          <div class="suite"><strong id="layout">Two bedrooms</strong><span id="aspect">Marina outlook</span></div>
+        </div>
+        <div class="slider"><input id="floor" type="range" min="4" max="24" value="14" aria-label="Floor"><div class="range-ends" aria-hidden="true"><span>04</span><span>24</span></div></div>
+        <button class="primary" type="button" data-go="1">Enter residence <span aria-hidden="true">↗</span></button>
+      </section>
+      <section class="room-copy" aria-live="polite" hidden>
+        <div class="index room-eyebrow"></div>
+        <h2></h2>
+        <p></p>
+        <button class="room-button" type="button" data-go="2"></button>
+      </section>
+      <nav class="chapter-nav" aria-label="Tour scenes">
+        <button type="button" data-go="0" aria-current="step"><span>01</span> Tower</button>
+        <button type="button" data-go="1"><span>02</span> Residence</button>
+        <button type="button" data-go="2"><span>03</span> Bath</button>
+      </nav>
+    </div>
+  </main>
+
+</body>
+</html>
