@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaeae4">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <title>Room Scan Layers</title>
+  <script defer src="./kernel.js"></script>
+  <script defer src="./standard.js"></script>
+  <script defer src="./workbench.js"></script>
+  <script defer src="./room-scan.js"></script>
+</head>
+<body>
+  <main>
+    <div class="masthead">
+      <span class="identity"><i class="scan-mark" aria-hidden="true"></i> Scan studies</span>
+      <span class="file">studio-room / sample scan</span>
+    </div>
+
+    <header class="intro">
+      <h1>Room scan layers</h1>
+      <p>Point cloud <span aria-hidden="true">→</span> Room mesh <span aria-hidden="true">→</span> Floor plan</p>
+    </header>
+
+    <div class="comparison">
+      <section class="pane" aria-labelledby="standard-title">
+        <header class="pane-heading">
+          <h2 id="standard-title">Without Hairline</h2>
+          <span>Static</span>
+        </header>
+        <div class="well">
+          <div class="viewport-guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <svg id="standard" viewBox="0 0 400 320" role="img" aria-label="Static isometric drawing of a room's point cloud, mesh, and floor plan"></svg>
+        </div>
+        <div class="pane-footer fixed">
+          <span class="hint">Isometric view</span>
+        </div>
+      </section>
+
+      <section class="pane live" aria-labelledby="hairline-title">
+        <header class="pane-heading">
+          <h2 id="hairline-title">With Hairline</h2>
+          <span><i class="live-dot" aria-hidden="true"></i> Interactive</span>
+        </header>
+        <div class="well">
+          <div class="viewport-guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div id="stage"></div>
+          <output id="read" class="coordinates" aria-live="off">Explore layers</output>
+        </div>
+        <div class="pane-footer">
+          <label class="spread">Spread
+            <input id="spread" aria-label="Layer spread" type="range" min="0" max="100" step="1" value="50">
+          </label>
+          <button type="button" class="play" id="play" aria-pressed="false">
+            <i aria-hidden="true"></i><span>Play</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <div class="layer-strip" aria-label="Inspect a layer">
+      <span class="strip-label">Inspect layer</span>
+      <div class="layer-list">
+        <button type="button" data-layer="cloud" aria-pressed="false"><i class="layer-icon cloud" aria-hidden="true"></i>Point cloud</button>
+        <button type="button" data-layer="mesh" aria-pressed="false"><i class="layer-icon mesh" aria-hidden="true"></i>Room mesh</button>
+        <button type="button" data-layer="plan" aria-pressed="false"><i class="layer-icon plan" aria-hidden="true"></i>Floor plan</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
