@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2ea">
+  <title>Linden Flat · Guided Tour</title>
+  <link rel="stylesheet" href="./tour.css">
+  <script src="./player.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="title">
+      <div class="eyebrow"><span class="emblem" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10H3z M9 21v-7h6v7"/></svg></span> Guided home tour</div>
+      <h1>Linden Flat</h1>
+    </header>
+
+    <section class="stage" aria-label="Walkthrough video">
+      <video id="film" playsinline preload="auto" poster="./living.jpg" src="./linden-flat.mp4"></video>
+      <button class="video-hit" id="video-hit" type="button" aria-label="Play walkthrough" tabindex="-1"></button>
+      <button class="center-play" id="center-play" aria-label="Play walkthrough"><svg viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z"/></svg></button>
+      <div class="shade"></div>
+      <div class="stage-top">
+        <button id="open-plan" type="button" aria-expanded="false" aria-controls="plan-panel"><svg viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg> Floor plan</button>
+      </div>
+      <div class="stage-bottom">
+        <div class="caption" id="caption" hidden></div>
+        <div class="chapter">
+          <div class="eyebrow" id="room-number">Room 01 / 06</div>
+          <div id="room-title">Living room</div>
+        </div>
+        <div class="controls">
+          <label class="sr-only" for="seek">Tour progress</label>
+          <input id="seek" type="range" min="0" max="38" step=".01" value="0">
+          <div class="control-row">
+            <button type="button" class="icon" id="play" aria-label="Play"></button>
+            <time id="clock">0:00 / 0:38</time>
+            <div class="spacer"></div>
+            <button type="button" class="icon cc" id="cc" aria-label="Captions" aria-pressed="false">CC</button>
+            <button type="button" class="icon" id="sound" aria-label="Mute" aria-pressed="false"></button>
+          </div>
+        </div>
+      </div>
+      <p class="playback-error" hidden>Video unavailable</p>
+    </section>
+
+    <aside class="guide" id="plan-panel" aria-label="Floor plan and rooms">
+      <div class="plan-header">
+        <h2>Floor plan</h2>
+        <a class="download" href="./linden-flat.mp4" download="Linden Flat.mp4"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save video</a>
+        <button id="close-plan" type="button" class="icon" aria-label="Close floor plan"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <svg class="plan" viewBox="0 0 282 266" role="img" aria-label="The kitchen opens onto a hallway with a bathroom and closet opposite the bedroom.">
+        <defs>
+          <pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" fill="none" stroke="#deddd1" stroke-width=".55"/></pattern>
+          <pattern id="floor" width=".164" height="1.85" patternUnits="userSpaceOnUse"><path d="M0 0v1.85M0 .62h.164" fill="none" stroke="#838578" stroke-opacity=".27" stroke-width=".011"/></pattern>
+        </defs>
+        <path d="M0 0h282v266H0z" fill="url(#grid)"/>
+        <g transform="translate(21 253) scale(24.6 -24.6)">
+          <g class="plan-room" data-room="0"><path class="plan-fill" d="M0 0h5.05v5H0z"/><path class="room-texture" d="M0 0h5.05v5H0z"/></g>
+          <g class="plan-room" data-room="1"><path class="plan-fill" d="M0 5h5.05v4H0z"/><path class="room-texture" d="M0 5h5.05v4H0z"/></g>
+          <g class="plan-room" data-room="2"><path class="plan-fill" d="M5.05 5h4.65v2H5.05z"/><path class="room-texture" d="M5.05 5h4.65v2H5.05z"/></g>
+          <g class="plan-room" data-room="3"><path class="plan-fill" d="M5.05 7h2.8v2.7h-2.8z"/><path class="room-texture" d="M5.05 7h2.8v2.7h-2.8z"/></g>
+          <g class="plan-room" data-room="4"><path class="plan-fill" d="M7.85 7H9.7v2.7H7.85z"/><path class="room-texture" d="M7.85 7H9.7v2.7H7.85z"/></g>
+          <g class="plan-room" data-room="5"><path class="plan-fill" d="M5.05 0H9.1v5H5.05z"/><path class="room-texture" d="M5.05 0H9.1v5H5.05z"/></g>
+          <g class="fixtures" aria-hidden="true">
+            <rect x=".65" y="1.52" width="3.3" height="2.66" rx=".06" class="rug"/>
+            <rect x=".18" y="3.87" width="2.5" height=".95" rx=".11"/>
+            <path d="M.42 4.01v.56h2.02v-.56m-1.01 0v.56"/>
+            <circle cx="1.92" cy="2.62" r=".64"/><circle cx=".72" cy="3.44" r=".25"/>
+            <rect x=".58" y="1.13" width=".89" height=".83" rx=".18" transform="rotate(-27 1.03 1.55)"/>
+            <rect x="4.52" y=".95" width=".41" height="1.4" rx=".035"/>
+            <path d="M.13 5.34h.61v2.94h4.02v.61H.13z"/>
+            <rect x="2.11" y="8.38" width=".8" height=".43" rx=".035"/>
+            <circle cx="2.5" cy="8.60" r=".053"/>
+            <rect x="1.34" y="5.95" width="1.21" height="1.61" rx=".05"/>
+            <circle cx="1.93" cy="5.66" r=".21"/><circle cx="2.69" cy="6.60" r=".21"/>
+            <rect x="5.54" y=".36" width="3.14" height="3.05" rx=".05" class="rug"/>
+            <rect x="6.09" y=".18" width="1.9" height="2.02" rx=".095"/>
+            <path d="M6.11 .76h1.85M6.11 1.63h1.85"/>
+            <rect x="6.24" y=".31" width=".68" height=".34" rx=".07"/>
+            <rect x="7.17" y=".31" width=".68" height=".34" rx=".07"/>
+            <rect x="5.42" y=".15" width=".56" height=".47" rx=".04"/>
+            <rect x="8.11" y=".15" width=".56" height=".47" rx=".04"/>
+            <rect x="8.06" y="3.5" width=".72" height=".76" rx=".17" transform="rotate(22 8.42 3.88)"/>
+            <circle cx="8.70" cy="4.48" r=".21"/>
+            <rect x="5.32" y="5.43" width="4.09" height="1.14" class="rug"/>
+            <rect x="5.30" y="7.69" width=".86" height="1.72" rx=".41"/>
+            <rect x="6.37" y="8.97" width="1.33" height=".59"/>
+            <circle cx="7" cy="9.22" r=".21"/>
+            <path d="M7.96 9.56v-.55h1.62v.55zM9.6 7.24h-.38v1.44h.38z"/>
+            <circle cx="8.56" cy="8.02" r=".25"/>
+            <circle cx="9.10" cy="5.63" r=".22"/>
+          </g>
+          <g class="windows"><path d="M0 .67v3.13M1.25 9h2.5M9.1 .87v2.65M5.42 9.7h1.05"/></g>
+          <g class="walls"><path d="M0 .67V0h9.1v.87m0 2.65V5h.6v4.7H6.47m-1.05 0h-.37V9h-1.3m-2.5 0H0V3.8M0 5h2.73m2 0h1.82m1.36 0H9.1M5.05 0V5.29m0 1.49V9M5.05 7h.55m1.67 0h.78m1.4 0h.25M7.85 7v2.7"/></g>
+        </g>
+        <g class="plan-number" data-room="0" transform="translate(68.97 188.79)"><circle r="10"/><text y=".5">01</text></g>
+        <g class="plan-number" data-room="1" transform="translate(68.72 85.47)"><circle r="10"/><text y=".5">02</text></g>
+        <g class="plan-number" data-room="2" transform="translate(160.48 111.55)"><circle r="10"/><text y=".5">03</text></g>
+        <g class="plan-number" data-room="3" transform="translate(162.45 44.39)"><circle r="10"/><text y=".5">04</text></g>
+        <g class="plan-number" data-room="4" transform="translate(242.40 50.30)"><circle r="10"/><text y=".5">05</text></g>
+        <g class="plan-number" data-room="5" transform="translate(193.69 220.77)"><circle r="10"/><text y=".5">06</text></g>
+        <g id="position" pointer-events="none">
+          <path d="M0 0L-10 -18Q0 -24 10 -18Z" fill="#c56739" opacity=".35"/>
+          <circle r="5" fill="#ae4c27" stroke="#fff" stroke-width="1.6"/>
+        </g>
+        <g class="north" transform="translate(270 221)"><path d="M0 25V5m-4 4 4-5 4 5"/><text y="0" text-anchor="middle">N</text></g>
+      </svg>
+      <nav class="chapters" aria-label="Jump to a room">
+        <button data-room="0"><span class="list-index">01</span><span>Living room</span><time>0:00</time><svg viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></button>
+        <button data-room="1"><span class="list-index">02</span><span>Kitchen</span><time>0:04</time><svg viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></button>
+        <button data-room="2"><span class="list-index">03</span><span>Hallway</span><time>0:10</time><svg viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></button>
+        <button data-room="3"><span class="list-index">04</span><span>Bathroom</span><time>0:15</time><svg viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></button>
+        <button data-room="4"><span class="list-index">05</span><span>Walk-in closet</span><time>0:22</time><svg viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></button>
+        <button data-room="5"><span class="list-index">06</span><span>Bedroom</span><time>0:30</time><svg viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></button>
+      </nav>
+    </aside>
+  </main>
+</body>
+</html>
