@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paper styles</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face { font-family: "Paper Mono"; src: url(fonts/paper-mono.woff2) format("woff2"); font-weight: 100 800; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #e7e8ea; color: #1b1b1b; font: 13px/1.4 -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+#stage { position: fixed; inset: 0; overflow: hidden; touch-action: none; cursor: grab; outline: none; }
+#stage.drag { cursor: grabbing; }
+#cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.sheet { position: absolute; left: 0; top: 0; width: 1260px; height: 891px; box-shadow: 0 1px 14px rgba(20,24,32,.13); }
+.sheet svg { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; }
+.sheet svg > rect:first-child { fill: var(--paper); }
+.sheet.in { animation: in .28s ease-out; }
+@keyframes in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sheet.in { animation: none; } }
+
+#panel { position: fixed; top: 16px; right: 16px; width: 268px; padding: 14px; background: #fff; border-radius: 6px; box-shadow: 0 1px 10px rgba(20,24,32,.16); }
+h1 { margin: 0 0 12px; font-size: 14px; font-weight: 700; }
+.row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.row > span { width: 58px; flex: none; }
+.dd { position: relative; flex: 1; min-width: 0; }
+button, .btn { font: inherit; color: inherit; background: #f3f3f4; border: 1px solid #a9abb0; border-radius: 4px; cursor: pointer; }
+button:hover, .btn:hover { background: #e9eaec; }
+button:focus-visible, .btn:focus-visible, #stage:focus-visible { outline: 2px solid #2f74e6; outline-offset: 1px; }
+.dd > button { width: 100%; height: 30px; padding: 0 26px 0 9px; text-align: left; background: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dd > button::after { content: ""; position: absolute; right: 11px; top: 10px; width: 6px; height: 6px; border: solid #444; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.dd > button[aria-expanded=true] { outline: 2px solid #2f74e6; }
+.dd ul { position: absolute; z-index: 5; right: 0; top: -5px; min-width: 100%; margin: 0; padding: 5px; list-style: none; background: #434345; color: #fff; border-radius: 8px; box-shadow: 0 8px 26px rgba(0,0,0,.32); outline: none; }
+.dd ul[hidden] { display: none; }
+.dd li { position: relative; padding: 6px 14px 6px 26px; border-radius: 5px; white-space: nowrap; cursor: pointer; }
+.dd li.on { background: #2f74e6; }
+.dd li[aria-selected=true]::before { content: "✓"; position: absolute; left: 9px; }
+.btn { display: block; width: 100%; padding: 6px 10px; margin-top: 8px; text-align: center; text-decoration: none; }
+#log { margin: 12px 0 0; min-height: 4.2em; font: 11px/1.45 ui-monospace, Menlo, Consolas, "Liberation Mono", monospace; color: #333; }
+#log div:not(:first-child) { color: #83868c; }
+#zoom { position: fixed; left: 16px; bottom: 16px; display: flex; background: #fff; border-radius: 6px; box-shadow: 0 1px 10px rgba(20,24,32,.16); overflow: hidden; }
+#zoom button { border: 0; border-radius: 0; background: none; height: 36px; min-width: 38px; padding: 0 11px; font-size: 14px; }
+#zoom button:hover { background: #eeeff1; }
+
+@media (max-width: 720px) {
+  #panel { top: auto; bottom: 0; left: 0; right: 0; width: auto; border-radius: 14px 14px 0 0; padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); }
+  h1, #log div:not(:first-child) { display: none; }
+  #log { min-height: 0; margin-top: 10px; }
+  .dd > button { height: 40px; font-size: 15px; } .dd > button::after { top: 14px; }
+  .dd ul { top: auto; bottom: -4px; font-size: 15px; } .dd li { padding-block: 10px; }
+  .btns { display: flex; gap: 8px; } .btn { padding: 10px; }
+  #zoom { bottom: auto; top: 12px; left: 12px; }
+  #zoom button { height: 40px; min-width: 42px; }
+}
+</style>
+</head>
+<body>
+<div id="stage" tabindex="0" role="img" aria-label="Furnished floor plan sheet"><div id="cam"></div></div>
+<div id="zoom"><button data-z="out" aria-label="Zoom out">−</button><button data-z="fit">Fit</button><button data-z="in" aria-label="Zoom in">+</button></div>
+<section id="panel">
+  <h1>Paper styles</h1>
+  <div class="row"><span id="l1">Style</span><div class="dd" id="style"></div></div>
+  <div class="row"><span id="l2">Override</span><div class="dd" id="override"></div></div>
+  <div class="btns"><a class="btn" id="svg" role="button" href="#">Download SVG</a><a class="btn" id="pdf" role="button" href="#">Download PDF</a></div>
+  <div id="log" aria-live="polite"></div>
+</section>
+<script src="app.js"></script>
+</body>
+</html>
