@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stackwell Wholesale: order by the case</title>
+<style>
+@font-face{font-family:"Familjen Grotesk";src:url(fonts/familjen.woff2) format("woff2");font-weight:400 700;font-display:block}
+:root{--wall:#12453a;--wall-2:#0c362d;--on-wall:#eaf4ef;--on-wall-2:#b3d0c5;--ground:#edf3f1;--sheet:#fff;--ink:#10261f;--ink-2:#47605a;--line:#cfdcd7;--butter:#ffd45e;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding:24px 0 110px}
+body{font:400 1rem/1.45 "Familjen Grotesk",sans-serif;background:var(--ground);color:var(--ink);font-variant-numeric:tabular-nums;padding-bottom:88px;-webkit-font-smoothing:antialiased}
+::selection{background:var(--butter);color:var(--ink)}
+:focus-visible{outline:3px solid var(--butter);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+button,input{font:inherit;color:inherit}
+.wall{background:var(--wall);color:var(--on-wall)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 28px 0;max-width:1080px;margin:auto}
+.name{font-weight:700;font-size:1.125rem;letter-spacing:-.01em}
+.vat{color:var(--on-wall-2);font-size:.9375rem}
+.head{max-width:1080px;margin:auto;padding:22px 28px 6px}
+h1{font-size:2rem;line-height:1.1;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.shelf{position:relative;max-width:1080px;margin:auto;padding:0 28px}
+.shelf svg{display:block;width:100%;overflow:visible}
+.break{stroke:var(--on-wall-2);stroke-width:1;stroke-dasharray:2 5;opacity:.75}
+.break-t{fill:var(--butter);font-size:14px;font-weight:600}.break-n{fill:var(--on-wall-2);font-size:14px}
+.over{fill:var(--on-wall);font-size:14px;font-weight:700;text-anchor:middle}
+.new{animation:drop .32s var(--ease) both}
+@keyframes drop{from{transform:translateY(-22px);opacity:0}}
+.board{background:var(--wall-2);border-top:5px solid #2b6b5b}
+.slots{display:grid;grid-template-columns:repeat(6,1fr);max-width:1080px;margin:auto;padding:0 28px 0 94px;list-style:none}
+.slots a{display:block;text-align:center;padding:10px 2px 13px;color:inherit;text-decoration:none;line-height:1.25;font-size:.9375rem}
+.slots a:hover .q{text-decoration:underline;text-underline-offset:3px}
+.slots .q{display:block;font-weight:700;font-size:1.0625rem}
+.slots .n{color:var(--on-wall-2)}
+.slots .off{color:var(--butter)}
+main{max-width:1080px;margin:auto;padding:14px 28px 32px}
+.items{list-style:none;padding:0}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr) 148px 132px 84px;gap:0 16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.pic{display:block;width:64px;height:42px}
+h2{font-size:1.125rem;line-height:1.25;font-weight:700}
+.meta,.hint{color:var(--ink-2);font-size:.9375rem}
+.price,.hint{white-space:nowrap}
+.price{font-weight:600;font-size:1.0625rem}
+.price s{color:var(--ink-2);font-weight:400;margin-right:6px}
+.hint b{color:var(--ink);font-weight:600;background:var(--butter);padding:1px 6px;border-radius:4px}
+.step{display:grid;grid-template-columns:44px 1fr 44px;height:44px;border:1.5px solid var(--ink);border-radius:8px;background:var(--sheet)}
+.step button{border:0;background:none;cursor:pointer;display:grid;place-items:center;border-radius:6px;transition:background .15s}
+.step button:hover{background:#dcebe5}.step button:active{background:#c3dbd1}
+.step button:disabled{color:#93a59f;cursor:default;background:none}
+.step input{width:100%;min-width:0;border:0;background:none;text-align:center;font-weight:700;font-size:1.0625rem;appearance:textfield;-moz-appearance:textfield;border-radius:4px}
+.step input::-webkit-inner-spin-button{appearance:none;margin:0}
+.sum{text-align:right;font-weight:700;font-size:1.0625rem}
+.sum.zero{color:var(--ink-2);font-weight:400}
+.bar{position:fixed;inset:auto 0 0;background:var(--sheet);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(16,38,31,.09);z-index:3}
+.bar>div{max-width:1080px;margin:auto;padding:13px 28px;display:flex;align-items:center;gap:20px;min-height:74px}
+.tot{font-size:1.5rem;font-weight:700;line-height:1.15;letter-spacing:-.01em}
+.say{color:var(--ink-2);font-size:.9375rem}
+.acts{margin-left:auto;display:flex;gap:8px}
+.go,.clear{height:48px;border-radius:8px;cursor:pointer;font-weight:700;padding:0 22px;white-space:nowrap;transition:background .15s}
+.go{background:var(--butter);border:1.5px solid var(--ink)}.go:hover{background:#ffc62e}.go:active{background:#f2b50f}
+.go:disabled{background:#e3eae7;border-color:#b9c8c2;color:#5a6f69;cursor:default}
+.clear{background:none;border:0;padding:0 12px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.clear:hover{background:#e6efeb}
+[hidden]{display:none!important}
+@media(max-width:640px){
+ .top,.head,.shelf,.slots,main{padding-left:16px;padding-right:16px}
+ .slots{padding-left:66px;padding-right:16px}.break-t,.break-n{font-size:12.5px}
+ h1{font-size:1.625rem}.head{padding-top:16px}
+ .slots a{font-size:.8125rem;padding:8px 1px 11px}
+ .item{grid-template-columns:64px minmax(0,1fr) 138px;gap:4px 14px;padding:16px 0}
+ .pic{width:64px;height:42px;grid-row:1}
+ .cost{grid-column:1/3;grid-row:2}.step{grid-column:3;grid-row:1}.sum{grid-column:3;grid-row:2;align-self:start}
+ .bar>div{padding:12px 16px;gap:8px}.tot{font-size:1.3125rem}.go{padding:0 16px}.clear{padding:0 8px}
+}
+@media(prefers-reduced-motion:reduce){.new{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wall">
+  <div class="top"><span class="name">Stackwell Wholesale</span><span class="vat">Prices exclude VAT</span></div>
+  <div class="head"><h1>Stack your order by the case</h1></div>
+  <div class="shelf"><svg id="shelf" role="img" aria-label="Your order drawn as stacks, one layer per case"></svg></div>
+  <div class="board"><ul class="slots" id="slots"></ul></div>
+</header>
+<main><ul class="items" id="items"></ul></main>
+<section class="bar" aria-label="Order total"><div>
+  <div aria-live="polite"><div class="tot" id="tot"></div><div class="say" id="say"></div></div>
+  <div class="acts"><button class="clear" id="clear">Clear</button><button class="go" id="go">Place order</button></div>
+</div></section>
+<script>
+const P=[
+ {id:'dinner',n:'Dinner plate',s:'27 cm',short:'Dinner',c:3.4,k:24,q:6,g:'#f3f6f4',d:'#5d83b5',w:1,t:'plate'},
+ {id:'soup',n:'Soup bowl',s:'18 cm',short:'Soup',c:2.9,k:24,q:4,g:'#f0a350',d:'#a9601a',w:.76,t:'bowl'},
+ {id:'mug',n:'Stacking mug',s:'30 cl',short:'Mug',c:2.2,k:36,q:9,g:'#e8604a',d:'#93291a',w:.5,t:'mug'},
+ {id:'tumbler',n:'Tumbler',s:'35 cl',short:'Tumbler',c:1.1,k:48,q:20,g:'#a5dbe2',d:'#3f8792',w:.42,t:'glass'},
+ {id:'side',n:'Side plate',s:'20 cm',short:'Side',c:2.3,k:24,q:3,g:'#a9cf8f',d:'#4c7a35',w:.74,t:'plate'},
+ {id:'serving',n:'Serving bowl',s:'26 cm',short:'Serving',c:7.8,k:6,q:2,g:'#6f9be0',d:'#264f94',w:.95,t:'bowl'}];
+const $=i=>document.getElementById(i),eur=v=>'€'+v.toLocaleString('en-IE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const off=q=>q>=20?.15:q>=5?.08:0,CAP=24;
+let placed=false,shown=P.map(p=>p.q);
+
+/* one item in side profile: rim at y=0, body hangs below */
+function piece(p,w,h){const a=w/2,o=`fill="${p.g}" stroke="${p.d}" stroke-width="1.2" stroke-linejoin="round"`;
+ if(p.t=='plate')return `<path ${o} d="M${-a} 0H${a}C${a*.8} ${h*.75} ${a*.62} ${h} ${a*.5} ${h}H${-a*.5}C${-a*.62} ${h} ${-a*.8} ${h*.75} ${-a} 0Z"/>`;
+ if(p.t=='bowl')return `<path ${o} d="M${-a} 0H${a}C${a*.97} ${h*.55} ${a*.72} ${h*.88} ${a*.42} ${h*.9}V${h}H${-a*.42}V${h*.9}C${-a*.72} ${h*.88} ${-a*.97} ${h*.55} ${-a} 0Z"/>`;
+ if(p.t=='mug')return `<path fill="none" stroke="${p.d}" stroke-width="6.4" d="M${a} ${h*.2}c${a*.62} 0 ${a*.62} ${h*.52} ${-a*.04} ${h*.52}"/><path fill="none" stroke="${p.g}" stroke-width="4" d="M${a} ${h*.2}c${a*.62} 0 ${a*.62} ${h*.52} ${-a*.04} ${h*.52}"/><path ${o} d="M${-a} 0H${a}L${a*.9} ${h*.86}Q${a*.88} ${h} ${a*.7} ${h}H${-a*.7}Q${-a*.88} ${h} ${-a*.9} ${h*.86}Z"/>`;
+ return `<path ${o} d="M${-a} 0H${a}L${a*.74} ${h}H${-a*.74}Z"/><path fill="none" stroke="#fff" stroke-width="1.6" opacity=".7" d="M${-a*.62} ${h*.16}L${-a*.5} ${h*.8}"/>`}
+const depth=(p,b)=>b*({plate:.42,bowl:p.id=='serving'?1.05:.95,mug:1.25,glass:1.5}[p.t]);
+
+function shelf(from){
+ const el=$('shelf'),W=el.clientWidth,ph=W<560,u=ph?4.8:6.6,b=ph?22:30,H=b+CAP*u+22,gut=ph?50:66,sw=(W-gut)/6,iw=Math.min(sw*.86,128);
+ el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.style.height=H+'px';
+ const y=n=>H-b-(n-1)*u;let o='';
+ for(const[n,t]of[[5,'8% off'],[20,'15% off']])o+=`<line class="break" x1="0" x2="${W}" y1="${y(n)}" y2="${y(n)}"/><text class="break-n" x="0" y="${y(n)-6}">${n} cases</text><text class="break-t" x="0" y="${y(n)+16}">${t}</text>`;
+ P.forEach((p,i)=>{const x=gut+sw*(i+.5)-(p.t=='mug'?iw*.06:0),w=iw*p.w,h=p.t=='plate'?b*.4:b,n=Math.min(p.q,CAP);if(!n)return;
+  let g='';
+  /* a case of plates is already a pile, so its first rim sits as high as a mug's */
+  if(p.t=='plate')for(const k of[0,.5])g+=`<g transform="translate(${x} ${H-h-(b-h)*k})">${piece(p,w,h)}</g>`;
+  /* bottom first; each later case nests on the one below */
+  for(let j=1;j<=n;j++){const isNew=from&&j>Math.min(from[i],CAP);
+   const yy=y(j);
+   g+=`<g transform="translate(${x} ${yy})"><g${isNew?` class="new" style="animation-delay:${(j-Math.min(from[i],CAP)-1)*22}ms"`:''}>${piece(p,w,h)}</g></g>`}
+  if(p.q>CAP)g+=`<text class="over" x="${x}" y="${y(n)-7}">+${p.q-CAP}</text>`;
+  o+=g});
+ el.innerHTML=o}
+
+$('items').innerHTML=P.map((p,i)=>`<li class="item" id="${p.id}"><svg class="pic" viewBox="-60 -8 120 78" aria-hidden="true">${(p.t=='plate'?[16,6,-4]:[0]).map(k=>`<g transform="translate(${p.t=='mug'?-8:0} ${30-depth(p,46)/2+k})">${piece(p,110*p.w,depth(p,46))}</g>`).join('')}</svg>
+<div><h2>${p.n}</h2><p class="meta">${p.s}, ${p.k} per case</p></div>
+<div class="cost"><p class="price"></p><p class="hint"></p></div>
+<div class="step"><button data-d="-1" data-i="${i}" aria-label="One case fewer, ${p.n}"><svg width="16" height="16" aria-hidden="true"><path d="M2 8h12" stroke="currentColor" stroke-width="2"/></svg></button><input inputmode="numeric" type="number" min="0" max="99" data-i="${i}" aria-label="Cases of ${p.n}"><button data-d="1" data-i="${i}" aria-label="One case more, ${p.n}"><svg width="16" height="16" aria-hidden="true"><path d="M2 8h12M8 2v12" stroke="currentColor" stroke-width="2"/></svg></button></div>
+<p class="sum"></p></li>`).join('');
+
+function draw(from){
+ let tot=0,full=0,cases=0;
+ P.forEach((p,i)=>{const r=$(p.id),o=off(p.q),unit=Math.round(p.c*(1-o)*100)/100,line=unit*p.k*p.q;tot+=line;full+=p.c*p.k*p.q;cases+=p.q;
+  r.querySelector('.price').innerHTML=(o?`<s>${eur(p.c)}</s>`:'')+eur(unit)+' each';
+  const m=(p.q<5?5:20)-p.q;
+  r.querySelector('.hint').innerHTML=p.q>=20?'<b>15% off</b>':p.q>=5?`<b>8% off</b> 15% from 20`:p.q>=3?`${m} more for 8% off`:'8% off from 5 cases';
+  const inp=r.querySelector('input');if(document.activeElement!=inp||from)inp.value=p.q;
+  r.querySelector('[data-d="-1"]').disabled=!p.q;r.querySelector('[data-d="1"]').disabled=p.q>98;
+  const s=r.querySelector('.sum');s.textContent=eur(line);s.classList.toggle('zero',!p.q)});
+ $('slots').innerHTML=P.map(p=>`<li><a href="#${p.id}"><span class="q${off(p.q)?' off':''}">${p.q}</span><span class="n">${p.short}</span></a></li>`).join('');
+ $('tot').textContent=placed?'Order placed':eur(tot);
+ $('say').textContent=placed?`${cases} cases, ${eur(tot)}`:cases?`${cases} cases`+(full-tot>.005?`, ${eur(full-tot)} saved`:''):'Add a case to start your order';
+ $('go').disabled=!cases;$('go').textContent=placed?'Start a new order':'Place order';$('clear').hidden=placed||!cases;
+ shelf(from)}
+function set(i,q){const from=P.map(p=>p.q);placed=false;P[i].q=Math.max(0,Math.min(99,Math.round(q)||0));draw(from)}
+$('items').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(+b.dataset.i,P[b.dataset.i].q+ +b.dataset.d)});
+$('items').addEventListener('change',e=>set(+e.target.dataset.i,+e.target.value));
+const empty=()=>{P.forEach(p=>p.q=0);placed=false;draw()};
+$('clear').onclick=empty;$('go').onclick=()=>{if(placed)return empty();placed=true;draw()};
+addEventListener('resize',()=>shelf());document.fonts.ready.then(()=>draw());draw();
+</script>
+<script src="../scan.js"></script>
+</body>
+</html>

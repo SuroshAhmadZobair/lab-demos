@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same shop page, without and with Impeccable</title>
+<style>
+@font-face{font-family:"Familjen Grotesk";src:url(fonts/familjen.woff2) format("woff2");font-weight:400 700;font-display:block}
+:root{--bg:#22282b;--ink:#f1f4f4;--ink-2:#b4bfc2;--mark:#ffb900;--ok:#8fd8a8}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font:400 1rem/1.35 "Familjen Grotesk",sans-serif;background:var(--bg);color:var(--ink);display:grid;grid-template:auto 1fr/1fr 1fr;gap:0 14px;padding:0 14px 14px;height:100dvh;overflow:hidden;font-variant-numeric:tabular-nums}
+.pane{display:contents}
+.cap{display:flex;align-items:center;gap:14px;min-height:72px;padding:12px 4px;min-width:0}
+.cap h2{font-size:1.375rem;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.res{color:var(--ink-2);font-size:1.0625rem;white-space:nowrap}
+.res.bad{color:var(--mark);font-weight:600}.res.good{color:var(--ok);font-weight:600}
+.view{grid-row:2;min-height:0;display:flex}
+iframe{flex:1;width:100%;border:0;border-radius:10px;background:#fff}
+#a .cap,#a .view{grid-column:1}#b .cap,#b .view{grid-column:2}.cap{grid-row:1}
+#scan{margin-left:auto;font:700 1rem "Familjen Grotesk",sans-serif;height:46px;padding:0 20px;border:0;border-radius:8px;background:var(--mark);color:#1b1f21;cursor:pointer;white-space:nowrap;transition:background .15s}
+#scan:hover{background:#ffcb3d}#scan:active{background:#eaa800}#scan:disabled{background:#59646a;color:#f1f4f4;cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tabs{display:none}
+@media(max-width:860px){
+ body{display:flex;flex-direction:column;padding:0;gap:0}
+ .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 8px 0}
+ .tabs button{font:600 1rem "Familjen Grotesk",sans-serif;height:46px;border:0;border-radius:8px 8px 0 0;background:none;color:var(--ink-2);cursor:pointer}
+ .tabs button[aria-pressed=true]{background:#3a4449;color:var(--ink)}
+ .pane .view{order:1;flex:1}.pane .cap{order:2;min-height:0;padding:10px 12px}
+ .cap h2{display:none}.pane.off .cap,.pane.off .view{position:absolute;left:-200vw;width:100vw;height:80dvh;visibility:hidden}
+ iframe{border-radius:0}
+ #scan{order:3;margin:0 12px 12px;flex:none;height:48px}
+}
+</style>
+</head>
+<body>
+<div class="tabs"><button data-t="a" aria-pressed="true">Without</button><button data-t="b" aria-pressed="false">With Impeccable</button></div>
+<section class="pane" id="a"><div class="cap"><h2>Without</h2><p class="res" aria-live="polite">Not scanned yet</p></div><div class="view"><iframe src="without/index.html" title="Shop page made without the skill"></iframe></div></section>
+<section class="pane off" id="b"><div class="cap"><h2>With Impeccable</h2><p class="res" aria-live="polite">Not scanned yet</p></div><div class="view"><iframe src="with/index.html" title="Shop page made with the skill"></iframe></div></section>
+<button id="scan">Scan both pages</button>
+<script>
+const panes=['a','b'].map(i=>{const el=document.getElementById(i);return{el,f:el.querySelector('iframe'),r:el.querySelector('.res')}});
+const btn=document.getElementById('scan'),wide=matchMedia('(min-width:861px)');let on=false,wait=0;
+const seat=()=>wide.matches?panes[1].el.querySelector('.cap').append(btn):document.body.append(btn);seat();wide.onchange=seat;
+const tell=(cmd)=>panes.forEach(p=>p.f.contentWindow.postMessage({cmd},'*'));
+const done=()=>{if(--wait>0)return;on=true;btn.disabled=false;btn.textContent='Hide the markings'};
+btn.onclick=()=>{if(on){on=false;tell('clear');btn.textContent='Scan both pages';return}
+  wait=2;btn.disabled=true;btn.textContent='Scanning';tell('scan')};
+addEventListener('message',e=>{const p=panes.find(p=>p.f.contentWindow===e.source);if(!p||e.data.from!=='pane')return;
+  if(e.data.type==='error'){p.r.className='res bad';p.r.textContent='Scan failed: '+e.data.message;done()}
+  if(e.data.type==='found'){const n=e.data.groups.flatMap(g=>g.findings).filter(f=>!f.advisory).length;
+    p.r.className='res '+(n?'bad':'good');p.r.textContent=n?`${n} problem${n>1?'s':''} found`:'No problems found';done()}});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{panes.forEach(p=>p.el.classList.toggle('off',p.el.id!==b.dataset.t));document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+</script>
+</body>
+</html>

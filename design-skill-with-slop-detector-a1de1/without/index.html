@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stackwell Wholesale</title>
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:#f8fafc;color:#0f172a;line-height:1.6}
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 32px;background:#fff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:5}
+.logo{font-weight:800;font-size:18px;background:linear-gradient(135deg,#6366f1,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:24px;font-size:14px;color:#64748b}
+.cart{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border:0;border-radius:999px;padding:9px 18px;font:600 14px Inter}
+.hero{text-align:center;padding:56px 24px 40px}
+.badge{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#7c3aed;background:#ede9fe;border-radius:999px;padding:5px 14px;margin-bottom:16px}
+h1{font-size:44px;line-height:1.1;font-weight:800;letter-spacing:-.03em;margin-bottom:14px}
+h1 span{background:linear-gradient(135deg,#6366f1,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#64748b;max-width:480px;margin:0 auto}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:0 32px 40px;max-width:1100px;margin:auto}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px;box-shadow:0 4px 24px rgba(99,102,241,.08)}
+.icon{width:44px;height:44px;border-radius:12px;background:#ede9fe;display:grid;place-items:center;font-size:20px;margin-bottom:14px}
+.card h3{font-size:16px;margin-bottom:4px}
+.card p{font-size:14px;color:#94a3b8}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:0 32px 120px;max-width:1100px;margin:auto}
+.products h2{grid-column:1/-1;font-size:26px;letter-spacing:-.02em}
+.thumb{height:120px;border-radius:12px;background:linear-gradient(135deg,#e0e7ff,#f3e8ff);display:grid;place-items:center;font-size:48px;margin-bottom:16px}
+.price{font-size:24px;font-weight:700;color:#6366f1}
+.price small{font-size:12px;color:#94a3b8;font-weight:500}
+.tier{border-left:4px solid #8b5cf6;background:#f5f3ff;border-radius:8px;padding:10px 12px;font-size:12px;color:#64748b;margin:12px 0}
+.row{display:flex;gap:8px}
+.row input{width:64px;border:1px solid #e2e8f0;border-radius:10px;padding:8px;font:14px Inter}
+.row button{flex:1;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border:0;border-radius:10px;font:600 14px Inter;padding:10px;cursor:pointer;transition:all .3s}
+.row button:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(99,102,241,.4)}
+@media(max-width:760px){.links{display:none}nav{padding:14px 18px}.hero{padding:40px 20px 30px}h1{font-size:34px}.features,.products{grid-template-columns:1fr;padding-left:18px;padding-right:18px;gap:16px}}
+</style>
+</head>
+<body>
+<nav><div class="logo">Stackwell</div><div class="links"><span>Products</span><span>Pricing</span><span>Orders</span><span>Support</span></div><button class="cart" id="cart">Cart (0)</button></nav>
+<section class="hero"><div class="badge">✨ Wholesale made simple</div><h1>Stock your kitchen <span>smarter</span></h1><p>Premium tableware at unbeatable wholesale prices. Order in bulk, save more, and get back to what matters — your guests.</p></section>
+<section class="features">
+<div class="card"><div class="icon">⚡</div><h3>Fast Delivery</h3><p>Get your order delivered in as little as 48 hours.</p></div>
+<div class="card"><div class="icon">💰</div><h3>Bulk Savings</h3><p>The more you order, the more you save.</p></div>
+<div class="card"><div class="icon">🛡️</div><h3>Quality Guaranteed</h3><p>Every product is tested and built to last.</p></div>
+</section>
+<section class="products" id="p"><h2>Popular Products</h2></section>
+<script>
+const P=[['🍽️','Dinner plate 27 cm',3.4,24],['🥣','Soup bowl 18 cm',2.9,24],['☕','Stacking mug 30 cl',2.2,36],['🥛','Tumbler 35 cl',1.1,48],['🥗','Side plate 20 cm',2.3,24],['🍲','Serving bowl 26 cm',7.8,6]];
+let n=0;
+p.insertAdjacentHTML('beforeend',P.map(([e,t,c,k])=>`<div class="card"><div class="thumb">${e}</div><h3>${t}</h3><div class="price">€${c.toFixed(2)} <small>/ piece</small></div><div class="tier">Case of ${k} · Save 8% on 5+ cases · Save 15% on 20+ cases</div><div class="row"><input type="number" min="1" value="1" aria-label="Cases of ${t}"><button>Add to Cart</button></div></div>`).join(''));
+p.addEventListener('click',e=>{if(e.target.tagName!='BUTTON')return;n+=+e.target.previousElementSibling.value||0;cart.textContent=`Cart (${n})`});
+</script>
+<script src="../scan.js"></script>
+</body>
+</html>
