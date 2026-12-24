@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent graph: wholesale order pad</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header>
+  <div class="goal"><h1>Build an order pad for a wholesale web shop</h1></div>
+  <div class="ctl"><button id="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4.5v15l12.5-7.5z"/><path class="i-pause" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+  <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Time in the run"><output id="clock">0:00</output></div>
+</header>
+<main>
+  <section id="stage" aria-label="Agent graph"><svg id="wires" aria-hidden="true"></svg><div id="nodes"></div></section>
+  <aside id="drawer" hidden><button id="close" aria-label="Close">×</button><h2></h2><div class="tabs"></div><div class="body"></div></aside>
+  <section id="compare">
+    <div class="rules"><h2>Shop rules</h2><p class="key"><span>One prompt</span><span>Graph</span></p><ol id="rules"></ol></div>
+    <article class="pad" id="p-single"><div class="top"><h2>One prompt</h2><p class="meta"></p></div><div class="say" aria-live="polite"></div><div class="frame"></div></article>
+    <article class="pad" id="p-graph"><div class="top"><h2>Graph</h2><p class="meta"></p></div><div class="say" aria-live="polite"></div><div class="frame"></div></article>
+  </section>
+</main>
+<script src="run.js"></script><script src="checks.js"></script><script src="app.js"></script>
+</body></html>

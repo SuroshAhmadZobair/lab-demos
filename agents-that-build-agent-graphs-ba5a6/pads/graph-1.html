@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Order pad | Northbarn Supply</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: #f3f4f1;
+  color: #1c2320;
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  overflow-wrap: break-word;
+}
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid #1f6b52;
+  outline-offset: 2px;
+}
+.top { background: #fff; border-bottom: 1px solid #dde1dc; }
+.top-inner { max-width: 1200px; margin: 0 auto; padding: 1rem; min-width: 0; }
+.brand { margin: 0; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #1f6b52; }
+h1 { margin: .15rem 0 0; font-size: 1.5rem; line-height: 1.2; }
+.lede { margin: .25rem 0 0; color: #56605b; font-size: .95rem; }
+.layout { max-width: 1200px; margin: 0 auto; padding: 1rem; display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+.products { display: grid; gap: 1rem; min-width: 0; }
+.card { background: #fff; border: 1px solid #dde1dc; border-radius: 10px; padding: 1rem; min-width: 0; }
+.card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 1rem; }
+.card h2 { margin: 0; font-size: 1.15rem; min-width: 0; overflow-wrap: anywhere; }
+.price { margin: 0; font-variant-numeric: tabular-nums; font-weight: 600; color: #1f6b52; }
+.min, .hint { margin: .6rem 0 0; font-size: .92rem; padding: .4rem .6rem; border-radius: 6px; }
+.min { background: #fdf3e4; color: #6b3f00; border: 1px solid #efd3a6; }
+.hint { background: #eef6f2; color: #1f5a46; border: 1px solid #cfe3d9; }
+.rows { list-style: none; margin: .5rem 0 0; padding: 0; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .75rem 0; border-top: 1px solid #eceeea; min-width: 0; }
+.info { flex: 1 1 10rem; min-width: 0; display: grid; gap: .1rem; }
+.colour { font-weight: 600; overflow-wrap: anywhere; }
+.sku { font: .85rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #56605b; overflow-wrap: anywhere; }
+.stock { font-size: .88rem; color: #56605b; overflow-wrap: anywhere; }
+.stock strong { display: inline-block; padding: 0 .4rem; border: 1px solid #8a5a12; border-radius: 4px; color: #6b3f00; background: #fdf3e4; font-weight: 700; }
+.row.is-out { background: #f6f7f5; color: #6b726e; }
+.row.is-out .colour, .row.is-out .sku { color: #6b726e; }
+.ctrl { display: flex; align-items: center; gap: .3rem; flex: 0 0 auto; }
+.step { min-width: 2.5rem; height: 2.5rem; border: 1px solid #9aa39e; background: #fff; color: #1c2320; border-radius: 8px; font: inherit; font-size: 1.25rem; line-height: 1; cursor: pointer; }
+.step:hover:not(:disabled) { background: #eef6f2; }
+.step:disabled, .qty:disabled { opacity: .5; cursor: not-allowed; }
+.qty { width: 4.75rem; height: 2.5rem; padding: 0 .25rem; text-align: center; font: inherit; font-size: 1rem; font-variant-numeric: tabular-nums; border: 1px solid #9aa39e; border-radius: 8px; background: #fff; color: #1c2320; }
+.line { margin-left: auto; min-width: 5.5rem; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.side { display: grid; gap: 1rem; align-content: start; min-width: 0; }
+.panel { background: #fff; border: 1px solid #dde1dc; border-radius: 10px; padding: 1rem; min-width: 0; }
+.panel h2 { margin: 0 0 .75rem; font-size: 1.1rem; }
+.totals { margin: 0; }
+.totals div { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; }
+.totals dt { color: #56605b; }
+.totals dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; overflow-wrap: anywhere; min-width: 0; }
+.totals .grand { border-top: 1px solid #dde1dc; margin-top: .35rem; padding-top: .6rem; }
+.totals .grand dt, .totals .grand dd { color: #1c2320; font-size: 1.15rem; font-weight: 700; }
+.freight-note { margin: .5rem 0 0; font-size: .85rem; color: #56605b; }
+.order-note { margin: .75rem 0 0; font-size: .92rem; color: #6b3f00; }
+.primary { display: block; width: 100%; min-height: 2.75rem; margin-top: 1rem; padding: .6rem 1rem; border: 0; border-radius: 8px; background: #1f6b52; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.primary:hover:not(:disabled) { background: #185842; }
+.primary:disabled { background: #d5dbd7; color: #4d5651; cursor: not-allowed; }
+.status { margin: .75rem 0 0; min-height: 1.4em; font-weight: 600; color: #1f5a46; overflow-wrap: anywhere; }
+.field-label { display: block; font-weight: 600; margin-bottom: .35rem; }
+.paste textarea { display: block; width: 100%; min-width: 0; min-height: 7rem; padding: .5rem .6rem; font: .95rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; border: 1px solid #9aa39e; border-radius: 8px; background: #fff; color: #1c2320; resize: vertical; }
+.help { margin: .35rem 0 0; font-size: .85rem; color: #56605b; }
+.secondary { min-height: 2.5rem; margin-top: .6rem; padding: .5rem .9rem; border: 1px solid #1f6b52; border-radius: 8px; background: #fff; color: #1f6b52; font: inherit; font-weight: 600; cursor: pointer; }
+.secondary:hover { background: #eef6f2; }
+.paste-status { margin: .5rem 0 0; min-height: 1.2em; font-size: .9rem; color: #1f5a46; }
+.errors { margin: .6rem 0 0; padding: .6rem .6rem .6rem 1.6rem; border: 1px solid #e0b4b4; background: #fdf1f1; color: #7a1c1c; border-radius: 8px; font-size: .92rem; overflow-wrap: anywhere; }
+.errors li + li { margin-top: .25rem; }
+@media (min-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); align-items: start; }
+  .side { position: sticky; top: 1rem; align-self: start; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <p class="brand">Northbarn Supply</p>
+    <h1>Order pad</h1>
+    <p class="lede">Wholesale ordering. Prices in euro per unit, before freight. Quantities are sold in cases.</p>
+  </div>
+</header>
+
+<div class="layout">
+  <main class="products" id="catalogue" aria-label="Products"></main>
+
+  <aside class="side" aria-label="Order and paste">
+    <section class="panel summary" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Order summary</h2>
+      <dl class="totals">
+        <div><dt>Goods</dt><dd data-testid="goods">€0.00</dd></div>
+        <div><dt>Freight</dt><dd data-testid="freight">€0.00</dd></div>
+        <div class="grand"><dt>Total</dt><dd data-testid="total">€0.00</dd></div>
+      </dl>
+      <p class="freight-note">Freight is €35.00 on orders under €500.00 of goods. Free from €500.00.</p>
+      <p class="order-note" id="order-note"></p>
+      <button type="button" class="primary" data-testid="place-order" id="place-order" disabled>Place order</button>
+      <p class="status" role="status" id="order-status"></p>
+    </section>
+
+    <section class="panel paste" aria-labelledby="paste-heading">
+      <h2 id="paste-heading">Paste an order</h2>
+      <label class="field-label" for="paste-text">One product per line: SKU, then quantity</label>
+      <textarea id="paste-text" data-testid="paste-text" rows="5" spellcheck="false" placeholder="MUG-WHT 24&#10;TWL-NAT, 40"></textarea>
+      <p class="help">Lines replace the quantity for that SKU. Other SKUs stay as they are.</p>
+      <button type="button" class="secondary" data-testid="paste-apply" id="paste-apply">Apply paste</button>
+      <p class="paste-status" role="status" id="paste-status"></p>
+      <ul class="errors" id="paste-errors" data-testid="paste-errors" role="alert" hidden></ul>
+    </section>
+  </aside>
+</div>
+
+<script>
+// Pricing and quantity logic for the Northbarn Supply order pad.
+// All money is integer cents. No DOM access.
+
+var CATALOG = [
+  {
+    product: 'MUG', name: 'Enamel mug', caseSize: 12, minimum: 24,
+    tiers: [{ from: 1, cents: 435 }, { from: 72, cents: 389 }, { from: 144, cents: 342 }],
+    skus: [
+      { sku: 'MUG-WHT', colour: 'White', stock: 480 },
+      { sku: 'MUG-GRN', colour: 'Green', stock: 100 },
+      { sku: 'MUG-BLU', colour: 'Blue', stock: 240 }
+    ]
+  },
+  {
+    product: 'TWL', name: 'Linen tea towel', caseSize: 10, minimum: 20,
+    tiers: [{ from: 1, cents: 315 }, { from: 100, cents: 279 }, { from: 200, cents: 245 }],
+    skus: [
+      { sku: 'TWL-NAT', colour: 'Natural', stock: 600 },
+      { sku: 'TWL-RED', colour: 'Red', stock: 90 }
+    ]
+  },
+  {
+    product: 'BRD', name: 'Oak serving board', caseSize: 4, minimum: 4,
+    tiers: [{ from: 1, cents: 1490 }, { from: 24, cents: 1325 }, { from: 48, cents: 1195 }],
+    skus: [
+      { sku: 'BRD-SML', colour: 'Small', stock: 64 },
+      { sku: 'BRD-LRG', colour: 'Large', stock: 30 }
+    ]
+  },
+  {
+    product: 'CND', name: 'Beeswax candle', caseSize: 6, minimum: 18,
+    tiers: [{ from: 1, cents: 605 }, { from: 36, cents: 545 }, { from: 90, cents: 498 }],
+    skus: [
+      { sku: 'CND-IVY', colour: 'Ivory', stock: 0 },
+      { sku: 'CND-HNY', colour: 'Honey', stock: 360 }
+    ]
+  }
+];
+
+var state = {};
+(function initState() {
+  for (var i = 0; i < CATALOG.length; i++) {
+    for (var j = 0; j < CATALOG[i].skus.length; j++) {
+      state[CATALOG[i].skus[j].sku] = 0;
+    }
+  }
+})();
+
+function findProductEntry(product) {
+  for (var i = 0; i < CATALOG.length; i++) {
+    if (CATALOG[i].product === product) return CATALOG[i];
+  }
+  return null;
+}
+
+function skuInfo(sku) {
+  for (var i = 0; i < CATALOG.length; i++) {
+    var entry = CATALOG[i];
+    for (var j = 0; j < entry.skus.length; j++) {
+      var s = entry.skus[j];
+      if (s.sku === sku) {
+        return {
+          sku: s.sku,
+          product: entry.product,
+          name: entry.name,
+          colour: s.colour,
+          stock: s.stock,
+          caseSize: entry.caseSize,
+          entry: entry
+        };
+      }
+    }
+  }
+  return null;
+}
+
+function maxUnits(sku) {
+  var info = skuInfo(sku);
+  if (!info) return 0;
+  return Math.floor(info.stock / info.caseSize) * info.caseSize;
+}
+
+function commitQty(sku, raw) {
+  var info = skuInfo(sku);
+  if (!info) return 0;
+  var n = 0;
+  if (typeof raw === 'number') {
+    n = isFinite(raw) && raw > 0 ? raw : 0;
+  } else if (typeof raw === 'string') {
+    var t = raw.trim();
+    if (/^\d+(\.\d+)?$/.test(t)) n = Number(t);
+  }
+  var units = Math.ceil(n / info.caseSize) * info.caseSize;
+  units = Math.min(units, maxUnits(sku));
+  state[sku] = units;
+  return units;
+}
+
+function stepQty(sku, dir) {
+  var info = skuInfo(sku);
+  if (!info) return 0;
+  var units = state[sku] + (dir > 0 ? 1 : -1) * info.caseSize;
+  units = Math.max(0, Math.min(units, maxUnits(sku)));
+  state[sku] = units;
+  return units;
+}
+
+function productUnits(product) {
+  var entry = findProductEntry(product);
+  if (!entry) return 0;
+  var total = 0;
+  for (var i = 0; i < entry.skus.length; i++) {
+    total += state[entry.skus[i].sku];
+  }
+  return total;
+}
+
+function unitCents(product) {
+  var entry = findProductEntry(product);
+  if (!entry) return 0;
+  var units = productUnits(product);
+  var cents = entry.tiers[0].cents;
+  for (var i = 0; i < entry.tiers.length; i++) {
+    if (entry.tiers[i].from <= units) cents = entry.tiers[i].cents;
+  }
+  return cents;
+}
+
+function lineCents(sku) {
+  var info = skuInfo(sku);
+  if (!info) return 0;
+  return state[sku] * unitCents(info.product);
+}
+
+function nextTier(product) {
+  var entry = findProductEntry(product);
+  if (!entry) return null;
+  var units = productUnits(product);
+  var current = 0;
+  for (var i = 0; i < entry.tiers.length; i++) {
+    if (entry.tiers[i].from <= units) current = i;
+  }
+  var next = entry.tiers[current + 1];
+  if (!next) return null;
+  var maxSum = 0;
+  for (var j = 0; j < entry.skus.length; j++) {
+    maxSum += maxUnits(entry.skus[j].sku);
+  }
+  if (maxSum < next.from) return null;
+  return { from: next.from, cents: next.cents, needed: next.from - units };
+}
+
+function minimumStatus(product) {
+  var entry = findProductEntry(product);
+  var units = productUnits(product);
+  var minimum = entry ? entry.minimum : 0;
+  var ok = units === 0 || units >= minimum;
+  return {
+    units: units,
+    minimum: minimum,
+    ok: ok,
+    short: ok ? 0 : minimum - units
+  };
+}
+
+function freightCents(goodsCents) {
+  if (goodsCents === 0) return 0;
+  return goodsCents < 50000 ? 3500 : 0;
+}
+
+function summary() {
+  var lines = {};
+  var products = {};
+  var goodsCents = 0;
+  var totalUnits = 0;
+  var canOrder = true;
+  for (var i = 0; i < CATALOG.length; i++) {
+    var entry = CATALOG[i];
+    var productGoods = 0;
+    for (var j = 0; j < entry.skus.length; j++) {
+      var sku = entry.skus[j].sku;
+      lines[sku] = lineCents(sku);
+      productGoods += lines[sku];
+    }
+    var minStatus = minimumStatus(entry.product);
+    totalUnits += minStatus.units;
+    if (!minStatus.ok) canOrder = false;
+    products[entry.product] = {
+      units: minStatus.units,
+      unitCents: unitCents(entry.product),
+      goodsCents: productGoods,
+      nextTier: nextTier(entry.product),
+      minimum: minStatus
+    };
+    goodsCents += productGoods;
+  }
+  var empty = totalUnits === 0;
+  var freight = freightCents(goodsCents);
+  return {
+    goodsCents: goodsCents,
+    freightCents: freight,
+    totalCents: goodsCents + freight,
+    empty: empty,
+    canOrder: !empty && canOrder,
+    lines: lines,
+    products: products
+  };
+}
+
+function money(cents) {
+  var c = Math.round(Math.abs(cents));
+  var euros = Math.floor(c / 100);
+  var rest = c % 100;
+  var digits = String(euros);
+  var grouped = '';
+  while (digits.length > 3) {
+    grouped = ',' + digits.slice(-3) + grouped;
+    digits = digits.slice(0, -3);
+  }
+  grouped = digits + grouped;
+  var sign = cents < 0 ? '-' : '';
+  return sign + '\u20AC' + grouped + '.' + (rest < 10 ? '0' : '') + rest;
+}
+
+function parsePaste(text) {
+  var sums = {};
+  var errors = [];
+  var lines = String(text == null ? '' : text).split(/\r?\n/);
+
+  function knownSku(sku) {
+    for (var i = 0; i < CATALOG.length; i++) {
+      var skus = CATALOG[i].skus;
+      for (var j = 0; j < skus.length; j++) {
+        if (skus[j].sku === sku) return true;
+      }
+    }
+    return false;
+  }
+
+  for (var n = 0; n < lines.length; n++) {
+    var line = lines[n];
+    var trimmed = line.trim();
+    if (trimmed === '') continue;
+
+    var lineNo = n + 1;
+    var tokens = trimmed.split(/[ \t,;]+/).filter(function (t) { return t !== ''; });
+
+    if (tokens.length !== 2) {
+      errors.push({ line: lineNo, text: trimmed, reason: 'expected SKU and quantity' });
+      continue;
+    }
+
+    var sku = tokens[0].toUpperCase();
+    if (!knownSku(sku)) {
+      errors.push({ line: lineNo, text: trimmed, reason: 'unknown SKU' });
+      continue;
+    }
+
+    var qty = tokens[1];
+    if (!/^\d+$/.test(qty)) {
+      errors.push({ line: lineNo, text: trimmed, reason: 'quantity must be a whole number' });
+      continue;
+    }
+
+    sums[sku] = (sums[sku] || 0) + parseInt(qty, 10);
+  }
+
+  return { sums: sums, errors: errors };
+}
+
+(function () {
+  'use strict';
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function hook(id) {
+    return document.querySelector('[data-testid="' + id + '"]');
+  }
+  function rowOf(sku) {
+    return document.querySelector('li[data-row="' + sku + '"]');
+  }
+
+  function buildPage() {
+    var html = '';
+    CATALOG.forEach(function (p) {
+      var pid = p.product;
+      html += '<section class="card" aria-labelledby="h-' + pid + '">' +
+        '<header class="card-head"><h2 id="h-' + pid + '">' + esc(p.name) + '</h2>' +
+        '<p class="price" data-testid="price-' + pid + '"></p></header>' +
+        '<p class="min" data-testid="min-' + pid + '" hidden></p>' +
+        '<p class="hint" data-testid="hint-' + pid + '" hidden></p>' +
+        '<ul class="rows">';
+      p.skus.forEach(function (s) {
+        var sku = s.sku;
+        var oos = s.stock === 0;
+        var label = esc(s.colour + ' ' + p.name.toLowerCase());
+        html += '<li class="row' + (oos ? ' is-out' : '') + '" data-row="' + sku + '">' +
+          '<div class="info">' +
+            '<span class="colour">' + esc(s.colour) + '</span>' +
+            '<span class="sku">' + esc(sku) + '</span>' +
+            '<span class="stock">' + (oos ? '<strong>Out of stock</strong>' :
+              esc(s.stock) + ' in stock, sold in cases of ' + esc(p.caseSize)) + '</span>' +
+          '</div>' +
+          '<div class="ctrl">' +
+            '<button type="button" class="step" data-testid="dec-' + sku + '" aria-label="Remove one case, ' + sku + '">&minus;</button>' +
+            '<input type="text" inputmode="numeric" class="qty" data-testid="qty-' + sku + '" aria-label="Quantity, ' + label + ' (' + sku + ')" value="0"' + (oos ? ' disabled' : '') + '>' +
+            '<button type="button" class="step" data-testid="inc-' + sku + '" aria-label="Add one case, ' + sku + '">+</button>' +
+          '</div>' +
+          '<div class="line" data-testid="line-' + sku + '">€0.00</div>' +
+        '</li>';
+      });
+      html += '</ul></section>';
+    });
+    document.getElementById('catalogue').innerHTML = html;
+
+    CATALOG.forEach(function (p) {
+      p.skus.forEach(function (s) {
+        var sku = s.sku;
+        var input = hook('qty-' + sku);
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            commitFrom(sku, input);
+          }
+        });
+        input.addEventListener('blur', function () {
+          commitFrom(sku, input);
+        });
+        hook('inc-' + sku).addEventListener('click', function () {
+          stepQty(sku, 1);
+          render();
+        });
+        hook('dec-' + sku).addEventListener('click', function () {
+          stepQty(sku, -1);
+          render();
+        });
+      });
+    });
+
+    hook('paste-apply').addEventListener('click', applyPaste);
+    hook('place-order').addEventListener('click', placeOrder);
+  }
+
+  function commitFrom(sku, input) {
+    commitQty(sku, input.value);
+    input.value = String(state[sku]);
+    render();
+  }
+
+  function applyPaste() {
+    var ta = hook('paste-text');
+    var result = parsePaste(ta.value);
+    var sums = result.sums || {};
+    var skus = Object.keys(sums);
+    skus.forEach(function (sku) {
+      commitQty(sku, sums[sku]);
+    });
+
+    var errors = result.errors || [];
+    var list = hook('paste-errors');
+    list.textContent = '';
+    errors.forEach(function (e) {
+      var li = document.createElement('li');
+      li.textContent = 'Line ' + e.line + ': ' + e.reason + ' \u2014 ' + e.text;
+      list.appendChild(li);
+    });
+    list.hidden = errors.length === 0;
+
+    var msg = '';
+    if (skus.length) {
+      msg = 'Applied ' + skus.length + (skus.length === 1 ? ' SKU.' : ' SKUs.');
+    } else if (!errors.length) {
+      msg = 'Nothing to apply.';
+    }
+    document.getElementById('paste-status').textContent = msg;
+    render();
+  }
+
+  function placeOrder() {
+    var s = summary();
+    if (!s.canOrder) return;
+    document.getElementById('order-status').textContent =
+      'Order confirmed for ' + money(s.totalCents) + '. This demo sends nothing.';
+  }
+
+  function render() {
+    var s = summary();
+
+    CATALOG.forEach(function (p) {
+      var pid = p.product;
+
+      hook('price-' + pid).textContent = money(unitCents(pid)) + ' each';
+
+      var hintEl = hook('hint-' + pid);
+      var next = nextTier(pid);
+      if (next) {
+        hintEl.textContent = 'Add ' + next.needed + ' more units for ' + money(next.cents) + ' each';
+        hintEl.hidden = false;
+      } else {
+        hintEl.textContent = '';
+        hintEl.hidden = true;
+      }
+
+      var minEl = hook('min-' + pid);
+      var ms = minimumStatus(pid);
+      if (ms.ok) {
+        minEl.textContent = '';
+        minEl.hidden = true;
+      } else {
+        minEl.textContent = 'Minimum for ' + p.name + ' is ' + ms.minimum + ' units. Add ' + ms.short + ' more.';
+        minEl.hidden = false;
+      }
+
+      p.skus.forEach(function (sk) {
+        var sku = sk.sku;
+        var oos = sk.stock === 0;
+        var units = state[sku];
+        var max = maxUnits(sku);
+        var input = hook('qty-' + sku);
+
+        if (document.activeElement !== input) {
+          input.value = String(units);
+        }
+        input.disabled = oos;
+        hook('dec-' + sku).disabled = oos || units <= 0;
+        hook('inc-' + sku).disabled = oos || units >= max;
+        hook('line-' + sku).textContent = money(s.lines[sku] || 0);
+        rowOf(sku).classList.toggle('is-out', oos);
+      });
+    });
+
+    hook('goods').textContent = money(s.goodsCents);
+    hook('freight').textContent = money(s.freightCents);
+    hook('total').textContent = money(s.totalCents);
+
+    hook('place-order').disabled = !s.canOrder;
+
+    var note = document.getElementById('order-note');
+    if (s.empty) {
+      note.textContent = 'Your order is empty. Add cases to continue.';
+    } else if (!s.canOrder) {
+      note.textContent = 'Each product must reach its minimum before you can place the order.';
+    } else {
+      note.textContent = '';
+    }
+    note.hidden = !note.textContent;
+  }
+
+  buildPage();
+  render();
+})();
+</script>
+<script src="driver.js"></script></body>
+</html>
