@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<!-- Made with the Bang Motion skill v1.53.1 by Bang Tutorial - MIT - https://github.com/bangtutorial/bang-motion
+     From assets/starter-opener.html: stage, blurTween, splitChars, text doors, seek contract. The room is a Canvas 2D world. -->
+<head><meta charset="utf-8"><title>Nookline opener</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="../lib/gsap.min.js"></script>
+<style>
+@font-face{font-family:Funnel;src:url(../lib/display.woff2);font-weight:300 800}
+:root{--cobalt:#2743D6;--ink:#14205C;--cream:#FFF1DC;--coral:#FF6A4D}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:var(--cobalt);font-family:Funnel,system-ui,sans-serif}
+#filters{position:fixed;width:0;height:0}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden}
+#gl{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.hero{position:absolute;font-weight:600;letter-spacing:-.025em;line-height:1.02;white-space:nowrap;color:#fff;visibility:hidden}
+.hero.ink{color:var(--ink)}.hero.cream{color:var(--cream)}
+.row{display:block}
+.wd{display:inline-block;white-space:nowrap}.ch{display:inline-block;opacity:0}
+</style></head><body>
+<svg id="filters"><defs></defs></svg>
+<div id="stage"><canvas id="gl"></canvas>
+ <h1 class="hero" id="l1" style="left:120px;bottom:72px;font-size:132px"><span class="txt">Start with a line</span></h1>
+ <h1 class="hero ink" id="l2" style="left:120px;top:392px;font-size:168px"><span class="txt row">Give it</span><span class="txt row">walls</span></h1>
+ <h1 class="hero ink" id="l3" style="left:120px;top:92px;font-size:84px"><span class="txt row">Try the</span><span class="txt row" id="green">green one</span></h1>
+ <h1 class="hero cream" id="l4" style="left:120px;top:92px;font-size:136px"><span class="txt row">Stay for</span><span class="txt row">the evening</span></h1>
+ <h1 class="hero" id="l5" style="left:800px;top:437px;font-size:200px"><span class="txt">Nookline</span></h1>
+</div>
+<script src="film.js"></script></body></html>

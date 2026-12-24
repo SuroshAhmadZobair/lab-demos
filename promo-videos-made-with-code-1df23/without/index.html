@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Nookline promo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="../lib/gsap.min.js"></script>
+<style>
+@font-face{font-family:Funnel;src:url(../lib/display.woff2);font-weight:300 800}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#1b2f9e;font-family:Funnel,system-ui,sans-serif;color:#fff}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;
+ background:linear-gradient(135deg,#1b2f9e,#3f5df0)}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;gap:34px}
+h1{font-size:124px;font-weight:700;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:92px;font-weight:700;letter-spacing:-.02em}
+p{font-size:44px;opacity:.85;max-width:1200px;line-height:1.35}
+.cards{display:flex;gap:44px;margin-top:40px}
+.card{width:460px;padding:56px 40px;border-radius:32px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.2)}
+.card svg{width:96px;height:96px;margin-bottom:26px}
+.card b{display:block;font-size:48px;margin-bottom:12px}.card span{font-size:34px;opacity:.85;line-height:1.3;display:block}
+.two{flex-direction:row;gap:110px;text-align:left}
+.two>div{width:700px}.two p{margin-top:28px}
+.mock{width:760px;height:560px;border-radius:28px;background:#fff;box-shadow:0 40px 90px rgba(0,0,0,.3);padding:44px}
+.mock svg{width:100%;height:100%}
+.btn{font-size:46px;font-weight:600;background:#ff6a4d;padding:28px 68px;border-radius:99px;margin-top:14px}
+</style></head><body><div id="stage">
+<div class="scene"><h1>Nookline</h1><p>Room planning made simple</p></div>
+<div class="scene two"><div><h2>Draw your floor plan</h2><p>Create accurate room layouts in minutes with easy drawing tools.</p></div>
+ <div class="mock"><svg viewBox="0 0 680 480" fill="none" stroke="#2743d6" stroke-width="10"><path d="M40 40H640V270H420V440H40Z"/><path d="M420 40V130M420 210V270" /><rect x="70" y="150" width="70" height="180" rx="12" stroke-width="5"/><circle cx="230" cy="240" r="42" stroke-width="5"/><rect x="480" y="110" width="110" height="80" rx="8" stroke-width="5"/></svg></div></div>
+<div class="scene"><h2>Everything you need</h2><div class="cards">
+ <div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3"><path d="M8 40V8h32v20H26v12z"/></svg><b>Plan</b><span>Draw walls, doors and windows</span></div>
+ <div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3"><path d="M8 22v14h32V22M12 22v-8h24v8M12 36v4M36 36v4M8 28h32"/></svg><b>Furnish</b><span>Try sofas, lamps and colors</span></div>
+ <div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3"><path d="M24 6l17 9v18l-17 9-17-9V15zM7 15l17 9 17-9M24 24v18"/></svg><b>View in 3D</b><span>See your room come to life</span></div></div></div>
+<div class="scene"><h2>See it before you buy it</h2><p>Walk through your new room in 3D, day or night.</p></div>
+<div class="scene"><h1>Start planning today</h1><p>Free to try. No downloads.</p><div class="btn">Get started</div></div>
+</div><script>
+const DURATION=21,stage=document.getElementById('stage'),tl=gsap.timeline({paused:true});
+const len=DURATION/5;
+document.querySelectorAll('.scene').forEach((s,i)=>{const t=i*len;
+ tl.fromTo(s,{opacity:0,scale:.97},{opacity:1,scale:1,duration:.7,ease:'power2.out'},t);
+ tl.from([...s.querySelectorAll('h1,h2,p,.card,.btn,.mock')],{y:40,opacity:0,duration:.7,stagger:.14,ease:'power2.out'},t+.1);
+ tl.to(s,{opacity:0,duration:.5},t+len-.5);});
+tl.to({},{duration:.01},DURATION-.01);
+const fit=()=>stage.style.transform=`scale(${innerWidth/1920}) translateY(${(innerHeight/(innerWidth/1920)-1080)/2}px)`;
+addEventListener('resize',fit);fit();
+window.OPENER={W:1920,H:1080,DURATION,ready:true,seek:t=>tl.time(t)};
+if(parent!==window){addEventListener('message',e=>{if(e.source===parent&&typeof e.data?.t==='number')OPENER.seek(e.data.t)});}
+else if(!/clean/.test(location.search)){tl.repeat(-1).play();}
+</script></body></html>

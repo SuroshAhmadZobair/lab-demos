@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>Nookline promo, with and without Bang Motion</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Funnel;src:url(lib/display.woff2);font-weight:300 800}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#E6EAF5;color:#14205C;font-family:Funnel,system-ui,sans-serif}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3.2vh,34px);padding:clamp(16px,2.6vw,44px);max-width:1760px;margin:auto}
+.ask{font-size:clamp(20px,2.1vw,32px);font-weight:500;letter-spacing:-.012em;line-height:1.25;max-width:30em;text-wrap:balance}
+.pair{display:flex;gap:clamp(14px,1.6vw,28px);align-items:flex-end}
+.pane{flex:1 1 0;min-width:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:zoom-in;transition:flex-grow .7s cubic-bezier(.65,0,.2,1)}
+.pane.big{flex-grow:2;cursor:default}
+.pane b{display:block;font-weight:600;font-size:clamp(16px,1.25vw,20px);margin-bottom:10px}
+.frame{display:block;position:relative;aspect-ratio:16/9;border-radius:clamp(8px,.9vw,16px);overflow:hidden}
+.frame iframe{position:absolute;left:-1px;top:-1px;width:calc(100% + 2px);height:calc(100% + 2px);border:0;pointer-events:none}
+.pane:focus-visible .frame,#play:focus-visible{outline:3px solid #FF6A4D;outline-offset:3px}
+.bar{display:flex;align-items:center;gap:16px}
+#play{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:#14205C;cursor:pointer;display:grid;place-items:center}
+#play svg{width:20px;height:20px;fill:#fff}
+#scrub{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:44px;background:none;cursor:pointer;--p:0%}
+#scrub::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#14205C var(--p),#B9C3E3 var(--p))}
+#scrub::-moz-range-track{height:6px;border-radius:3px;background:#B9C3E3}#scrub::-moz-range-progress{height:6px;border-radius:3px;background:#14205C}
+#scrub::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#FF6A4D;border:3px solid #fff}
+#scrub::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#FF6A4D;border:3px solid #fff}
+@media(max-width:760px){.pair{flex-direction:column-reverse;align-items:stretch;gap:22px}.pane,.pane.big{flex:none;width:100%;cursor:default}}
+@media(prefers-reduced-motion:reduce){.pane{transition:none}}
+</style></head><body>
+<p class="ask">“Make a 20-second promo for Nookline, an app for planning rooms.”</p>
+<div class="pair">
+ <button class="pane" id="a" aria-label="Enlarge the version without the skill"><b>Without the skill</b><span class="frame"><iframe src="without/index.html" title="Promo without the skill" tabindex="-1"></iframe></span></button>
+ <button class="pane big" id="b" aria-label="Enlarge the version with Bang Motion"><b>With Bang Motion</b><span class="frame"><iframe src="with/index.html" title="Promo with Bang Motion" tabindex="-1"></iframe></span></button>
+</div>
+<div class="bar"><button id="play" aria-label="Pause"><svg viewBox="0 0 20 20"><path id="ic"/></svg></button><input id="scrub" type="range" min="0" max="21" step="0.01" value="0" aria-label="Position in the promo"></div>
+<script>
+const $=s=>document.querySelector(s),D=21,frames=[...document.querySelectorAll('iframe')],scrub=$('#scrub');let t=0,on=true,last=0;
+const push=()=>{frames.forEach(f=>f.contentWindow&&f.contentWindow.postMessage({t},'*'));scrub.value=t;scrub.style.setProperty('--p',t/D*100+'%')};
+const set=v=>{on=v;$('#ic').setAttribute('d',v?'M4 3h4v14H4zM12 3h4v14h-4z':'M5 2.5v15l13-7.5z');$('#play').setAttribute('aria-label',v?'Pause':'Play')};
+$('#play').onclick=()=>set(!on);
+scrub.oninput=()=>{t=Math.min(+scrub.value,D-.01);push()};
+let was=true;scrub.onpointerdown=()=>{was=on;set(false)};scrub.onpointerup=scrub.onpointercancel=()=>set(was);
+document.querySelectorAll('.pane').forEach(p=>p.onclick=()=>document.querySelectorAll('.pane').forEach(q=>q.classList.toggle('big',q===p)));
+addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();set(!on)}});
+addEventListener('load',()=>{set(true);requestAnimationFrame(function f(n){const d=last?Math.min(.1,(n-last)/1000):0;last=n;if(on)t=(t+d)%D;push();requestAnimationFrame(f)})});
+window.demo={get t(){return t},seek(v){t=v;push()}};
+</script></body></html>
