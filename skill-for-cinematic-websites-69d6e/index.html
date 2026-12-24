@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Same prompt, with and without the MotionSites skill</title>
+<style>
+@font-face{font-family:Figtree;src:url(fonts/Figtree.woff2) format("woff2");font-weight:400 700;font-display:swap}
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:#171614;color:#efece4;overflow:hidden}
+body{font:500 15px/1.35 Figtree,system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;padding:0 12px 12px}
+.top{display:flex;align-items:center;gap:20px;padding:10px 4px}
+.ask{flex:1;min-width:0;font:400 14px/1.4 ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;color:#cfcabf}.ask b{color:#f7a09b;font-weight:400}
+.seg{display:flex;background:#2a2825;border-radius:24px;padding:3px}
+.seg button{font:600 14px Figtree,sans-serif;color:#cfcabf;background:none;border:0;border-radius:21px;height:42px;padding:0 18px;cursor:pointer}
+.seg [aria-pressed=true]{background:#efece4;color:#171614}:focus-visible{outline:2px solid #f7a09b;outline-offset:2px}
+main{flex:1;min-height:0;display:flex;gap:12px}
+figure{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+figcaption{padding:2px 4px 7px;font-size:14px;color:#a9a499}#b figcaption{color:#efece4}
+iframe{flex:1;width:100%;min-height:0;border:0;border-radius:14px;background:#fff}#b iframe{background:#f7a09b}
+main.a #b,main.b #a{display:none}
+#a{view-transition-name:pa}#b{view-transition-name:pb}::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.65,0,.35,1)}
+@media(max-width:760px){body{padding:0 8px 8px}.top{flex-direction:column;align-items:stretch;gap:8px;padding:10px 4px 6px}.ask{font-size:12.5px;flex:none}.seg button{flex:1;padding:0}main{flex-direction:column;gap:8px}figcaption{padding-bottom:4px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*){animation:none}}
+</style></head><body>
+<div class="top"><p class="ask"><b>&gt;</b> Build the landing hero for Pipcrate, a wholesale shop selling fruit by the crate to cafés</p>
+<div class="seg" role="group" aria-label="View"><button data-v="a">Without</button><button data-v="" aria-pressed="true">Both</button><button data-v="b">With</button></div></div>
+<main><figure id="a"><figcaption>Without the skill</figcaption><iframe src="without.html" title="Page built without the skill"></iframe></figure>
+<figure id="b"><figcaption>With the MotionSites skill</figcaption><iframe src="with.html" title="Page built with the skill"></iframe></figure></main>
+<script>
+const m=document.querySelector('main'),bs=[...document.querySelectorAll('.seg button')];
+bs.forEach(b=>b.onclick=()=>{const f=()=>{m.className=b.dataset.v;bs.forEach(x=>x.setAttribute('aria-pressed',x===b))};document.startViewTransition?document.startViewTransition(f):f()});
+</script></body></html>

@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<style>html,body{background:#F7A09B}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pipcrate — Café fruit by the crate</title>
+<style>
+@font-face{font-family:"Bagel Fat One";src:url(fonts/BagelFatOne.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/Figtree.woff2) format("woff2");font-weight:400 700;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;touch-action:pan-y;--ink:#5C0E1B;transition:color .5s}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px;border-radius:8px}
+#stage{position:fixed;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none}
+.slide{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.slide.on{visibility:visible}
+.frame{position:absolute;width:calc(1440*var(--u));height:calc(900*var(--u));left:calc(50% - 720*var(--u));top:calc(50% - 450*var(--u) + var(--fy,0px))}
+.layer{position:absolute;inset:0;will-change:transform}
+.word{position:absolute;left:50%;transform:translateX(-50%);font-family:"Bagel Fat One",sans-serif;line-height:1;white-space:nowrap;color:#fffdf8}
+.sh{position:absolute;border-radius:50%;background:radial-gradient(closest-side,var(--shade),transparent)}
+.pc{position:absolute}.pc.m{transform:scaleX(-1)}
+.pc img{display:block;width:100%;pointer-events:none;-webkit-user-drag:none}
+.bob{animation:bob var(--d) ease-in-out var(--dl) infinite alternate}
+@keyframes bob{from{transform:translateY(calc(-7*var(--u))) rotate(calc(var(--r) - 3deg))}to{transform:translateY(calc(7*var(--u))) rotate(calc(var(--r) + 3deg))}}
+#ui{position:fixed;inset:0;z-index:10;pointer-events:none}
+#ui a,#ui button{pointer-events:auto}
+header{position:absolute;left:calc(50*var(--n));right:calc(50*var(--n));top:calc(24*var(--n));height:calc(52*var(--n));display:flex;align-items:center}
+.logo{font-family:"Bagel Fat One",sans-serif;font-size:calc(38*var(--n));line-height:1;color:inherit;text-decoration:none;letter-spacing:-.01em}
+.tabs{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:calc(44*var(--n));font-weight:600;font-size:calc(18*var(--n))}
+.tabs button{padding:calc(8*var(--n)) 0;white-space:nowrap}
+.bar{position:absolute;left:0;bottom:0;height:2.5px;border-radius:2px;background:currentColor;transition:transform .6s cubic-bezier(.65,0,.35,1),width .6s cubic-bezier(.65,0,.35,1)}
+.cart{margin-left:auto;display:flex;align-items:center;gap:9px;font-weight:600;font-size:calc(18*var(--n));min-height:44px}
+.cart b{display:grid;place-items:center;min-width:28px;height:28px;padding:0 8px;border-radius:14px;background:var(--ink);color:#fff;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;transition:background .5s}
+.say{position:absolute;left:calc(50*var(--n));bottom:calc(40*var(--n))}
+h1{font-weight:600;font-size:calc(30*var(--n));line-height:1.08;letter-spacing:-.025em}
+.say p{margin-top:calc(9*var(--n));font-size:max(14px,calc(16*var(--n)));font-weight:500}
+.buy{position:absolute;left:50%;bottom:calc(36*var(--n));transform:translateX(-50%);display:flex;align-items:center;gap:18px;padding:8px 8px 8px 26px;border-radius:40px;background:#fffdf8;pointer-events:auto;white-space:nowrap}
+.pr strong{display:block;font-size:20px;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.pr span{font-size:13px;font-weight:500}
+.qty{display:flex;align-items:center;font-weight:700;font-variant-numeric:tabular-nums}.qty button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}.qty button:hover{background:rgba(0,0,0,.06)}.qty output{width:22px;text-align:center}
+.add{height:52px;padding:0 26px!important;border-radius:26px;background:var(--ink)!important;color:#fff!important;font-weight:600!important;font-size:16px!important;transition:transform .2s,background .5s}.add:hover{transform:scale(1.03)}.add:active{transform:scale(.97)}
+.arr{position:absolute;bottom:calc(36*var(--n));width:52px;height:52px;display:grid;place-items:center;transition:transform .25s}
+.arr svg{width:30px}.prev{right:calc(50*var(--n) + 58px)}.next{right:calc(50*var(--n) - 8px)}.next:hover{transform:translateX(3px)}.prev:hover{transform:translateX(-3px)}
+.rise{animation:rise 1s cubic-bezier(.22,.8,.3,1) both}
+@keyframes rise{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+.fly{position:fixed;z-index:20;pointer-events:none;left:0;top:0}
+.port header{left:20px;right:20px;top:14px;height:44px}.port .logo{font-size:28px}.port .cart{font-size:16px}
+.port .tabs{top:52px;gap:clamp(13px,4.2vw,30px);font-size:clamp(14px,3.7vw,17px)}.port .tabs button{padding:10px 0}
+.port .say{left:20px;right:20px;bottom:100px;text-align:center}.port h1{font-size:clamp(24px,6.4vw,34px)}.port h1 br{display:none}.port .say p{font-size:15px;margin-top:6px}
+.port .buy{bottom:22px}.port .arr{bottom:102px}.port .prev{left:max(8px,calc(50% - 270px));right:auto}.port .next{right:max(8px,calc(50% - 270px))}.short .arr{display:none}
+.port .hero .pc{margin-top:calc(80*var(--u));scale:.84}.port .fl .pc:nth-child(-n+2){margin-top:calc(196*var(--u))}
+.short .say{display:none}.short .buy{bottom:12px}
+@media(max-width:420px){.buy{gap:8px;padding-left:20px}.add{padding:0 20px!important}}
+@media(prefers-reduced-motion:reduce){.bob{animation:none;transform:rotate(var(--r))}.rise{animation:none}.bar,.arr,.add{transition:none}}
+</style></head><body>
+<div id="stage"></div>
+<div id="ui">
+<header><a class="logo rise" href="#" style="animation-delay:.25s">Pipcrate</a>
+<nav class="tabs rise" aria-label="Fruit" style="animation-delay:.33s"></nav>
+<button class="cart rise" style="animation-delay:.41s" aria-live="polite">Order <b id="count">0</b></button></header>
+<div class="say rise" style="animation-delay:.5s"><h1>Café fruit,<br> by the crate.</h1><p>Order by 22:00, on your counter by 7.</p></div>
+<div class="buy rise" style="animation-delay:.57s"><div class="pr"><strong id="price"></strong><span id="pack"></span></div>
+<div class="qty"><button aria-label="One crate less" id="less"><svg width="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 8h10"/></svg></button><output id="qty">1</output><button aria-label="One crate more" id="more"><svg width="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 8h10M8 3v10"/></svg></button></div>
+<button class="add" id="add">Add crate</button></div>
+<button class="arr prev rise" aria-label="Previous fruit" style="animation-delay:.62s"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 14H4M12 6l-8 8 8 8"/></svg></button>
+<button class="arr next rise" aria-label="Next fruit" style="animation-delay:.68s"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h20M16 6l8 8-8 8"/></svg></button>
+</div>
+<script>
+// pieces: image, x, y, width (on a 1440x900 frame), rotation, mirrored
+const F=[
+{name:'Strawberry',bg:'#F7A09B',ink:'#5C0E1B',shade:'rgba(120,20,30,.30)',price:34,pack:'16 × 250 g',hero:['strawberry-tilt',498,150,452,-6],
+ p:[['strawberry',372,128,122,0],['strawberry-half',985,196,128,20],['strawberry-tilt',282,470,142,-10],['strawberry-tilt',1240,430,138,15],['strawberry-half',996,560,146,-15]],c:[['strawberry',-120,508,280,0],['strawberry-half',1270,40,270,20]]},
+{name:'Kiwi',bg:'#A9CD55',ink:'#24400B',shade:'rgba(40,70,0,.32)',price:14.5,pack:'33 pieces',hero:['kiwi-slice',502,150,440,0],
+ p:[['kiwi-wedge',350,150,140,-150,1],['kiwi-half',1000,190,146,0],['kiwi-half',276,480,158,0],['kiwi-wedge',1200,452,150,-25],['kiwi-wedge',985,596,150,10,1]],c:[['kiwi-half',-120,508,280,0],['kiwi-slice',1275,30,270,0]]},
+{name:'Banana',bg:'#F5C63F',ink:'#553600',shade:'rgba(110,70,0,.30)',price:23,pack:'18 kg',hero:['banana-chunk',508,146,430,-8],
+ p:[['banana-coin',366,140,124,0],['banana-face',1000,196,136,-10],['banana-face',280,490,134,15],['banana-chunk',1232,452,146,20],['banana-face',978,590,132,-12]],c:[['banana-face',-120,508,280,0],['banana-coin',1280,30,260,0]]},
+{name:'Blueberry',bg:'#9FB6F3',ink:'#17235C',shade:'rgba(20,30,90,.32)',price:21,pack:'12 × 125 g',hero:['blueberry',504,160,436,0],
+ p:[['blueberry',368,150,106,40],['blueberry',1000,196,122,-30],['blueberry',286,490,134,80],['blueberry',1246,452,126,15],['blueberry',988,600,114,30]],c:[['blueberry',-120,508,280,0],['blueberry',1280,30,260,60]]},
+{name:'Raspberry',bg:'#F49BC1',ink:'#620935',shade:'rgba(110,10,60,.30)',price:26.5,pack:'12 × 125 g',hero:['raspberry',500,156,440,-6],
+ p:[['raspberry',366,146,112,20],['blackberry',998,196,122,0],['raspberry',284,486,136,-8],['raspberry',1244,448,130,15],['blackberry',986,590,124,30]],c:[['raspberry',-120,508,280,0],['blackberry',1275,30,260,0]]}];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,$=s=>document.querySelector(s),stage=$('#stage'),tabs=$('.tabs'),U=v=>`calc(${v}*var(--u))`;
+const pc=([k,x,y,w,r=0,m],cls='',s='')=>`<div class="pc ${m?'m':''}" style="left:${U(x)};top:${U(y)};width:${U(w)}"><img draggable="false" alt="" src="img/${k}${s}.webp" class="${cls}" style="--r:${r}deg;${cls?`--d:${(3.2+Math.random()*1.8).toFixed(2)}s;--dl:-${(Math.random()*4).toFixed(2)}s`:`transform:rotate(${r}deg)`}"></div>`;
+F.forEach((f,i)=>{
+ const s=document.createElement('section');s.className='slide';s.style.cssText=`background:${f.bg};--shade:${f.shade}`;s.setAttribute('aria-hidden','true');
+ const sh=[[350,662,170,24],[722,694,380,44],[1310,628,160,22],[1062,764,150,22]].map(([x,y,w,h])=>`<div class="sh" style="left:${U(x-w/2)};top:${U(y-h/2)};width:${U(w)};height:${U(h)}"></div>`).join('');
+ s.innerHTML=`<div class="frame"><div class="layer" data-f=".4" data-p="-8"><div class="word">${f.name}</div></div><div class="layer" data-f=".3" data-p="0">${sh}</div><div class="layer hero" data-f=".15" data-p="8">${pc(f.hero)}</div><div class="layer fl" data-f=".55" data-p="20">${f.p.map(p=>pc(p,'bob')).join('')}</div><div class="layer" data-f=".75" data-p="42">${f.c.map(p=>pc(p,'bob','-blur')).join('')}</div></div>`;
+ stage.append(s);f.el=s;f.ly=[...s.querySelectorAll('.layer')];
+ const b=document.createElement('button');b.textContent=f.name;b.onclick=()=>{touch();go(i,i>cur?1:-1)};tabs.append(b);f.tab=b});
+const bar=document.createElement('i');bar.className='bar';tabs.append(bar);
+let cur=0,busy=false,pend=null,hold=0,fw=1440,qty=1,total=0;
+const touch=()=>hold=performance.now()+9000;
+function layout(){
+ const w=innerWidth,h=innerHeight,port=w<=820||h>w,short=h<520,R=document.documentElement.style;
+ document.body.className=(port?'port ':'')+(short?'short':'');
+ const u=port?Math.min(w/640,(h-(short?140:250))/600):Math.min(w/1440,h/900);
+ R.setProperty('--u',u+'px');R.setProperty('--n',port?'1px':Math.max(.62,Math.min(w/1440,h/900,1.3))+'px');R.setProperty('--fy',port?(short?22:-8)+'px':'0px');
+ fw=1440*u;const vis=Math.min(1440,w/u)*(port?.94:.955),cx=document.createElement('canvas').getContext('2d');cx.font='100px "Bagel Fat One"';
+ F.forEach(f=>{const m=cx.measureText(f.name),ink=(m.actualBoundingBoxLeft+m.actualBoundingBoxRight)/100,cap=m.actualBoundingBoxAscent/100,s=Math.min(port?265:500,vis/ink),el=f.el.querySelector('.word');
+  el.style.fontSize=U(s);el.style.top=U(port?325-cap*s-s*(1-cap)*.5:400-s*.5)});
+ mark()}
+function mark(){const t=F[cur].tab;bar.style.width=t.offsetWidth+'px';bar.style.transform=`translateX(${t.offsetLeft}px)`}
+const eur=n=>'€'+n.toFixed(2);
+function info(){const f=F[cur];document.body.style.setProperty('--ink',f.ink);$('#price').textContent=eur(f.price*qty);$('#pack').textContent=f.pack;$('#qty').textContent=qty;$('#add').textContent=qty>1?`Add ${qty} crates`:'Add crate';F.forEach((g,i)=>i==cur?g.tab.setAttribute('aria-current','true'):g.tab.removeAttribute('aria-current'))}
+const T=[0,.031,.134,.206,.278,.34,.412,.485,.546,.583,.62,.69,.79,.85,.93,1],C=[0,.006,.012,.023,.047,.07,.105,.158,.246,.55,.825,.9,.94,.956,.975,1];
+function cover(t){if(t>=1)return 1;let i=0;while(t>T[i+1])i++;const k=(t-T[i])/(T[i+1]-T[i]);return C[i]+(C[i+1]-C[i])*k*k*(3-2*k)}
+function go(n,dir){
+ n=(n+F.length)%F.length;if(busy){pend=[n,dir];return}if(n===cur)return;busy=true;const A=F[cur],B=F[n];cur=n;qty=1;mark();setTimeout(info,RM?0:420);
+ if(RM){A.el.classList.remove('on');B.el.classList.add('on');busy=false;return}
+ A.el.style.zIndex=2;B.el.style.zIndex=1;B.el.classList.add('on');const t0=performance.now();
+ (function f(now){const t=Math.max(0,(now-t0)/970),c=cover(t),q=Math.min(1,Math.max(0,(t-.5)/.42)),k=1-(1-q)*(1-q);
+  A.el.style.clipPath=dir>0?`inset(0 ${c*100}% 0 0)`:`inset(0 0 0 ${c*100}%)`;
+  A.ly.forEach(l=>l.style.transform=`translateX(${-dir*c*.14*fw}px)`);B.ly.forEach(l=>l.style.transform=`translateX(${dir*(1-k)*l.dataset.f*fw}px)`);
+  if(t<1)return requestAnimationFrame(f);
+  A.el.classList.remove('on');A.el.style.clipPath='';[...A.ly,...B.ly].forEach(l=>l.style.transform='');busy=false;if(pend){const q=pend;pend=null;go(...q)}})(t0)}
+$('.next').onclick=()=>{touch();go(cur+1,1)};$('.prev').onclick=()=>{touch();go(cur-1,-1)};
+$('#more').onclick=()=>{touch();qty=Math.min(9,qty+1);info()};$('#less').onclick=()=>{touch();qty=Math.max(1,qty-1);info()};
+$('#add').onclick=()=>{touch();const n=qty,done=()=>{total+=n;$('#count').textContent=total;RM||$('#count').animate([{transform:'scale(1)'},{transform:'scale(1.45)'},{transform:'scale(1)'}],{duration:380,easing:'cubic-bezier(.34,1.56,.64,1)'})};
+ qty=1;info();if(RM)return done();
+ const src=F[cur].el.querySelector('.hero img'),a=src.getBoundingClientRect(),b=$('#count').getBoundingClientRect(),dx=b.left+b.width/2-a.width/2,dy=b.top+b.height/2-a.height/2;
+ for(let i=0;i<Math.min(n,4);i++){const g=src.cloneNode();g.className='fly';g.style.cssText=`width:${a.width}px`;document.body.append(g);
+  g.animate([{transform:`translate(${a.left}px,${a.top}px) scale(.62) rotate(-6deg)`},{transform:`translate(${(a.left+dx)/2}px,${Math.min(a.top,dy)+a.height*.08}px) scale(.34) rotate(80deg)`,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(.05) rotate(200deg)`}],{duration:850,delay:i*110,easing:'cubic-bezier(.45,0,.4,1)',fill:'both'}).onfinish=()=>{g.remove();if(i===0)done()}}
+ src.animate([{scale:1},{scale:.9},{scale:1}],{duration:420,easing:'ease-out'})};
+addEventListener('keydown',e=>{if(e.key=='ArrowRight')$('.next').click();if(e.key=='ArrowLeft')$('.prev').click()});
+let d;stage.onpointerdown=e=>d=[e.clientX,e.clientY];addEventListener('pointerup',e=>{if(!d)return;const x=e.clientX-d[0],y=e.clientY-d[1];d=0;if(Math.abs(x)>45&&Math.abs(x)>Math.abs(y)){touch();go(cur+(x<0?1:-1),x<0?1:-1)}});
+if(!RM&&matchMedia('(hover:hover)').matches){let tx=0,x=0,on=0;const step=()=>{x+=(tx-x)*.12;F.forEach(f=>f.ly.forEach(l=>l.style.translate=`${-x*l.dataset.p}px 0`));if(Math.abs(tx-x)>.004)requestAnimationFrame(step);else on=0};addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;if(!on){on=1;requestAnimationFrame(step)}})}
+addEventListener('resize',layout);
+setInterval(()=>{if(document.visibilityState=='visible'&&performance.now()>hold&&innerWidth>40)go(cur+1,1)},4200);
+F[0].el.classList.add('on');info();layout();
+document.fonts.load('100px "Bagel Fat One"').then(()=>{layout();if(!RM)F[0].ly.forEach(l=>l.animate([{transform:`translateX(${l.dataset.f*fw}px)`},{transform:'none'}],{duration:900,easing:'cubic-bezier(.22,.8,.3,1)'}))});
+</script></body></html>
