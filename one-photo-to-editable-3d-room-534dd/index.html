@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1c1a18">
+<title>Seaside room, from one photo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-left="photo">
+<main id="stage">
+  <div id="gl"></div>
+  <img id="photo" src="assets/photo.jpg" alt="Photo of a seaside guest room with a red throw on the bed and a balcony door">
+  <span class="tag tag-l" aria-hidden="true"></span>
+  <span class="tag tag-r" aria-hidden="true">With img2interior</span>
+  <div id="divider" role="slider" tabindex="0" aria-label="Compare" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div>
+  <div id="hint" class="gone">Drag the curtains</div>
+  <div id="bar" role="progressbar" aria-label="Loading the room"></div>
+  <p id="error" role="alert"></p>
+</main>
+<div id="ui">
+  <div class="group" id="views" role="group" aria-label="Views"></div>
+  <div class="row">
+    <div class="group seg" role="group" aria-label="Left side">
+      <button type="button" data-leftmode="photo">Photo</button><button type="button" data-leftmode="without">Without</button><button type="button" data-leftmode="off">Off</button>
+    </div>
+    <div class="group" id="swatches" role="group" aria-label="Throw and cushions"></div>
+    <label class="group slide"><span>Curtains</span><input id="curtain" type="range" min="0" max="100" value="0"></label>
+    <div class="group">
+      <button type="button" id="breeze">Breeze</button><button type="button" id="wire">Wireframe</button><button type="button" id="reset">Reset</button>
+    </div>
+  </div>
+</div>
+<script src="assets/manifest.js"></script>
+<script src="room.js"></script>
+</body>
+</html>
