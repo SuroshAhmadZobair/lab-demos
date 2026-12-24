@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Badges are for exceptions</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="stage" data-mode="before">
+  <header class="poster">
+    <h1 aria-label="Badges are for exceptions">
+      <span class="line" aria-hidden="true"><span class="word">Badges</span></span>
+      <span class="line" aria-hidden="true"><span class="word">are</span><span class="word second">for</span></span>
+      <span class="line" aria-hidden="true"><span class="word keep">exceptions</span></span>
+    </h1>
+    <span class="num" aria-hidden="true">#6</span>
+  </header>
+
+  <section class="card" aria-label="Ostrel Wholesale">
+    <div class="bar d">
+      <strong>Ostrel Wholesale</strong>
+      <nav>
+        <button type="button" data-view="orders" aria-current="page">Orders</button>
+        <button type="button" data-view="products">Products</button>
+      </nav>
+    </div>
+    <div class="top d">
+      <h2>Orders</h2>
+      <button type="button" class="add">Add order</button>
+    </div>
+    <ul class="list"></ul>
+  </section>
+
+  <div class="switch" role="group" aria-label="Badges">
+    <button type="button" data-set="before" aria-pressed="true">Before</button>
+    <button type="button" data-set="after" aria-pressed="false">After</button>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
