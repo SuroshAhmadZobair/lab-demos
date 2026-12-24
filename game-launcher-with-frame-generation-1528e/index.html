@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Silvex</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-play" viewBox="0 0 20 20"><path d="M5 3.2v13.6c0 .8.9 1.3 1.6.9l10.6-6.8c.7-.4.7-1.4 0-1.8L6.6 2.3C5.9 1.9 5 2.4 5 3.2z" fill="currentColor"/></symbol>
+<symbol id="i-gfx" viewBox="0 0 20 20"><path d="M3.5 3.5h13a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 2 13V5a1.5 1.5 0 0 1 1.5-1.5zM7 17.3h6M10 14.6v2.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="i-pad" viewBox="0 0 20 20"><path d="M6 5h8c2.700 0 4.600 5 4.600 8.200 0 2.600-2.700 2.600-4 .4L13.700 12H6.300l-.9 1.600c-1.300 2.200-4 2.200-4-.4C1.400 10 3.300 5 6 5z" fill="currentColor"/></symbol>
+<symbol id="i-check" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="currentColor"/><path d="M6.500 10.300l2.500 2.500 4.600-5.300" fill="none" stroke="#1a1a19" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 9c3-3.500 6-3.500 9 0s6 3.500 9 0" fill="none" stroke="#f5f3ec" stroke-width="2.800" stroke-linecap="round"/><path d="M3 16c3-3.500 6-3.500 9 0s6 3.500 9 0" fill="none" stroke="#5670ff" stroke-width="2.800" stroke-linecap="round"/></symbol>
+</defs></svg>
+<main id="app" class="window" data-page="play">
+  <div id="backdrop"><canvas id="scene"></canvas></div>
+  <aside class="glass">
+    <div class="lights"><i></i><i></i><i></i></div>
+    <div class="brand"><span class="mark"><svg><use href="#i-wave"/></svg></span>Silvex</div>
+    <nav>
+      <button data-go="play"><svg><use href="#i-play"/></svg>Play</button>
+      <button data-go="graphics"><svg><use href="#i-gfx"/></svg>Graphics</button>
+      <button data-go="controls"><svg><use href="#i-pad"/></svg>Controls</button>
+    </nav>
+    <div class="games"><small>Games</small><span><svg><use href="#i-check"/></svg>Channel Run</span></div>
+    <div class="meters">
+      <label>Rendered<b id="m-real">–</b><i><u id="u-real"></u></i></label>
+      <label>On screen<b id="m-shown">–</b><i><u id="u-shown"></u></i></label>
+    </div>
+  </aside>
+  <section id="play">
+    <p class="ready" id="ready">Getting ready</p>
+    <h1>Channel Run</h1>
+    <div class="actions"><button class="btn blue large" id="go" disabled><svg><use href="#i-play"/></svg>Play</button><label class="switch">Full screen<input type="checkbox" id="full"><s></s></label></div>
+    <div class="deck glass">
+      <div class="picker presets"></div>
+      <div class="cols">
+        <div><small id="c-why">Graphics</small><strong id="c-name"></strong><span id="c-size"></span><button class="link" data-go="graphics">Adjust</button></div>
+        <div><small>Last session</small><strong id="l-fps">Not played yet</strong><span id="l-more">Your frame rate and play time show up here.</span></div>
+        <div><small>Frames</small><strong id="f-up"></strong><div class="bars" id="f-bars"></div></div>
+      </div>
+    </div>
+  </section>
+  <section id="graphics" class="scroll">
+    <header><h2>Graphics</h2><p id="why"></p></header>
+    <div class="picker presets"></div>
+    <div class="panel inspector">
+      <div class="frames" id="nest"><i></i><i></i></div>
+      <div class="legend"><p><i style="background:#5670ff"></i><b id="g-render"></b><small>Rendered by the game</small></p><p><i style="background:#8b9dffbf"></i><b id="g-out"></b><small>Built from several frames</small></p></div>
+      <div class="rate"><b id="g-up"></b><div class="bars" id="g-bars"></div><small id="g-note"></small></div>
+    </div>
+    <h3>Picture</h3>
+    <div class="row"><div>Resolution<small>What is built from each frame</small></div><div class="picker small" id="p-out"></div></div>
+    <div class="row"><div>Render scale<small>Higher is sharper and slower</small></div><div class="range"><input type="range" id="r-scale" aria-label="Render scale" min="40" step="5"><output id="o-scale"></output></div></div>
+    <div class="row"><div>Sharpness</div><div class="range"><input type="range" id="r-sharp" aria-label="Sharpness" min="0" max="100" step="5"><output id="o-sharp"></output></div></div>
+    <h3>Motion</h3>
+    <div class="row"><div>Frame rate<small>The most frames the game renders each second</small></div><div class="picker small" id="p-rate"></div></div>
+    <div class="row"><div>Frame generation<small id="fg-note"></small></div><div class="picker small" id="p-fg"></div></div>
+    <h3>While you play</h3>
+    <div class="row"><div>Show frame rate</div><label class="switch"><input type="checkbox" id="hudon" aria-label="Show frame rate" checked><s></s></label></div>
+  </section>
+  <section id="controls" class="scroll">
+    <header><h2>Controls</h2><p>Let go and the boat follows the plane by itself.</p></header>
+    <div class="row"><div>Throttle and reverse</div><kbd>W</kbd><kbd>S</kbd></div>
+    <div class="row"><div>Steer</div><kbd>A</kbd><kbd>D</kbd></div>
+    <div class="row"><div>Look around</div><kbd>Drag with the mouse</kbd></div>
+    <div class="row"><div>Frame generation: off, 2x, 3x, 4x</div><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd></div>
+    <div class="row"><div>Compare with the game's own frames</div><kbd>C</kbd></div>
+    <div class="row"><div>Quit the game</div><kbd>Esc</kbd></div>
+    <div class="row"><div>On a touch screen</div><kbd>Hold and slide to steer</kbd></div>
+  </section>
+</main>
+<div id="game" class="window" hidden>
+  <div class="title"><div class="lights"><button id="quit" aria-label="Quit the game"></button><i></i><i></i></div>Channel Run</div>
+  <div id="view">
+    <div id="hud"><b><span id="h-name">Silvex FG</span> - <em id="h-fps">0</em></b><small>Rendered <span id="h-real">0</span>&ensp;Made <span id="h-made">0</span></small></div>
+    <canvas id="map" width="288" height="160"></canvas>
+    <p id="goal">Follow the <em>plane</em></p>
+    <div id="split" hidden><i></i><span class="l"></span><span class="r"></span></div>
+    <div id="bar"><div class="picker small" id="p-live"></div><button class="btn" id="cmp" aria-pressed="false">Compare</button></div>
+  </div>
+</div>
+<script src="sky.js"></script><script src="engine.js"></script><script src="app.js"></script>
+</body></html>
