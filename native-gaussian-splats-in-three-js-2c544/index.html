@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gaussian splats</title>
+<style>
+	* { box-sizing: border-box; margin: 0 }
+	html, body { height: 100%; overflow: hidden; background: #07080f; color: #e4e4ea; font: 13px/1.4 "Courier New", Courier, monospace }
+	canvas { position: fixed; inset: 0; display: block; touch-action: none; cursor: grab }
+	canvas:active { cursor: grabbing }
+	#panel { position: fixed; top: 14px; right: 14px; width: 268px; padding: 12px 14px; background: #1b1c24ee; border: 1px solid #ffffff1c; border-radius: 10px }
+	.row { display: grid; grid-template-columns: 62px 1fr; align-items: center; min-height: 32px }
+	.row + .row { margin-top: 6px }
+	#pick { display: flex; background: #0b0c12; border-radius: 7px; padding: 3px }
+	#pick button { flex: 1; min-height: 30px; border: 0; border-radius: 5px; background: none; color: #a9abb8; font: inherit; cursor: pointer }
+	#pick button[aria-pressed=true] { background: #3a3d4d; color: #fff }
+	button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid #9db7ff; outline-offset: 2px }
+	input[type=range] { width: 100%; height: 28px; accent-color: #c9d2ef; cursor: pointer }
+	#count { font-variant-numeric: tabular-nums }
+	#hint, #credit { position: fixed; bottom: max(14px, env(safe-area-inset-bottom)); color: #b4b6c4; pointer-events: none; text-shadow: 0 1px 3px #000 }
+	#hint { left: 16px } #credit { right: 16px }
+	#credit a { color: inherit; pointer-events: auto }
+	#line { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none }
+	#line line { stroke: #fff; stroke-width: 2; filter: drop-shadow(0 0 2px #000) }
+	#label { position: fixed; left: 0; top: 0; padding: 4px 9px; background: #fff; color: #11121a; border-radius: 5px; font-weight: 700; font-size: 15px; pointer-events: none; white-space: nowrap }
+	#load { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%) }
+	[hidden] { display: none !important }
+	@media (max-width: 560px) { #panel { left: 12px; right: 12px; top: 12px; width: auto } #pick button { min-height: 38px } .n { display: none } #hint { bottom: 34px } #credit { left: 16px; right: auto } }
+</style>
+</head>
+<body>
+<svg id="line" style="display:none"><line/></svg>
+<div id="label" hidden></div>
+<div id="panel">
+	<div class="row"><span>Splat</span><div id="pick"><button data-key="room" aria-pressed="true">Room</button><button data-key="tomatoes" aria-pressed="false">Tomatoes</button></div></div>
+	<div class="row"><label for="size">Size</label><input id="size" type="range" min="8" max="100" value="100"></div>
+	<div class="row n"><span>Count</span><span id="count"></span></div>
+</div>
+<div id="hint"></div>
+<div id="credit"></div>
+<div id="load">Loading</div>
+<script src="./app.js"></script>
+</body>
+</html>
