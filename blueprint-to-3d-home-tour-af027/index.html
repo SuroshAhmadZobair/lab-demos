@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Linden House</title>
+<style>
+@font-face{font-family:Gelasio;src:url(fonts/gelasio.woff2)}@font-face{font-family:Jost;src:url(fonts/jost.woff2)}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#08060b;color:#fff;font-family:Jost,'Segoe UI',sans-serif;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+#c,#veil{position:fixed;inset:0;width:100%;height:100%;display:block}#c{touch-action:none;cursor:grab}#c:active{cursor:grabbing}#veil{pointer-events:none;opacity:0}
+#black{position:fixed;inset:0;background:#08060b;pointer-events:none;transition:opacity 1.6s ease .1s}.ready #black{opacity:0}
+#grad{position:fixed;inset:auto 0 0 0;height:46%;pointer-events:none;background:linear-gradient(to top,rgba(10,7,10,.62),rgba(10,7,10,.28) 45%,transparent)}
+#cap{position:fixed;left:max(44px,env(safe-area-inset-left));bottom:44px;pointer-events:none;text-shadow:0 1px 14px rgba(0,0,0,.45)}
+#cap:before{content:"";display:block;width:0;height:1px;background:#e2b877;margin-bottom:18px;transition:width .3s}#cap.on:before{width:46px;transition:width .9s .1s}
+#cap h1,#cap p,#cap i{opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}#cap.on h1,#cap.on p,#cap.on i{opacity:1;transform:none;transition:opacity .8s .15s,transform .8s .15s}#cap.on p{transition-delay:.4s}
+#cap i{display:block;font:normal 12px Jost;letter-spacing:.3em;text-transform:uppercase;color:#e8cfa4;margin-bottom:12px}#cap i:empty{display:none}
+#cap h1{font:400 42px/1.1 Gelasio,Palatino,Georgia,serif}#cap.big h1{font-size:62px}#cap p{margin-top:12px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#f0e7da;white-space:pre-wrap;line-height:1.5}
+#end{position:fixed;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.2s;background:rgba(8,6,10,.42)}#end.on{opacity:1}#end span{font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:#e8cfa4}#end b{font:400 72px/1.2 Gelasio,Palatino,Georgia,serif}
+#plan{position:fixed;right:28px;top:26px;width:176px;padding:12px;background:rgba(16,19,34,.72);border-radius:4px;transition:opacity .6s}
+#plan svg{display:block;width:100%;overflow:visible}#plan .rm rect{fill:transparent;transition:fill .25s}#plan .rm{cursor:pointer}#plan .rm:hover rect{fill:rgba(226,184,119,.28)}#plan .rm.on rect{fill:rgba(226,184,119,.42)}
+#plan .w{stroke:#eef1fb;fill:none}#plan .th{stroke:#aebbe0;stroke-width:.045;fill:none}#plan path{pointer-events:none}#me{pointer-events:none}#me circle{fill:#fff}#me path{fill:rgba(255,214,150,.5)}
+#plan div{display:flex;margin-top:10px;gap:14px}button{all:unset;box-sizing:border-box;cursor:pointer;font:13px Jost;letter-spacing:.06em;color:#cfc8d4;transition:color .2s}button:hover{color:#fff}button:focus-visible{outline:1px solid #e2b877;outline-offset:3px}
+button[aria-pressed=true]{color:#fff;box-shadow:0 1px 0 #e2b877}#plan button{padding:4px 0}
+nav{position:fixed;right:28px;bottom:40px;display:flex;gap:26px}nav button{font-size:16px;padding:9px 0;text-shadow:0 1px 8px #000a}
+#tip{position:fixed;left:0;top:0;pointer-events:none;opacity:0;font:400 19px Gelasio,serif;padding:5px 12px 6px;background:rgba(16,12,16,.82);border-radius:3px;white-space:nowrap}#tip.on{opacity:1}
+#joy{position:fixed;right:28px;bottom:104px;width:104px;height:104px;border-radius:50%;border:1px solid #ffffff66;background:#0c080c40;touch-action:none;display:none;place-items:center}#joy b{width:42px;height:42px;border-radius:50%;background:#fff9}
+@media (pointer:coarse){body[data-mode=walk] #joy{display:grid}}
+body[data-mode=doll] #cap{opacity:0}body[data-mode=doll] #grad{opacity:.5}
+@media (max-width:719px){#cap{left:22px;right:22px;bottom:86px}#cap h1{font-size:34px}#cap.big h1{font-size:44px}#cap p{font-size:11px;letter-spacing:.14em}#cap.big p{font-size:10px;letter-spacing:.07em;white-space:nowrap}nav{left:22px;right:22px;bottom:22px;justify-content:space-between}#plan{width:112px;right:14px;top:14px;padding:9px}#plan div{gap:10px;margin-top:6px}#plan button{font-size:12px;padding:7px 0}#end b{font-size:46px}body[data-mode=walk] #cap{right:140px}#joy{right:20px;bottom:88px}}
+@media (max-height:480px){#plan{width:104px}#cap{bottom:24px}nav{bottom:18px}}
+</style></head><body data-mode="tour"><canvas id="c"></canvas><canvas id="veil"></canvas><div id="grad"></div><div id="cap"><i></i><h1></h1><p></p></div><div id="end"><span>Linden House</span><b>Welcome home.</b></div>
+<div id="plan"><svg viewBox="-.4 -.4 11.2 15.8" role="group" aria-label="Floor plan"></svg><div><button data-lv="0">Ground</button><button data-lv="1">Upper</button></div></div>
+<div id="tip"></div><div id="joy" aria-label="Move"><b></b></div><nav><button data-m="tour">Tour</button><button data-m="walk">Walk</button><button data-m="doll">Dollhouse</button></nav><div id="black"></div>
+<script src="light.js"></script><script src="house.js"></script></body></html>
