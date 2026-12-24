@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roomfold Pro</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #0d1117;
+    display: flex; align-items: center; justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    color: #f2f4f7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .screen {
+    width: 390px; height: 844px;
+    position: relative; overflow: hidden;
+    background: linear-gradient(180deg, #1b2a3a 0%, #0d1117 55%);
+    display: flex; flex-direction: column;
+    padding: 56px 24px 24px;
+  }
+  .close {
+    position: absolute; top: 56px; left: 20px;
+    width: 32px; height: 32px; border-radius: 16px;
+    background: rgba(255,255,255,0.12); border: 0; color: #f2f4f7;
+    font-size: 18px; line-height: 32px; text-align: center; cursor: pointer;
+  }
+  .hero {
+    margin-top: 40px; height: 170px; border-radius: 20px;
+    background: #14202c; border: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero svg { width: 200px; height: 130px; }
+  h1 {
+    margin-top: 24px; font-size: 30px; font-weight: 700; letter-spacing: -0.5px; text-align: center;
+  }
+  .sub {
+    margin-top: 8px; font-size: 15px; line-height: 20px; color: #9aa6b2; text-align: center;
+  }
+  ul.features { list-style: none; margin-top: 22px; }
+  ul.features li {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 16px; padding: 7px 0;
+  }
+  .tick {
+    flex: 0 0 26px; height: 26px; border-radius: 13px;
+    background: #2f7cf6; display: flex; align-items: center; justify-content: center;
+  }
+  .tick svg { width: 14px; height: 14px; }
+  .plans { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+  .plan {
+    position: relative; width: 100%; text-align: left; cursor: pointer;
+    background: #161d26; color: #f2f4f7;
+    border: 2px solid rgba(255,255,255,0.1); border-radius: 14px;
+    padding: 12px 16px; display: flex; align-items: center; gap: 12px;
+    font-family: inherit;
+  }
+  .plan.selected { border-color: #2f7cf6; background: #132237; }
+  .radio {
+    flex: 0 0 22px; height: 22px; border-radius: 11px;
+    border: 2px solid #5b6774; position: relative;
+  }
+  .plan.selected .radio { border-color: #2f7cf6; }
+  .plan.selected .radio::after {
+    content: ""; position: absolute; inset: 3px; border-radius: 50%; background: #2f7cf6;
+  }
+  .plan-info { flex: 1; }
+  .plan-name { font-size: 16px; font-weight: 600; }
+  .plan-note { font-size: 13px; color: #9aa6b2; margin-top: 2px; }
+  .plan-price { font-size: 16px; font-weight: 600; text-align: right; }
+  .plan-price small { display: block; font-size: 12px; font-weight: 400; color: #9aa6b2; margin-top: 2px; }
+  .badge {
+    position: absolute; top: -11px; right: 14px;
+    background: #f5b841; color: #1a1a1a; font-size: 11px; font-weight: 700;
+    padding: 3px 8px; border-radius: 8px; letter-spacing: 0.2px;
+  }
+  .cta {
+    margin-top: 16px; width: 100%; height: 54px; border: 0; border-radius: 14px;
+    background: #2f7cf6; color: #fff; font-size: 17px; font-weight: 600;
+    cursor: pointer; font-family: inherit;
+  }
+  .cta:active { opacity: 0.85; }
+  .fine {
+    margin-top: 12px; font-size: 11px; line-height: 15px; color: #7d8895; text-align: center;
+  }
+  .links {
+    margin-top: 10px; display: flex; justify-content: center; gap: 16px;
+    font-size: 12px; color: #9aa6b2;
+  }
+  .links button {
+    background: none; border: 0; color: #9aa6b2; font: inherit; cursor: pointer; text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+<main class="screen">
+  <button class="close" aria-label="Close">&#x2715;</button>
+
+  <div class="hero" aria-hidden="true">
+    <svg viewBox="0 0 200 130" fill="none" stroke-linejoin="round">
+      <!-- isometric floor plan -->
+      <path d="M100 18 L170 56 L100 94 L30 56 Z" fill="#1f3349" stroke="#2f7cf6" stroke-width="2"/>
+      <path d="M30 56 L30 84 L100 122 L100 94 Z" fill="#17283a" stroke="#2f7cf6" stroke-width="2"/>
+      <path d="M100 94 L100 122 L170 84 L170 56 Z" fill="#203850" stroke="#2f7cf6" stroke-width="2"/>
+      <path d="M66 56 L100 37 L134 56 L100 75 Z" fill="none" stroke="#7fb3ff" stroke-width="1.5"/>
+      <path d="M100 37 L100 75" stroke="#7fb3ff" stroke-width="1.5"/>
+      <path d="M83 66 L83 84 L117 103 L117 85" stroke="#f5b841" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <h1>Roomfold Pro</h1>
+  <p class="sub">Draw unlimited floor plans and walk through them in 3D.</p>
+
+  <ul class="features">
+    <li><span class="tick"><svg viewBox="0 0 14 14"><path d="M2.5 7.5 L5.5 10.5 L11.5 3.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Unlimited floor plans</li>
+    <li><span class="tick"><svg viewBox="0 0 14 14"><path d="M2.5 7.5 L5.5 10.5 L11.5 3.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Full 3D walkthrough view</li>
+    <li><span class="tick"><svg viewBox="0 0 14 14"><path d="M2.5 7.5 L5.5 10.5 L11.5 3.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Export plans to PDF</li>
+  </ul>
+
+  <div class="plans" role="radiogroup" aria-label="Choose a plan">
+    <button class="plan" role="radio" aria-checked="false" data-plan="year" data-price="39.99 a year">
+      <span class="radio"></span>
+      <span class="plan-info">
+        <div class="plan-name">Yearly</div>
+        <div class="plan-note">Just $0.77 per week</div>
+      </span>
+      <span class="plan-price">$39.99<small>per year</small></span>
+      <span class="badge">BEST VALUE · SAVE 89%</span>
+    </button>
+
+    <button class="plan selected" role="radio" aria-checked="true" data-plan="week" data-price="6.99 a week">
+      <span class="radio"></span>
+      <span class="plan-info">
+        <div class="plan-name">Weekly</div>
+        <div class="plan-note">Billed every week</div>
+      </span>
+      <span class="plan-price">$6.99<small>per week</small></span>
+    </button>
+  </div>
+
+  <button class="cta" id="cta">Continue for $6.99/week</button>
+
+  <p class="fine">Payment is charged to your Apple ID at confirmation. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel anytime in Settings.</p>
+
+  <div class="links">
+    <button type="button">Restore purchases</button>
+    <button type="button">Terms</button>
+    <button type="button">Privacy</button>
+  </div>
+</main>
+
+<script>
+  (function () {
+    var plans = document.querySelectorAll('.plan');
+    var cta = document.getElementById('cta');
+
+    function select(plan) {
+      plans.forEach(function (p) {
+        var on = p === plan;
+        p.classList.toggle('selected', on);
+        p.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+      var label = plan.getAttribute('data-price');
+      var amount = label.split(' ')[0];
+      var period = label.split(' ').slice(1).join(' ');
+      cta.textContent = 'Continue for $' + amount + '/' + (period === 'a year' ? 'year' : 'week');
+    }
+
+    plans.forEach(function (p) {
+      p.addEventListener('click', function () { select(p); });
+    });
+  })();
+</script>
+</body>
+</html>

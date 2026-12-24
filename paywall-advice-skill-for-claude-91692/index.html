@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paywall Expert</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+:root{--sun:#ffcf45;--ink:#2b0a14;--cream:#fbeedd;--paper:#fffaf2;--red:#ee4433;--pink:#fb9db4;--peach:#f7c9ab;--green:#12824c;--amber:#f2a516;--soft:#f5e6d8}
+*{box-sizing:border-box;margin:0}
+html{background:var(--sun);-webkit-text-size-adjust:100%}
+body{font:500 16px/1.5 Archivo,system-ui,sans-serif;color:var(--ink);overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #2f55f0;outline-offset:3px}
+.wide{font-stretch:125%;font-weight:900}
+
+/* wall */
+.wall{height:300px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px;padding-bottom:20px}
+.row{display:flex;gap:7px;flex:none}
+.b{--c:var(--cream);--s:#d9bfa4;flex:none;width:118px;height:70px;border-radius:9px;background:var(--c);display:grid;place-items:center;
+ box-shadow:inset 0 3px 1px #ffffff80,inset 3px 0 1px #ffffff30,inset 0 -3px 2px #0000000f,0 9px 0 var(--s),0 16px 14px #7a3d0044;
+ transition:transform .18s,box-shadow .18s;animation:drop .6s cubic-bezier(.2,1.3,.4,1) backwards;animation-delay:var(--d,0s)}
+.b:hover{transform:translateY(7px);box-shadow:inset 0 3px 1px #ffffff80,0 2px 0 var(--s),0 4px 5px #7a3d0055}
+.b.r{--c:var(--red);--s:#a92217;color:var(--cream);font-size:50px;line-height:1;text-shadow:0 2px 0 #a92217}
+.b.p{--c:var(--pink);--s:#ce6c86}.b.o{--c:var(--peach);--s:#cf9470}
+@keyframes drop{from{transform:translateY(-240px) rotate(5deg);opacity:0}}
+
+/* panel */
+main{width:min(1120px,100% - 32px);margin:0 auto 48px;background:var(--ink);border-radius:30px;padding:22px;box-shadow:0 22px 40px #7a3d0040;position:relative}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.tabs button{border:0;border-radius:13px;min-height:54px;padding:8px 10px;background:var(--cream);font-weight:750;cursor:pointer;box-shadow:0 6px 0 #a98a78;transition:transform .15s,box-shadow .15s,background .15s}
+.tabs button[aria-selected=true]{background:var(--sun);transform:translateY(5px);box-shadow:0 1px 0 #a9801c}
+.ask{background:#4a1f2c;color:var(--cream);border-radius:18px 18px 18px 5px;padding:14px 18px;max-width:86ch;margin-bottom:20px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.pair.three{grid-template-columns:270px 1fr 1fr}
+.side{background:var(--paper);border-radius:20px;padding:20px 22px 24px;min-width:0}
+.side.no{background:#e9dcd3}
+.side h2{font-size:17px;font-weight:800;margin-bottom:14px}
+.phone{--k:.8;width:calc(390px*var(--k) + 16px);height:calc(844px*var(--k) + 16px);margin:0 auto;border:8px solid #140409;border-radius:40px;overflow:hidden;background:#140409;box-shadow:0 14px 26px #2b0a1440}
+.phone iframe{width:390px;height:844px;border:0;transform:scale(var(--k));transform-origin:0 0;border-radius:36px;display:block}
+.given{color:var(--cream)}.given h2{font-size:17px;font-weight:800;margin:20px 0 14px}.given .phone{--k:.65}
+.txt p,.txt ul,.txt ol{margin-top:12px}.txt ul,.txt ol{padding-left:22px}.txt li{margin-top:6px}.txt>:first-child{margin-top:0}
+.txt code{font:600 .88em ui-monospace,Menlo,monospace;background:#2b0a1412;border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+.txt .lead{font-size:20px;line-height:1.3;font-weight:750}
+.txt .note{font-size:14px;color:#6c4a50}
+.brick{display:inline-block;border-radius:14px;padding:13px 24px 15px;margin-bottom:22px;color:#fff;font-size:38px;line-height:1.1;font-stretch:125%;font-weight:900;background:var(--c);box-shadow:inset 0 3px 1px #ffffff66,0 9px 0 var(--s);white-space:nowrap}
+.SHIP{--c:var(--green);--s:#08532e}.HOLD{--c:var(--amber);--s:#a96a00;color:var(--ink)}.ROLL,.FIX{--c:var(--red);--s:#9c2015}
+.flip{animation:flip .45s cubic-bezier(.3,1.4,.5,1)}
+@keyframes flip{from{transform:perspective(500px) rotateX(-90deg)}}
+.swap{display:none}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.arms{display:grid;gap:18px}
+.arm{background:var(--paper);border-radius:20px;padding:18px 22px}
+.arm h2{font-size:17px;font-weight:800;display:flex;justify-content:space-between}
+.arm label{display:grid;grid-template-columns:1fr auto;margin-top:12px;font-weight:600}
+.arm output{font-weight:800;font-variant-numeric:tabular-nums}
+input[type=range]{grid-column:1/3;-webkit-appearance:none;appearance:none;width:100%;height:32px;background:none;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:#ecd6c4}
+input[type=range]::-moz-range-track{height:12px;border-radius:6px;background:#ecd6c4}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:26px;margin-top:-8px;border-radius:7px;background:var(--red);box-shadow:inset 0 2px 1px #ffffff70,0 4px 0 #a92217}
+input[type=range]::-moz-range-thumb{width:38px;height:26px;border:0;border-radius:7px;background:var(--red);box-shadow:0 4px 0 #a92217}
+.out{background:var(--paper);border-radius:20px;padding:24px;display:flex;flex-direction:column}
+.out .brick{align-self:flex-start;font-size:clamp(38px,5vw,58px)}
+.say{font-size:21px;line-height:1.3;font-weight:750;min-height:2.6em}
+.gap{margin:14px 0 10px}.gap svg{display:block;width:100%;height:auto;overflow:visible}
+.gap text{font:700 14px Archivo,sans-serif;fill:var(--ink)}
+dl{display:grid;grid-template-columns:1fr auto;margin-top:auto}
+dt,dd{border-top:1px solid #ecd6c4;padding:9px 0}dd{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+
+@media(max-width:860px){
+ .wall{height:auto;padding:0 0 16px;gap:4px}.row{gap:4px}
+ .b{width:calc((100vw - 44px)/7);height:calc((100vw - 44px)/7*.8);border-radius:6px;box-shadow:inset 0 2px 1px #ffffff80,0 5px 0 var(--s),0 8px 8px #7a3d0044}
+ .b.r{font-size:7.4vw}
+ .row{margin-bottom:3px}
+ main{width:calc(100% - 16px);padding:12px;border-radius:24px;margin-bottom:16px}
+ .tabs{grid-template-columns:1fr 1fr}.tabs button{min-height:48px}
+ .ask{font-size:15px;margin-bottom:14px}
+ .pair,.pair.three,.calc{grid-template-columns:minmax(0,1fr)}
+ .side{padding:18px 16px 22px}
+ .swap{display:grid;grid-template-columns:1fr 1fr;background:#4a1f2c;border-radius:13px;padding:4px;margin-bottom:12px;position:sticky;top:8px;z-index:3}
+ .swap button{border:0;background:none;color:var(--cream);min-height:44px;border-radius:10px;font-weight:750;cursor:pointer}
+ .swap button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+ .pair[data-show=with] .no,.pair[data-show=without] .yes{display:none}
+ .side h2{display:none}
+ .phone{--k:.7}.gap text{font-size:19px}
+ .given h2{margin-top:4px}.given .phone{--k:.7}
+ .out{order:-1;padding:18px}.arms{gap:12px}.say{font-size:19px}
+ .brick{font-size:32px}.out .brick{font-size:min(9vw,40px);padding:12px 18px 14px;margin-bottom:18px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<h1 class="wall wide" id="wall" aria-label="Paywall Expert"></h1>
+<main>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-t="build">Build me a paywall</button>
+    <button role="tab" data-t="test">Did the new price win?</button>
+    <button role="tab" data-t="apple">Will Apple reject this?</button>
+    <button role="tab" data-t="calc">Try your own test</button>
+  </div>
+  <div id="view"></div>
+  <section id="calc" class="calc" hidden>
+    <div class="arms">
+      <div class="arm" data-a="0"><h2>Old price</h2></div>
+      <div class="arm" data-a="1"><h2>New price</h2></div>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="brick" id="v"></div>
+      <p class="say" id="say"></p>
+      <div class="gap"><svg id="gap" viewBox="0 0 460 146" role="img" aria-label="Likely range of the gain per user"></svg></div>
+      <dl id="nums"></dl>
+    </div>
+  </section>
+</main>
+<script src="answers.js"></script>
+<script src="compare.js"></script>
+<script>
+const $=s=>document.querySelector(s), view=$('#view');
+// wall
+const small=matchMedia('(max-width:860px)').matches;
+const rows=small?['.......','PAYWALL','EXPERT.','.......']:['..............','...PAYWALL...','....EXPERT....','.............'];
+rows.forEach((r,y)=>{const d=document.createElement('div');d.className='row';d.setAttribute('aria-hidden','true');
+ [...r].forEach((c,x)=>{const b=document.createElement('span');b.className='b '+(c!=='.'?'r':['','p','','o',''][(x*3+y*4+1)%5]);if(c!=='.')b.textContent=c;b.style.setProperty('--d',((3-y)*.09+x*.025)+'s');d.append(b)});$('#wall').append(d)});
+
+// answers, shown word for word
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const inline=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|\s)\*([^*]+)\*(?=\s|$)/g,'$1$2');
+function md(t){let brick='',h='',list='';
+ const m=t.match(/^\*\*VERDICT: (SHIP|HOLD|ROLL BACK|FIX FIRST)\. ?(.*?)\*\*(.*)\n/);
+ if(m){brick=`<div class="brick flip ${m[1].split(' ')[0]}">${m[1]}</div><p class="lead">${inline(m[2])}${m[3]?`</p><p>${inline(m[3].trim())}`:''}</p>`;t=t.slice(m[0].length)}
+ for(const l of t.split('\n')){const li=l.match(/^(- |\d+\. )(.*)/),k=li?(li[1]=='- '?'ul':'ol'):'';
+  if(l.trim()===''&&list)continue;
+  if(list&&k!==list){h+=`</${list}>`;list=''}
+  if(li){if(!list){h+=`<${k}>`;list=k}h+=`<li>${inline(li[2])}</li>`}
+  else if(l.trim())h+=`<p class="${/^\*Note|^I couldn/.test(l)?'note':''}">${inline(l)}</p>`}
+ return `<div class="txt">${brick}${h}${list?`</${list}>`:''}</div>`}
+const phone=(f,t)=>`<div class="phone"><iframe src="made/${f}.html" title="${t}" sandbox="allow-scripts" scrolling="no"></iframe></div>`;
+let show='with';
+function open(t){
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+ $('#calc').hidden=t!=='calc';view.hidden=t==='calc';if(t==='calc'){draw(true);return}
+ const a=ANSWERS[t],body=k=>t==='build'?phone(k,'Paywall made '+k+' the skill'):md(a[k]);
+ view.innerHTML=`<p class="ask">${esc(a.ask)}</p><div class="swap"><button data-s="without">Without the skill</button><button data-s="with">With the skill</button></div>
+ <div class="pair ${t==='apple'?'three':''}">${t==='apple'?`<div class="given"><h2>The screen it checked</h2>${phone('checked','The paywall being checked')}</div>`:''}
+ <section class="side no"><h2>Without the skill</h2>${body('without')}</section><section class="side yes"><h2>With the skill</h2>${body('with')}</section></div>`;
+ view.querySelectorAll('.swap button').forEach(b=>b.onclick=()=>{show=b.dataset.s;sw()});
+ if(t==='apple'&&small)view.querySelector('.given').after(view.querySelector('.swap'));
+ sw()}
+function sw(){view.querySelector('.pair').dataset.show=show;view.querySelectorAll('.swap button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===show))}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>open(b.dataset.t));
+
+// live calculator
+const S=[{u:3000,c:7,p:6.99},{u:3050,c:6.1,p:8.99}],F=[['u','People who saw it',200,20000,50],['c','Bought',.5,20,.1],['p','Weekly price',.99,19.99,.5]];
+document.querySelectorAll('.arm').forEach((el,i)=>F.forEach(([k,l,a,b,s])=>{const w=document.createElement('label');w.innerHTML=`<span>${l}</span><output></output><input type="range" min="${a}" max="${b}" step="${s}" value="${S[i][k]}" data-k="${k}${i}">`;
+ w.querySelector('input').oninput=e=>{S[i][k]=+e.target.value;draw()};el.append(w)}));
+const n0=x=>Math.round(x).toLocaleString('en-US'),usd=x=>(x<0?'−$':'$')+Math.abs(x).toFixed(2);
+let last='';
+function draw(force){
+ const k=S.map(s=>Math.round(s.u*s.c/100));
+ document.querySelectorAll('.arm').forEach((el,i)=>{const o=el.querySelectorAll('output');o[0].textContent=n0(S[i].u);o[1].textContent=`${n0(k[i])} (${S[i].c.toFixed(1)}%)`;o[2].textContent=usd(S[i].p)});
+ const r=compareTest(S[0].u,k[0],S[0].p*.85,S[1].u,k[1],S[1].p*.85),word=r.verdict==='SMALL'?'HOLD':r.verdict;
+ const v=$('#v');if(word!==last||force){last=word;v.className='brick '+word.split(' ')[0];v.textContent=word;void v.offsetWidth;v.classList.add('flip')}
+ $('#say').textContent={SMALL:'Too few buyers in one group to decide anything.',SHIP:'The new price earns more per user, and it’s not luck.','ROLL BACK':'The new price earns less per user. Go back.',HOLD:'No clear winner yet. The likely range still includes zero.'}[r.verdict];
+ // range bar
+ const M=Math.max(.1,Math.abs(r.lo),Math.abs(r.hi))*1.18,X=x=>230+x/M*225,c={SHIP:'#12824c',HOLD:'#f2a516','ROLL BACK':'#ee4433'}[word];
+ const sg=(r.hi-r.lo)/3.92||1e-6;let pts='';for(let i=0;i<=60;i++){const z=-3+i*.1,x=Math.max(0,Math.min(460,X(r.d+z*sg)));pts+=` L${x.toFixed(1)} ${(92-72*Math.exp(-z*z/2)).toFixed(1)}`}
+ $('#gap').innerHTML=`<path d="M${pts.slice(2)} Z" fill="${c}" opacity=".3"/><path d="M0 92H460" stroke="#ecd6c4" stroke-width="3"/><path d="M${X(r.lo)} 92H${X(r.hi)}" stroke="${c}" stroke-width="13" stroke-linecap="round"/><circle cx="${X(r.d)}" cy="92" r="10" fill="#2b0a14"/><path d="M230 6V112" stroke="#2b0a14" stroke-width="2.5" stroke-dasharray="5 5"/><text x="230" y="136" text-anchor="middle">same money</text><text x="0" y="136">old earns more</text><text x="460" y="136" text-anchor="end">new earns more</text>`;
+ $('#nums').innerHTML=[['Kept per user, after 15% store fee',`${usd(r.r1)} to ${usd(r.r2)}`],['Gap per user, likely range',`${usd(r.lo)} to ${usd(r.hi)}`],['Chance the new price earns more',r.chance==null?'n/a':r.chance>.99?'over 99%':r.chance<.01?'under 1%':Math.round(r.chance*100)+'%'],['Users needed to settle it',r.need?`${n0(r.need[0])} and ${n0(r.need[1])}`:(r.verdict==='SMALL'?'more buyers':r.verdict==='HOLD'?'n/a':'enough already')]].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}
+open('build');
+</script>
+</body>
+</html>
