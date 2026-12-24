@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A brass lamp builds itself</title>
+<style>
+@font-face{font-family:News;src:url(fonts/newsreader.woff2) format("woff2");font-weight:200 800}
+@font-face{font-family:Hanken;src:url(fonts/hanken.woff2) format("woff2");font-weight:100 900}
+:root{--ground:#c8963c;--ink:#17110a;--soft:#4a3410;--line:#a5761f;--deep:#141a24;--split:50%}
+*{box-sizing:border-box;margin:0}
+html{background:var(--ground);color:var(--ink);font:500 15px/1.35 Hanken,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+main{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(230px,300px) auto;grid-template-rows:auto 1fr;column-gap:44px;row-gap:22px;padding:28px 40px 26px;justify-content:center;
+  --w:min(calc((100vw - 440px)/2),calc((100vh - 268px)*.8),576px)}
+h1{grid-column:1/-1;font:400 clamp(30px,3.7vw,54px)/1.02 News,Georgia,serif;letter-spacing:-.025em;text-wrap:balance}
+nav h2{font:600 15px/1.3 Hanken;margin-bottom:8px}
+ol{list-style:none;padding:0}
+li button{display:grid;grid-template-columns:28px 1fr;align-items:baseline;width:100%;padding:clamp(7px,1.25vh,13px) 0;color:var(--soft);border-top:1px solid var(--line)}
+li button span{font-variant-numeric:tabular-nums;font-size:13px}
+li button:hover,li button[aria-pressed=true]{color:var(--ink)}
+li button[aria-pressed=true]{font-weight:750}
+#back{display:block;margin-bottom:18px;width:100%;padding:11px 14px;background:var(--ink);color:#f6e3bd;border-radius:4px;font-weight:650}
+#back[aria-pressed=true]{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+#stage{display:grid;grid-template-columns:var(--w) var(--w);gap:10px 14px;align-content:start}
+figure{position:relative}
+figcaption{font:400 23px/1.15 News,Georgia,serif;letter-spacing:-.01em;margin-bottom:8px}
+canvas.pic{display:block;width:100%;aspect-ratio:4/5;background:var(--deep);border-radius:3px}
+#handle{display:none}
+#bar{grid-column:1/-1;display:grid;grid-template-columns:46px 1fr 110px;gap:14px;align-items:center;margin-top:4px}
+#play{width:46px;height:46px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+#play svg{width:18px;height:18px;fill:#f6e3bd}
+#track{position:relative;height:58px;touch-action:none;cursor:ew-resize}
+#track canvas{position:absolute;left:0;top:0;width:100%;height:36px}
+#track i{position:absolute;top:0;height:38px;width:2px;margin-left:-1px;background:var(--ink)}
+#marks span{position:absolute;top:40px;transform:translateX(-50%);font-size:13px;color:var(--soft);white-space:nowrap}
+#marks span.on{color:var(--ink);font-weight:750}
+#snd{font-weight:650;padding:10px 0;text-align:right;white-space:nowrap}
+.still #bar{opacity:.35;pointer-events:none}
+video{position:absolute;top:0;left:0;width:2px;height:2px;opacity:.01;pointer-events:none}
+@media (max-width:860px){
+  main{display:flex;flex-direction:column;padding:18px 16px 32px;gap:0}
+  nav{order:3}
+  h1{font-size:33px;margin-bottom:14px}
+  #stage{display:block;position:relative;width:min(100%,calc((100dvh - 250px)*.8));margin:0 auto}
+  #marks span:last-child{transform:translateX(3px)}
+  #marks span:nth-child(3){transform:translateX(-60%)}
+  #marks span{font-size:12px}
+  figure{position:static}
+  figcaption{font-size:20px;position:relative}
+  #b figcaption{position:absolute;right:0;top:0}
+  #b canvas.pic{position:absolute;left:0;top:31px;clip-path:inset(0 0 0 var(--split))}
+  #handle{display:block;position:absolute;top:31px;left:var(--split);width:44px;margin-left:-22px;aspect-ratio:auto;height:var(--ph);cursor:ew-resize;touch-action:none;z-index:2}
+  #handle:before{content:"";position:absolute;left:21px;top:0;bottom:0;width:2px;background:#f6e3bd}
+  #handle:after{content:"";position:absolute;left:6px;top:calc(50% - 16px);width:32px;height:32px;border-radius:50%;background:#f6e3bd}
+  #bar{margin:14px 0 26px;gap:10px;grid-template-columns:46px 1fr}
+  #snd{grid-column:1/-1;text-align:left;padding:4px 0}
+  #back{margin-bottom:16px}
+  li button{padding:11px 0;font-size:16px}
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>“A brass lamp builds itself on dark linen, 8 seconds”</h1>
+  <nav>
+    <button id="back" aria-pressed="true">Play the two films</button>
+    <h2>Faults it saw and fixed</h2>
+    <ol id="list"></ol>
+  </nav>
+  <section id="stage">
+    <figure id="a"><figcaption>Without the skill</figcaption><canvas class="pic" width="576" height="720"></canvas></figure>
+    <figure id="b"><figcaption>With the skill</figcaption><canvas class="pic" width="576" height="720"></canvas></figure>
+    <div id="handle" role="slider" aria-label="Compare" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"></div>
+    <div id="bar">
+      <button id="play" aria-label="Pause"><svg viewBox="0 0 18 18"><path/></svg></button>
+      <div id="track"><canvas></canvas><div id="marks"></div><i></i></div>
+      <button id="snd" aria-pressed="false">Turn sound on</button>
+    </div>
+  </section>
+</main>
+<video id="v" muted loop playsinline preload="auto"><source src="film.webm" type="video/webm"><source src="film.mp4" type="video/mp4"></video>
+<script src="wave.js"></script>
+<script>
+const $=s=>document.querySelector(s),v=$('#v'),D=8,root=document.documentElement;
+const ROUNDS=['Light came from everywhere','Brass was plain grey','Table was a flat floor','Cloth had no folds','Lamp barely lit the table','Folds swallowed the cord','Window outshone the lamp','Globe was hidden','Linen had no visible thread','Nothing but black behind it'];
+const HITS=[[2.15,'stem'],[3.2,'arms'],[4.25,'globe'],[5.3,'shade'],[5.8,'on']];
+const A=$('#a canvas').getContext('2d'),B=$('#b canvas').getContext('2d');
+const imgs=[...Array(11)].map((_,i)=>{const m=new Image();m.src=`rounds/${i}.jpg`;m.onload=()=>{if(round)draw()};return m});
+let round=0,want=true;
+ROUNDS.forEach((t,i)=>{const l=document.createElement('li');l.innerHTML=`<button aria-pressed="false"><span>${i+1}</span>${t}</button>`;l.firstChild.onclick=()=>show(i+1);$('#list').append(l)});
+HITS.forEach(([t,n])=>{const s=document.createElement('span');s.textContent=n;s.style.left=t/D*100+'%';$('#marks').append(s)});
+function draw(){
+  if(round){const p=imgs[round-1],n=imgs[round];p.naturalWidth&&A.drawImage(p,0,0,576,720);n.naturalWidth&&B.drawImage(n,0,0,576,720);return}
+  if(v.readyState<2)return;
+  A.drawImage(v,0,0,576,720,0,0,576,720);B.drawImage(v,576,0,576,720,0,0,576,720);
+}
+function show(n){
+  round=n;document.body.classList.toggle('still',!!n);
+  document.querySelectorAll('#list button').forEach((b,i)=>b.setAttribute('aria-pressed',i+1===n));
+  $('#back').setAttribute('aria-pressed',!n);
+  $('#a figcaption').textContent=n?'Before':'Without the skill';$('#b figcaption').textContent=n?'After round '+n:'With the skill';
+  if(n)v.pause();else if(want)v.play().catch(()=>{});
+  if(n)split(50);
+  draw();
+  if(n&&innerWidth<=860)$('#stage').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('#back').onclick=()=>{want=true;if(round)v.currentTime=0;show(0)};
+const icon=()=>{const p=!v.paused;$('#play path').setAttribute('d',p?'M3 2h4v14H3zM11 2h4v14h-4z':'M4 1.5 16 9 4 16.5z');$('#play').setAttribute('aria-label',p?'Pause':'Play')};
+v.onplay=v.onpause=icon;icon();
+$('#play').onclick=()=>{want=v.paused;want?v.play():v.pause()};
+$('#snd').onclick=()=>{v.muted=!v.muted;$('#snd').textContent=v.muted?'Turn sound on':'Turn sound off';$('#snd').setAttribute('aria-pressed',!v.muted)};
+const tr=$('#track'),wc=$('#track canvas');
+function wave(){
+  const w=tr.clientWidth,r=Math.min(2,devicePixelRatio||1);wc.width=w*r;wc.height=36*r;const c=wc.getContext('2d');c.scale(r,r);
+  const n=Math.floor(w/3);c.fillStyle='#4a3410';for(let i=0;i<n;i++){const h=Math.max(1.5,WAVE[Math.floor(i/n*WAVE.length)]*34);c.fillRect(i*3,18-h/2,2,h)}
+  root.style.setProperty('--ph',$('#a canvas').clientHeight+'px');
+}
+addEventListener('resize',wave);wave();
+const drag=(el,f)=>{el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);f(e);el.onpointermove=f};el.onpointerup=el.onpointercancel=()=>{el.onpointermove=null}};
+drag(tr,e=>{const b=tr.getBoundingClientRect();v.currentTime=Math.max(0,Math.min(D-.05,(e.clientX-b.left)/b.width*D))});
+let sp=50;const split=x=>{sp=Math.max(0,Math.min(100,x));root.style.setProperty('--split',sp+'%');$('#handle').setAttribute('aria-valuenow',Math.round(sp))};
+drag($('#handle'),e=>{const b=$('#a canvas').getBoundingClientRect();split((e.clientX-b.left)/b.width*100)});
+$('#handle').onkeydown=e=>{if(e.key==='ArrowLeft')split(sp-5);if(e.key==='ArrowRight')split(sp+5)};
+(function tick(){
+  if(!round)draw();const t=v.currentTime;$('#track i').style.left=t/D*100+'%';
+  document.querySelectorAll('#marks span').forEach((s,i)=>s.classList.toggle('on',t>=HITS[i][0]&&t<HITS[i][0]+.7));
+  requestAnimationFrame(tick)})();
+v.play().catch(()=>{});
+</script>
+</body>
+</html>
