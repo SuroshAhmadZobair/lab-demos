@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Planovelle: floor plans you can walk through</title>
+<meta name="description" content="A floor plan editor in the browser. Draw walls, furnish the rooms, walk through in 3D.">
+<style>
+@font-face{font-family:Bricolage;src:url(fonts/bricolage.woff2);font-weight:200 800}
+@font-face{font-family:Instrument;src:url(fonts/instrument.woff2);font-weight:400 700}
+:root{--blue:#2438e0;--yellow:#ffc51f;--red:#ff5436;--ink:#17163a;--line:#dcdeef}
+*{box-sizing:border-box;margin:0}body{font:17px/1.55 Instrument,sans-serif;color:var(--ink);background:#fff}
+h1,h2{font-family:Bricolage,sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
+a{color:inherit;text-decoration:none}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 5vw;max-width:1280px;margin:auto}
+.logo{display:flex;gap:10px;align-items:center;font:700 22px Bricolage;letter-spacing:-.02em}.logo svg{width:30px;height:30px}
+nav{display:flex;gap:28px;font-size:15px}nav a.b{display:none}
+.btn{display:inline-block;background:var(--blue);color:#fff;padding:14px 22px;border-radius:10px;font-weight:600}
+.hero{max-width:1280px;margin:auto;padding:52px 5vw 40px}
+h1{font-size:clamp(40px,6.4vw,84px);max-width:13ch}.hero p{font-size:19px;max-width:46ch;margin:20px 0 26px}
+.app{margin-top:44px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.bar{display:flex;gap:16px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px}.bar b{margin-right:auto}
+.bar span{padding:4px 12px;border-radius:7px;background:#eef0fb}.app img,.f img{display:block;width:100%;height:auto}
+.f{max-width:1280px;margin:auto;padding:44px 5vw;display:grid;grid-template-columns:1fr 1.5fr;gap:5vw;align-items:center}.f img{border-radius:14px}
+h2{font-size:clamp(28px,3.4vw,44px);margin-bottom:12px}.f p{max-width:38ch}
+footer{padding:40px 5vw 60px;max-width:1280px;margin:auto;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+@media(max-width:720px){nav a:not(.k){display:none}.f{grid-template-columns:1fr;gap:18px;padding:28px 5vw}.hero{padding-top:28px}.app{margin-top:32px}.hero p{font-size:17px}}
+</style></head><body>
+<header><a class="logo" href="#"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#2438e0"/><path d="M25 37H11V11h26v26h-1M25 37V26a11 11 0 0 1 11 11" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>Planovelle</a><nav><a href="#draw">Draw</a><a href="#furnish">Furnish</a><a href="#walk">Walk</a></nav></header>
+<section class="hero"><h1>Every home starts as a line.</h1><p>Planovelle is a floor plan editor in your browser. Draw the walls, move the furniture in, then walk through the door in 3D.</p><a class="btn" href="#draw">Draw your first room</a>
+<div class="app"><div class="bar"><b>Garden flat</b><span>2D</span><span>3D</span></div><img src="img/furnished.webp" alt="A furnished two-room flat in the 3D view" width="1600" height="900"></div></section>
+<section class="f" id="draw"><div><h2>Draw it flat</h2><p>Pull walls to length and drop in doors and windows. Sizes show in metres while you draw.</p></div><img src="img/plan.webp" alt="The floor plan in the 2D view" width="1600" height="900" loading="lazy"></section>
+<section class="f" id="furnish"><div><h2>Stand it up</h2><p>Switch to 3D and the walls rise to full height. Move everything in and see what fits.</p></div><img src="img/raised.webp" alt="The walls standing in the 3D view" width="1600" height="900" loading="lazy"></section>
+<section class="f" id="walk"><div><h2>Walk through the door</h2><p>Look around at eye height and watch the light move across the floor.</p></div><img src="img/inside.webp" alt="Inside the living room at eye height" width="1600" height="900" loading="lazy"></section>
+<footer><span>Planovelle</span><a class="btn" href="#draw">Draw your first room</a></footer></body></html>
