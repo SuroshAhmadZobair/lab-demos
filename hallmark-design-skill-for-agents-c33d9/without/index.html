@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saltmarsh Row | Wholesale Stoneware & Linen</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#">Saltmarsh Row</a>
+    <div class="links"><a href="#products">Products</a><a href="#pricing">Pricing</a><a href="#features">Why us</a></div>
+    <a class="btn btn-primary btn-sm" href="#products">Order (<span id="count">0</span>)</a>
+  </div>
+</nav>
+<header class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="badge">Wholesale for cafes &amp; restaurants</span>
+      <h1>Stoneware &amp; linen, <span class="grad">by the case</span></h1>
+      <p>Premium stoneware and table linen for modern hospitality. Order by the case and unlock better prices the more you buy.</p>
+      <div class="cta"><a class="btn btn-primary" href="#products">Shop the range</a><a class="btn btn-ghost" href="#pricing">Learn more</a></div>
+    </div>
+    <img src="images/cup.jpg" alt="Grey cup and saucer">
+  </div>
+</header>
+<section id="features" class="section">
+  <div class="wrap">
+    <span class="eyebrow">Why choose us</span>
+    <h2>Everything your tables need</h2>
+    <p class="sub">We make it easy to stock your restaurant with quality pieces.</p>
+    <div class="grid3">
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/></svg></div><h3>Matching glazes</h3><p>Each case is filled from one firing, so the glazes always match.</p></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l4 3v3h-8z"/></svg></div><h3>Fast delivery</h3><p>Three working days, and free on orders over €400.</p></div>
+      <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg></div><h3>Breakage cover</h3><p>Send us a photo within 14 days and we will replace it.</p></div>
+    </div>
+  </div>
+</section>
+<section id="products" class="section tint">
+  <div class="wrap">
+    <span class="eyebrow">Our products</span>
+    <h2>Shop the collection</h2>
+    <p class="sub">Browse our range of stoneware and linen essentials.</p>
+    <div class="grid3" id="grid"></div>
+  </div>
+</section>
+<section id="pricing" class="section">
+  <div class="wrap">
+    <span class="eyebrow">Pricing</span>
+    <h2>Simple volume pricing</h2>
+    <p class="sub">The more cases you order, the more you save.</p>
+    <div class="grid3">
+      <div class="card tier" data-t="0"><h3>Starter</h3><p class="big">1 to 3 cases</p><p>Cups at €4.80 each</p></div>
+      <div class="card tier" data-t="1"><h3>Growth</h3><p class="big">4 to 9 cases</p><p>Cups at €4.20 each</p></div>
+      <div class="card tier" data-t="2"><h3>Pro</h3><p class="big">10+ cases</p><p>Cups at €3.70 each</p></div>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap"><h2>Ready to stock your tables?</h2><p>Place your first order today. Pay by invoice within 30 days.</p><a class="btn btn-white" href="#products">Get started</a></div>
+</section>
+<footer class="footer">
+  <div class="wrap foot">
+    <div><a class="logo" href="#">Saltmarsh Row</a><p>Stoneware and table linen by the case.</p></div>
+    <div><h4>Shop</h4><a href="#products">Products</a><a href="#pricing">Pricing</a></div>
+    <div><h4>Company</h4><a href="#features">Why us</a><a href="#features">Delivery</a></div>
+  </div>
+  <div class="wrap small">Photographs: Friedrich Haag, AlixSaz, Tomascastelazo, Basile Morin (CC BY-SA 4.0), Jubair1985, Andy Li (CC0), via Wikimedia Commons. © 2026 Saltmarsh Row. All rights reserved.</div>
+</footer>
+<script>
+const P=[['cup','Grey cup and saucer',24,[4.8,4.2,3.7]],['espresso','Black espresso cup',24,[3.6,3.2,2.8]],['plate','Side plate',24,[5.4,4.8,4.2]],['bowl','Handled bowl',12,[6.9,6.2,5.5]],['cloth','Striped bread cloth',50,[2.9,2.5,2.1]],['tablecloth','White tablecloth',10,[24,21.5,19]]];
+let n=0;const grid=document.getElementById('grid');
+const tier=()=>n>=10?2:n>=4?1:0;
+grid.innerHTML=P.map(([k,t,c])=>`<div class="card product"><img src="images/${k}.jpg" alt="${t}"><h3>${t}</h3><p>Case of ${c}</p><div class="row"><strong id="p-${k}"></strong><button class="btn btn-primary btn-sm" data-k="${k}">Add case</button></div></div>`).join('');
+function draw(){P.forEach(([k,,,p])=>document.getElementById('p-'+k).textContent='€'+p[tier()].toFixed(2)+' each');document.getElementById('count').textContent=n;document.querySelectorAll('.tier').forEach(e=>e.classList.toggle('on',+e.dataset.t===tier()));}
+grid.onclick=e=>{if(e.target.dataset.k){n++;draw();}};
+draw();
+</script>
+<script src="../link.js"></script>
+</body>
+</html>

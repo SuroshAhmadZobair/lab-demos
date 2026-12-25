@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltmarsh Row, stoneware and linen by the case</title>
+<meta name="description" content="Stoneware and table linen sold by the case to cafes and restaurants, with a price that falls at four and ten cases.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="container">
+  <nav aria-label="Main"><a href="#range">Range</a><a href="#prices">Prices</a><a href="#delivery">Delivery</a></nav>
+  <a class="wordmark" href="#main" aria-label="Saltmarsh Row, top of page">Saltmarsh Row</a>
+  <button class="link" type="button" data-open>Your order</button>
+</div></header>
+<main id="main">
+<section class="counter"><div class="container">
+  <figure class="photo" data-slot="hero" data-alt="The grey cup on its saucer">
+    <img src="images/cup.jpg" width="1500" height="1414" alt="A matt grey stoneware cup of coffee on its saucer, with a spoon and a biscuit" fetchpriority="high">
+  </figure>
+  <div>
+    <h1>One grey cup, twenty-four to a case</h1>
+    <p class="lead">Stoneware and linen for cafes, cheaper with every step up.</p>
+    <output class="price" aria-live="polite"><b data-hero-price>€4.80</b><span><span data-hero-total>€345.60 for 3 cases</span><br><span data-nudge>One more case makes each cup €4.20</span></span></output>
+    <div class="buy">
+      <div class="step" role="group" aria-label="Cases of the grey cup">
+        <button type="button" data-less aria-label="One case fewer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+        <output data-cases>3</output>
+        <button type="button" data-more aria-label="One case more"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button>
+      </div>
+      <button class="btn" type="button" data-add-hero>Add 3 cases</button>
+    </div>
+  </div>
+</div></section>
+<section class="range" id="range">
+  <div class="container"><h2>What else fits on the table?</h2></div>
+  <ul class="rail" tabindex="0" aria-label="The rest of the range">
+    <li>
+      <figure class="photo" data-slot="espresso" data-alt="Black espresso cup"><img src="images/espresso.jpg" width="1000" height="666" alt="A cup of espresso on a black saucer, seen from above" loading="lazy" style="object-position: 50% 50%"></figure>
+      <h3>Black espresso cup</h3>
+      <p class="tag"><b data-price="espresso">€3.60</b> each, 24 in a case</p>
+      <button class="link" type="button" data-add="espresso" aria-label="Add a case of black espresso cup">Add a case</button>
+    </li>
+    <li>
+      <figure class="photo" data-slot="plate" data-alt="Side plate"><img src="images/plate.jpg" width="1000" height="754" alt="An almond croissant on a pale side plate" loading="lazy" style="object-position: 45% 50%"></figure>
+      <h3>Side plate</h3>
+      <p class="tag"><b data-price="plate">€5.40</b> each, 24 in a case</p>
+      <button class="link" type="button" data-add="plate" aria-label="Add a case of side plate">Add a case</button>
+    </li>
+    <li>
+      <figure class="photo" data-slot="bowl" data-alt="Handled bowl"><img src="images/bowl.jpg" width="1000" height="666" alt="A cream glazed bowl with two handles, full of chickpeas" loading="lazy" style="object-position: 50% 50%"></figure>
+      <h3>Handled bowl</h3>
+      <p class="tag"><b data-price="bowl">€6.90</b> each, 12 in a case</p>
+      <button class="link" type="button" data-add="bowl" aria-label="Add a case of handled bowl">Add a case</button>
+    </li>
+    <li>
+      <figure class="photo" data-slot="cloth" data-alt="Striped bread cloth"><img src="images/cloth.jpg" width="1000" height="646" alt="Bread rolls wrapped in a cloth with a red stripe" loading="lazy" style="object-position: 85% 50%"></figure>
+      <h3>Striped bread cloth</h3>
+      <p class="tag"><b data-price="cloth">€2.90</b> each, 50 in a case</p>
+      <button class="link" type="button" data-add="cloth" aria-label="Add a case of striped bread cloth">Add a case</button>
+    </li>
+    <li>
+      <figure class="photo" data-slot="tablecloth" data-alt="White tablecloth"><img src="images/tablecloth.jpg" width="1000" height="1000" alt="A round table laid with a white cloth" loading="lazy" style="object-position: 50% 85%"></figure>
+      <h3>White tablecloth</h3>
+      <p class="tag"><b data-price="tablecloth">€24.00</b> each, 10 in a case</p>
+      <button class="link" type="button" data-add="tablecloth" aria-label="Add a case of white tablecloth">Add a case</button>
+    </li>
+  </ul>
+</section>
+<section class="prices" id="prices"><div class="container">
+  <div class="split"><h2>When does the price drop?</h2><p class="lead">At four cases, and again at ten. Mix them however you like.</p></div>
+  <table>
+    <thead><tr><th scope="col">Item</th><th scope="col">In a case</th><th scope="col" data-t="0">1 to 3 cases</th><th scope="col" data-t="1">4 to 9 cases</th><th scope="col" data-t="2">10 and over</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Grey cup and saucer</th><td class="num" data-label="In a case">24</td><td class="num" data-t="0" data-label="1 to 3 cases">€4.80</td><td class="num" data-t="1" data-label="4 to 9 cases">€4.20</td><td class="num" data-t="2" data-label="10 and over">€3.70</td></tr>
+      <tr><th scope="row">Black espresso cup</th><td class="num" data-label="In a case">24</td><td class="num" data-t="0" data-label="1 to 3 cases">€3.60</td><td class="num" data-t="1" data-label="4 to 9 cases">€3.20</td><td class="num" data-t="2" data-label="10 and over">€2.80</td></tr>
+      <tr><th scope="row">Side plate</th><td class="num" data-label="In a case">24</td><td class="num" data-t="0" data-label="1 to 3 cases">€5.40</td><td class="num" data-t="1" data-label="4 to 9 cases">€4.80</td><td class="num" data-t="2" data-label="10 and over">€4.20</td></tr>
+      <tr><th scope="row">Handled bowl</th><td class="num" data-label="In a case">12</td><td class="num" data-t="0" data-label="1 to 3 cases">€6.90</td><td class="num" data-t="1" data-label="4 to 9 cases">€6.20</td><td class="num" data-t="2" data-label="10 and over">€5.50</td></tr>
+      <tr><th scope="row">Striped bread cloth</th><td class="num" data-label="In a case">50</td><td class="num" data-t="0" data-label="1 to 3 cases">€2.90</td><td class="num" data-t="1" data-label="4 to 9 cases">€2.50</td><td class="num" data-t="2" data-label="10 and over">€2.10</td></tr>
+      <tr><th scope="row">White tablecloth</th><td class="num" data-label="In a case">10</td><td class="num" data-t="0" data-label="1 to 3 cases">€24.00</td><td class="num" data-t="1" data-label="4 to 9 cases">€21.50</td><td class="num" data-t="2" data-label="10 and over">€19.00</td></tr>
+      </tbody>
+  </table>
+</div></section>
+<section class="kiln"><div class="container">
+  <figure class="photo" data-slot="kiln" data-alt="A kiln car stacked with plates and bowls before a firing"><img src="images/kiln.jpg" width="1920" height="1440" alt="A kiln car stacked to the top with plates, bowls and mugs" loading="lazy"></figure>
+  <div class="split"><h2>Will the glazes match?</h2><p class="lead">Yes. Every case is filled from one firing.</p></div>
+</div></section>
+<section class="terms" id="delivery"><div class="container">
+  <div class="row"><h2>How soon is it here?</h2><p class="lead">Three working days. Delivery is €18, and free over €400.</p></div>
+  <div class="row"><h2>What if a cup breaks?</h2><p class="lead">Send a photo within 14 days and we replace the piece.</p></div>
+  <div class="row"><h2>How do we pay?</h2><p class="lead">By invoice, 30 days after delivery.</p></div>
+</div></section>
+</main>
+<footer><div class="container">
+  <p class="closing">Cups, plates and cloth, packed by the case.</p>
+  <nav aria-label="Footer"><a href="#range">Range</a><a href="#prices">Prices</a><a href="#delivery">Delivery</a></nav>
+  <p class="credits" data-credits>Photographs: <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Gray_espresso_cup_with_amaretto_1.jpg">Friedrich Haag</a> (CC BY-SA 4.0, Wikimedia Commons), <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Espresso_Coffee_01.jpg">Jubair1985</a> (CC0, Wikimedia Commons), <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Almond_croissant_-_Workshop_Coffee_Lab_2025-06-27.jpg">Andy Li</a> (CC0, Wikimedia Commons), <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Ordinary_chickpeas_in_a_ceramic_bowl.jpg">AlixSaz</a> (CC BY-SA 4.0, Wikimedia Commons), <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Home_made_sour_dough_bread.jpg">Tomascastelazo</a> (CC BY-SA 4.0, Wikimedia Commons), <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:White_tablecloth_on_restaurant_table_at_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg">Basile Morin</a> (CC BY-SA 4.0, Wikimedia Commons), <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Firing_kiln_furniture_di_kilang_Claytan.jpg">Encik Tekateki</a> (CC BY-SA 4.0, Wikimedia Commons).</p>
+</div></footer>
+<div class="bar" data-bar hidden><div class="container">
+  <p aria-live="polite"><b data-bar-total></b> <span data-bar-note></span></p>
+  <button class="btn" type="button" data-open>See the order</button>
+</div></div>
+<dialog aria-labelledby="order-h">
+  <div class="sheet">
+    <h2 id="order-h">Your order</h2>
+    <p data-empty>No cases yet. Add one from the range and it is listed here.</p>
+    <ul data-lines></ul>
+    <dl data-sums hidden><div><dt>Delivery</dt><dd data-ship></dd></div><div class="sum"><dt>Total</dt><dd data-total></dd></div></dl>
+    <div class="buy"><button class="btn" type="button" data-send hidden>Send the order</button><button class="link" type="button" data-close>Keep looking</button></div>
+    <p class="note" data-note aria-live="polite"></p>
+  </div>
+</dialog>
+<script src="shop.js"></script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+<script src="../link.js"></script>
+</body>
+</html>

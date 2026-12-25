@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One shop, without and with Hallmark</title>
+<meta name="description" content="The same wholesale shop brief built twice, without and with the Hallmark design skill.">
+<style>
+@font-face { font-family: Hanken; font-weight: 400; src: url(fonts/hanken-grotesk-latin-400-normal.woff2); }
+@font-face { font-family: Hanken; font-weight: 500; src: url(fonts/hanken-grotesk-latin-500-normal.woff2); }
+:root { --ground: #26282b; --line: #4b4f54; --text: #f1f2f3; --soft: #b9bdc2; --fail: #ff9a85; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: clip; }
+body { display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--ground); color: var(--text); font: 400 16px/1.3 Hanken, system-ui, sans-serif; }
+header { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; padding: 8px 16px; }
+.name { display: flex; align-items: baseline; gap: 12px; min-width: 0; margin: 0; white-space: nowrap; }
+.name b { font-weight: 500; font-size: 18px; }
+.name span { color: var(--soft); }
+.name.bad span { color: var(--fail); }
+.name.good { justify-content: flex-end; }
+.tools { display: flex; gap: 12px; }
+.views { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+button { min-height: 44px; padding: 0 16px; border: 0; background: none; color: inherit; font: 500 15px/1 Hanken, system-ui, sans-serif; white-space: nowrap; cursor: pointer; }
+.views button + button { border-left: 1px solid var(--line); }
+button:hover { background: #34373b; }
+button[aria-pressed="true"] { background: var(--text); color: var(--ground); }
+button:focus-visible { outline: 2px solid #9cc2ff; outline-offset: -3px; }
+#mark { border: 1px solid var(--line); border-radius: 6px; }
+#mark[aria-pressed="true"] { background: #c2260c; border-color: #c2260c; color: #fff; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; min-height: 0; }
+.pane { position: relative; overflow: hidden; background: #fff; }
+iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+body[data-view="without"] main, body[data-view="with"] main { grid-template-columns: minmax(0, 1fr); }
+body[data-view="without"] .pane.with, body[data-view="with"] .pane.without { visibility: hidden; position: absolute; width: 100%; height: 1px; }
+@media (max-width: 860px) {
+  header { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; padding: 8px 12px; }
+  .tools { display: contents; }
+  .views { grid-column: 1; grid-row: 1; }
+  .views button { flex: 1; padding: 0 8px; }
+  .views [data-view="both"], .name b { display: none; }
+  #mark { grid-row: 1; grid-column: 2; padding: 0 12px; }
+  .name { grid-row: 2; grid-column: 1 / -1; font-size: 14px; }
+  .name.good { justify-content: flex-start; }
+  body[data-view="without"] .name.good, body[data-view="with"] .name.bad { display: none; }
+}
+</style>
+</head>
+<body data-view="both">
+<header>
+  <p class="name bad"><b>Without Hallmark</b><span>22 rules broken</span></p>
+  <div class="tools">
+    <div class="views" role="group" aria-label="View">
+      <button type="button" data-view="without" aria-pressed="false">Without</button>
+      <button type="button" data-view="both" aria-pressed="true">Side by side</button>
+      <button type="button" data-view="with" aria-pressed="false">With</button>
+    </div>
+    <button type="button" id="mark" aria-pressed="false">Mark the tells</button>
+  </div>
+  <p class="name good"><span>0 rules broken</span><b>With Hallmark</b></p>
+</header>
+<main>
+  <div class="pane without"><iframe src="without/index.html" title="The shop built without Hallmark" name="without"></iframe></div>
+  <div class="pane with"><iframe src="with/index.html" title="The shop built with Hallmark" name="with"></iframe></div>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const frame = { without: $('.without iframe'), with: $('.with iframe') };
+const small = matchMedia('(max-width: 860px)');
+const view = () => document.body.dataset.view;
+let at = 0, marks = false;
+const tell = (k, m) => frame[k].contentWindow.postMessage(m, '*');
+// Beside each other, both shops are drawn at a laptop width and scaled to their pane.
+const fit = () => {
+  for (const k in frame) {
+    if (view() !== 'both' && view() !== k) continue;
+    const { width, height } = frame[k].parentElement.getBoundingClientRect();
+    const drawn = view() === 'both' ? Math.max(width, 1040) : width, z = width / drawn;
+    Object.assign(frame[k].style, { width: drawn + 'px', height: height / z + 'px', transform: z === 1 ? 'none' : `scale(${z})` });
+  }
+};
+const show = (v) => {
+  if (small.matches && v === 'both') v = 'with';
+  const keep = at;
+  document.body.dataset.view = v;
+  $$('.views button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === v));
+  fit();
+  setTimeout(() => { at = keep; for (const k in frame) if (v === 'both' || v === k) { tell(k, { to: keep }); tell(k, { mark: marks }); } }, 60);
+};
+$$('.views button').forEach((b) => { b.onclick = () => show(b.dataset.view); });
+$('#mark').onclick = () => {
+  marks = !marks;
+  $('#mark').setAttribute('aria-pressed', marks);
+  if (marks && view() === 'with') show(small.matches ? 'without' : 'both');
+  for (const k in frame) tell(k, { mark: marks });
+};
+addEventListener('message', ({ source, data }) => {
+  const from = Object.keys(frame).find((k) => frame[k].contentWindow === source);
+  if (!from || !data) return;
+  if (data.ready) return tell(from, { mark: marks });
+  if (typeof data.at !== 'number' || (view() !== 'both' && view() !== from)) return;
+  at = data.at;
+  if (view() === 'both') tell(from === 'with' ? 'without' : 'with', { to: at });
+});
+addEventListener('resize', fit);
+small.addEventListener('change', () => show(small.matches ? 'with' : 'both'));
+show(small.matches ? 'with' : 'both');
+</script>
+</body>
+</html>
