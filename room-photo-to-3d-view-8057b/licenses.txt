@@ -1,0 +1,5 @@
+LiteRT.js (@litertjs/core 2.6.0), Google, Apache-2.0: https://github.com/google-ai-edge/LiteRT
+Depth Anything V2 Metric Hypersim Small, LiteRT export by litert-community, Apache-2.0, quantized here to int8 weights:
+  https://huggingface.co/litert-community/Depth-Anything-V2-Metric-Hypersim-Small
+three.js, MIT: https://github.com/mrdoob/three.js
+Room pictures: views cut from Poly Haven panoramas (reading_room, relax_inn_seaview_suite, photo_studio_loft_hall, lythwood_room), CC0: https://polyhaven.com
