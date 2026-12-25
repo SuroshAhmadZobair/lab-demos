@@ -1,0 +1,4 @@
+Apartment splat: "SA3D_R&D_XP47" by Stephane Agullo (https://sa3d.fr), https://superspl.at/view?id=cdcec084
+Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Changes: decimated to four detail levels and split into chunks with splat-transform.
+Viewer: SuperSplat Viewer 1.44.0 by PlayCanvas, MIT.
