@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Inside a garden studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="pane a" aria-label="Without the skill">
+    <canvas id="plain" aria-label="A garden studio in 3D, taken apart without the skill"></canvas>
+    <div id="plain-tags" class="tags" aria-hidden="true"></div>
+    <h2>Without the skill</h2>
+  </section>
+  <section class="pane b" aria-label="With the skill">
+    <canvas id="skilled" aria-label="A garden studio in 3D, taken apart layer by layer. Drag to turn it."></canvas>
+    <div class="labels" aria-hidden="true"></div>
+    <h2>With the skill</h2>
+    <header><h1>Inside a garden studio</h1><p><span class="fine">Drag to turn · hover a part</span><span class="touch">Drag to turn · tap a part</span></p></header>
+    <div class="caption" role="status"></div>
+  </section>
+</main>
+<div class="panel">
+  <label class="wide">Explode <input id="explode" type="range" min="0" max="1" step="0.001" value="0"></label>
+  <label>Section <input id="cut" type="range" min="0" max="1" step="0.001" value="0"></label>
+  <button id="xray" aria-pressed="false">X-ray</button>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
