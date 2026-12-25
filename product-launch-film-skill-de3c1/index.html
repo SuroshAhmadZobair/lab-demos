@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamerlo launch film</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d3fc4'/%3E%3Cpath d='M6 19V8h20v16H6' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3Crect x='9' y='11' width='5' height='8' fill='%23ffd23f'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: "Schibsted Grotesk"; src: url(font.woff2) format("woff2"); font-weight: 400 900; font-display: block; }
+:root { --page: #eceff8; --ink: #14257a; --soft: #5a68a3; --line: #c3cbe6; --blue: #1d3fc4; --yellow: #ffd23f; --ease: cubic-bezier(.22, 1, .36, 1); }
+* { box-sizing: border-box; margin: 0; }
+html { height: 100%; background: var(--page); }
+body { min-height: 100%; min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; gap: clamp(20px, 4vh, 44px); padding: clamp(16px, 2.6vw, 44px); font: 500 17px/1.3 "Schibsted Grotesk", sans-serif; color: var(--ink); }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+
+.films { display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(14px, 1.6vw, 28px); align-items: end; transition: grid-template-columns .7s var(--ease); }
+.films[data-big="with"] { grid-template-columns: 1fr 4.2fr; }
+.films[data-big="without"] { grid-template-columns: 2.4fr 1fr; }
+figure { min-width: 0; display: grid; gap: 12px; }
+figcaption { font-weight: 650; font-size: clamp(16px, 1.4vw, 21px); white-space: nowrap; }
+.film { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--blue); overflow: hidden; }
+video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.bar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: clamp(14px, 1.6vw, 28px); }
+.key { width: 52px; height: 52px; display: grid; place-items: center; background: var(--ink); color: #fff; transition: background .15s; }
+.key:hover { background: var(--blue); }
+.key svg { width: 24px; height: 24px; fill: currentColor; }
+.key[aria-pressed="true"] { background: var(--yellow); color: var(--ink); }
+[data-on="false"] .on, [data-on="true"] .off { display: none; }
+.track { position: relative; height: 52px; touch-action: none; cursor: pointer; }
+.beats { position: absolute; inset: 0; width: 100%; height: 100%; }
+.head { position: absolute; top: 0; bottom: 0; left: 0; width: 4px; margin-left: -2px; background: var(--ink); pointer-events: none; }
+
+@media (max-width: 760px) {
+  body { justify-content: flex-start; gap: 22px; padding: 16px 16px 24px; }
+  .films, .films[data-big] { grid-template-columns: 1fr; gap: 22px; }
+  .films .with { order: -1; margin: 0 -16px; }
+  .with figcaption { padding: 0 16px; }
+  figure { gap: 9px; }
+}
+@media (min-width: 761px) and (max-height: 620px) { .films[data-big="with"] { grid-template-columns: 1fr 2.4fr; } }
+@media (prefers-reduced-motion: reduce) { .films { transition: none; } }
+</style>
+</head>
+<body>
+<main class="films" id="films">
+  <figure class="without">
+    <button class="film" data-film="without" aria-label="Enlarge the film made without the skill"><video id="b" muted playsinline preload="auto" poster="without.jpg"></video></button>
+    <figcaption>Without the skill</figcaption>
+  </figure>
+  <figure class="with">
+    <button class="film" data-film="with" aria-label="Enlarge the film made with the skill"><video id="a" muted playsinline preload="auto" poster="with.jpg"></video></button>
+    <figcaption>With the skill</figcaption>
+  </figure>
+</main>
+<div class="bar">
+  <button class="key" id="play" data-on="false" aria-label="Play"><svg class="off" viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg><svg class="on" viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button>
+  <div class="track" id="track" role="slider" tabindex="0" aria-label="Position in the film" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0"><canvas class="beats" id="beats"></canvas><div class="head" id="head"></div></div>
+  <button class="key" id="sound" data-on="false" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="on" d="M16 8c2 2 2 6 0 8M18.5 5c4 4 4 10 0 14" fill="none" stroke="currentColor" stroke-width="2"/><path class="off" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+</div>
+<script src="wave.js"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), a = $("a"), b = $("b"), films = $("films"), track = $("track"), beats = $("beats");
+  const LEN = 24, BARS = 14, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let want = !calm, drag = false, seekTo = null;
+
+  // Some small web servers cannot seek in a video, so over http the file is loaded whole.
+  const load = async (v, name) => {
+    const type = v.canPlayType('video/webm; codecs="vp9"') ? "webm" : "mp4", url = `${name}.${type}`;
+    if (location.protocol.startsWith("http")) { try { v.src = URL.createObjectURL(await (await fetch(url)).blob()); return; } catch {} }
+    v.src = url;
+  };
+  const ready = (v) => new Promise((ok) => (v.readyState > 2 ? ok() : v.addEventListener("canplay", ok, { once: true })));
+
+  const draw = () => {
+    const r = devicePixelRatio || 1, w = beats.clientWidth, h = beats.clientHeight, g = beats.getContext("2d");
+    if (beats.width !== w * r) { beats.width = w * r; beats.height = h * r; }
+    g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h);
+    const at = (a.currentTime || 0) / LEN, n = Math.min(WAVE.length, Math.floor(w / 5));
+    for (let i = 0; i < n; i++) {
+      const s = Math.floor((i / n) * WAVE.length), e = Math.max(s + 1, Math.floor(((i + 1) / n) * WAVE.length));
+      const k = Math.max(...WAVE.slice(s, e)), H = Math.max(2, k * (h - 14));
+      g.fillStyle = i / n < at ? "#1d3fc4" : "#b3bde0"; g.fillRect((i / n) * w, (h - 10 - H) / 2, 3, H);
+    }
+    g.fillStyle = "#14257a";
+    for (let i = 0; i <= BARS; i++) g.fillRect(Math.min(w - 1.5, (i / BARS) * w), h - 7, 1.5, 7);
+    $("head").style.left = at * 100 + "%"; track.setAttribute("aria-valuenow", at * LEN | 0);
+  };
+  const seek = (t) => { t = Math.max(0, Math.min(LEN - 0.05, t)); a.currentTime = t; b.currentTime = t; };
+  const play = (on) => {
+    want = on; $("play").dataset.on = on; $("play").setAttribute("aria-label", on ? "Pause" : "Play");
+    for (const v of [a, b]) on ? v.play().catch(() => {}) : v.pause();
+  };
+  const tick = () => {
+    if (!drag && !a.seeking && !b.seeking && a.readyState > 2) {
+      const off = b.currentTime - a.currentTime;
+      if (Math.abs(off) > 0.35) b.currentTime = a.currentTime; else b.playbackRate = Math.abs(off) > 0.04 ? 1 - off * 0.6 : 1;
+    }
+    if (seekTo !== null && !a.seeking) { seek(seekTo); seekTo = null; }
+    draw(); requestAnimationFrame(tick);
+  };
+  a.addEventListener("ended", () => { seek(0); if (want) play(true); });
+
+  $("play").onclick = () => play(!want);
+  $("sound").onclick = (e) => { a.muted = !a.muted; e.currentTarget.dataset.on = !a.muted; e.currentTarget.setAttribute("aria-pressed", !a.muted); };
+  for (const f of document.querySelectorAll(".film")) f.onclick = () => { films.dataset.big = films.dataset.big === f.dataset.film ? "" : f.dataset.film; };
+  const point = (e) => { const r = track.getBoundingClientRect(); seekTo = ((e.clientX - r.left) / r.width) * LEN; };
+  track.onpointerdown = (e) => { drag = true; track.setPointerCapture(e.pointerId); a.pause(); b.pause(); point(e); };
+  track.onpointermove = (e) => drag && point(e);
+  track.onpointerup = track.onpointercancel = () => { if (!drag) return; drag = false; if (want) play(true); };
+  addEventListener("keydown", (e) => {
+    if (e.key === " " && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); play(!want); }
+    if (e.key === "ArrowRight") seek(a.currentTime + LEN / BARS); if (e.key === "ArrowLeft") seek(a.currentTime - LEN / BARS);
+  });
+
+  Promise.all([load(a, "with"), load(b, "without")]).then(() => Promise.all([ready(a), ready(b)])).then(() => play(want));
+  tick();
+})();
+</script>
+</body>
+</html>
