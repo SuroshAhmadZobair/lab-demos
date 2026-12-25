@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lindenhof 12 · walkable home</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<body data-mode="overview">
+<header><div class="mark">12<i>–1</i></div><div class="addr"><b>Lindenhof</b><span>Garden side · Ground floor</span></div>
+<nav role="tablist"><button data-m="overview">Overview</button><button data-m="walk">Walk</button><button data-m="fly">Fly</button><button data-m="photo">Photo match</button><button data-m="compare">With / without</button></nav>
+<button class="link" id="sources">Sources <i>↗</i></button></header>
+<aside><small class="cap">The reconstruction</small><h1>Twelve photos,<br>one home.</h1><p>Living and cooking in front.<br>Bedroom and terrace behind.</p>
+<div class="stats"><div><b><span id="m2"></span><em> m²</em></b><span>Interior, from the plan</span></div><div><b>3.16<em> m</em></b><span>Living room ceiling</span></div></div>
+<small class="cap">Explore the rooms</small><div id="rooms"></div>
+<button class="link" id="plan">View the floor plan <i>↗</i></button><p class="fine">Geometry from the plan.<br>Furnishings rebuilt from photos.</p></aside>
+<main><canvas id="gl"></canvas>
+<div class="title"><small class="cap" id="eyebrow"></small><h2 id="h2"></h2></div>
+<div class="tools"><button id="cut" class="on">Cutaway</button><button id="reset">Reset view</button><button id="save">Save view</button></div>
+<div class="panes"><figure id="pa"><figcaption></figcaption></figure><figure id="pb"><img alt=""><figcaption></figcaption></figure></div>
+<div class="pick"><button id="prev" aria-label="Previous view">←</button><label>View <select id="view"></select></label><button id="next" aria-label="Next view">→</button><span id="anchors"></span><button id="adjust">Adjust camera</button></div>
+<div class="pad"><button data-k="w" aria-label="Forward">↑</button><button data-k="a" aria-label="Left">←</button><button data-k="s" aria-label="Back">↓</button><button data-k="d" aria-label="Right">→</button></div>
+<div class="hint"><span>Drag to look around</span><button id="lock">Use mouse look</button></div>
+<div class="map"><div><small class="cap">Ground floor</small></div><div id="mini"></div><b id="where">Overview</b><span>Front / street ↓</span></div>
+<div class="load" id="load"><i></i>Setting out the rooms</div></main>
+<footer><div id="keys"></div><div id="status"></div></footer>
+<dialog id="dlg"><button id="close" aria-label="Close">×</button><div id="body"></div></dialog>
+<script src="home.js"></script></body></html>
