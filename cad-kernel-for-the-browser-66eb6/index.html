@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Room modeller</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head><body>
+<div id="view"></div><svg id="dims"></svg>
+<nav id="add"><div><button data-add="window">Window</button><button data-add="arch">Arch</button><button data-add="door">Door</button></div><div><button data-add="sofa">Sofa</button><button data-add="dining">Table</button><button data-add="shelf">Shelf</button><button data-add="lamp">Lamp</button><button data-add="plant">Plant</button></div></nav>
+<div id="tools"><div class="seg"><button id="v3" aria-pressed="true">3D</button><button id="vp" aria-pressed="false">Plan</button></div><button id="undo" disabled>Undo</button><button id="step" class="dark">Export STEP</button></div>
+<aside id="panel" hidden></aside><div id="status" role="status">Loading the kernel…</div>
+<script src="kernel.js"></script><script src="app.js"></script></body></html>
