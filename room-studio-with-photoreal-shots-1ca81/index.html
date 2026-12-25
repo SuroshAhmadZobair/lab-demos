@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Room Studio</title><link rel="icon" href="data:,"><link rel="stylesheet" href="app.css"></head><body>
+<header id="top"><b class="brand">Room<i>Studio</i></b><span id="pname" contenteditable spellcheck="false"></span><span class="sp"></span>
+<div class="seg" id="modes"><button data-m="plan">Plan</button><button data-m="split">Plan + 3D</button><button data-m="3d">3D</button></div>
+<button class="ic" id="undo" title="Undo" aria-label="Undo"><svg viewBox="0 0 20 20"><path d="M7 4 3 8l4 4M3.5 8H12a4.5 4.5 0 0 1 0 9H8"/></svg></button><button class="ic" id="redo" title="Redo" aria-label="Redo"><svg viewBox="0 0 20 20"><path d="m13 4 4 4-4 4M16.500 8H8a4.500 4.500 0 0 0 0 9h4"/></svg></button></header>
+<nav id="tools"></nav>
+<main id="main">
+<aside id="cat"><button id="p23" class="p23"><svg viewBox="0 0 24 24"><rect x="2.500" y="5" width="12" height="14" rx="2"/><circle cx="8.500" cy="12" r="2.600"/><path d="m17 9 4 3-4 3"/></svg><span>Photo → 3D model</span></button>
+<input id="q" placeholder="Search: sofa, table, lamp…" aria-label="Search furniture"><div id="chips"></div><div id="cards"></div></aside>
+<section id="planp"><canvas id="plan"></canvas><div class="tag" id="ptag"></div></section>
+<div id="split"></div>
+<section id="v3"><canvas id="gl"></canvas>
+<div id="vbar"><div class="seg" id="cam"><button data-c="orbit">Orbit</button><button data-c="walk">Walk</button><button data-c="top">Top</button></div><button class="tb" id="cut">Cut 1.2 m</button><button class="tb" id="lights">Lights</button><label class="tb sunl"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.300"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.500 4.500l1.300 1.300M14.200 14.200l1.300 1.300M15.500 4.500l-1.300 1.300M5.800 14.200l-1.300 1.300"/></svg><input type="range" id="hour" min="6" max="20" step=".25" aria-label="Time of day"><span id="hr"></span></label><button class="tb" id="views">Views</button><button class="tb shot" id="shot"><svg viewBox="0 0 20 20"><path d="M3 6.500h3l1.300-2h5.400l1.300 2h3v9H3z"/><circle cx="10" cy="10.800" r="2.800"/></svg>Shot</button></div>
+<div id="vmenu" hidden></div><div id="hint"></div>
+<div id="session"><div class="sh"><b>Photo session</b><span id="scount"></span></div><div id="strip"></div><div class="sa"><button id="make" class="pri"></button><select id="qual" aria-label="Render quality"><option value="8">Quick · 8 s</option><option value="40">Fine · 40 s</option></select><span id="snote"></span></div></div>
+<div id="photo" hidden><div id="pwrap"><canvas id="pc"></canvas><img id="pi" alt=""><div id="pb"><img alt=""></div><div id="pl"><i></i></div><span class="pt l">3D view</span><span class="pt r">Photo</span></div><div id="pbar"><div id="pprog"><i></i></div><span id="pinfo"></span><button class="tb" id="psave">Save</button><button class="tb" id="pclose">Close</button></div></div>
+</section>
+<aside id="insp"></aside></main>
+<footer id="foot"><span id="log"></span><span class="sp"></span><span id="stat"></span></footer>
+<div id="dlg" hidden><div class="card"><div class="dh"><b>Photo → 3D model</b><button class="ic" id="dx" aria-label="Close"><svg viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+<div class="dv"><div class="pv" id="drop"><canvas id="dphoto"></canvas></div><div class="pv" id="dmodel"><canvas id="dgl"></canvas><span id="dempty">3D model</span></div></div>
+<div class="samples" id="samples"></div>
+<div class="fr"><label>Name</label><input id="dname"></div><div class="fr"><label>Height</label><input type="range" id="dh" min="400" max="1500" step="10"><output id="dho"></output></div><div class="fr"><label>Depth</label><input type="range" id="dd" min="0" max="1400" step="10"><output id="ddo"></output></div><div class="fr"><label>Shape</label><select id="dshape"><option value="auto">Detect from photo</option><option value="chair">Chair</option><option value="sofa">Sofa</option><option value="stool">Stool or bench</option></select></div>
+<div id="dread"></div><div class="da"><button id="dbuild" class="pri">Build 3D model</button><button id="dplace" class="pri alt" disabled>Place in the room</button></div></div></div>
+<div id="toast"></div><div id="load">Room<i>Studio</i></div>
+<script src="app.js"></script></body></html>
