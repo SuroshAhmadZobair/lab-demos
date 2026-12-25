@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Roomplan</title><link rel="stylesheet" href="style.css"></head>
+<body data-mode="plan">
+<main id="app">
+ <section id="panel">
+  <header><p class="crumb">ROOMPLAN <i>/</i> LIVING + KITCHEN</p><h1 id="head"></h1><p id="sub"></p></header>
+  <div id="planwrap"><svg id="plan" viewBox="-.22 -.22 10.84 6.02" role="application" aria-label="Floor plan"></svg></div>
+  <div id="card"><img id="cimg" alt=""><div><small id="clabel"></small><b id="cname"></b></div><output id="cval"></output>
+   <div id="tools"><button id="rot" title="Turn (R)" aria-label="Turn"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 3v4.5h-4.5"/></svg></button><button id="del" title="Remove (Del)" aria-label="Remove"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 12.5h8L17 7"/></svg></button></div></div>
+  <div id="tray"></div>
+ </section>
+ <section id="view"><canvas id="gl"></canvas><svg id="ov"></svg><div id="tag">Room</div>
+  <div id="mini"><b>Viewing</b><span id="deg"></span><svg id="minimap" viewBox="-.12 -.12 10.64 5.09"></svg><p id="clear"></p></div>
+  <div id="cap"><p class="crumb">ROOMPLAN <i>/</i> LIVING + KITCHEN</p><h2 id="chead"></h2><p id="csub"></p></div>
+  <div id="ba"><button data-ba="before">Before</button><button data-ba="after">After</button></div>
+  <button id="orbit">Walk around the table</button>
+ </section>
+ <nav id="modes"><button data-m="plan">Plan</button><button data-m="compare">Compare</button><button data-m="walk">Walk</button></nav>
+ <div id="load"><span>Opening the room</span></div>
+</main>
+<script src="room-data.js"></script><script src="app.js"></script></body></html>
