@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VX-1 Carbon — Velocity Trade</title>
+  <meta name="description" content="VX-1 Carbon. Look inside the shoe, then order it by the carton.">
+  <meta name="theme-color" content="#f2f3f5">
+  <link rel="stylesheet" href="./assets/site.css">
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <!-- Lens chrome: bezel ticks, arc label, crosshair. Positioned from JS to match the shader lens. -->
+  <div class="lens-ui" aria-hidden="true">
+    <svg viewBox="-120 -120 240 240">
+      <defs><path id="lens-arc" d="M 0,-114 A 114,114 0 1,1 -0.01,-114"/></defs>
+      <g class="lens-ticks"></g>
+      <text class="lens-arc"><textPath href="#lens-arc" startOffset="0">X-RAY · MODE 01/03 · VX-1 CARBON · PLATE 1.1 MM CFRP · FOAM 38 MM · </textPath></text>
+      <g class="lens-cross"><path d="M-9 0h-9M9 0h9M0 -9v-9M0 9v9"/><circle r="1.4"/></g>
+    </svg>
+    <div class="lens-tag"><span class="lens-tag-n">01</span><b class="lens-tag-m">X-RAY</b></div>
+    <div class="lens-coord">X 000.0 · Y 00.0 MM</div>
+  </div>
+
+  <div class="loader" role="status" aria-live="polite">
+    <div class="loader-top mono"><span>Velocity Trade</span><span>VX-1 Carbon</span><span>Carton of 12</span></div>
+    <i class="loader-h"></i><i class="loader-v"></i>
+    <div class="loader-dial">
+      <svg viewBox="-60 -60 120 120" aria-hidden="true"><g class="loader-ticks"></g><circle class="loader-ring" r="40"/></svg>
+      <span class="loader-pct">000</span>
+    </div>
+    <p class="loader-line mono">Loading <span class="loader-step">optics</span></p>
+    <div class="loader-bot mono"><span>186 g</span><span>38 mm stack</span><span>8 mm drop</span><span>1.1 mm CFRP</span></div>
+  </div>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="Velocity Trade home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 17.5 18.5 6.5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>
+      <span>Velocity<em>Trade</em></span>
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="#lens">Lens</a>
+      <a href="#plate">Plate</a>
+      <a href="#foam">Foam</a>
+      <a href="#upper">Upper</a>
+      <a href="#colour">Colourways</a>
+    </nav>
+    <a class="btn btn-ink" href="#drop" data-magnetic><span>Order sheet</span><i class="nav-n mono">2</i></a>
+  </header>
+
+  <!-- Lab HUD -->
+  <div class="hud" aria-hidden="true">
+    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+    <div class="ruler"><div class="ruler-mark"><span class="ruler-val mono">000</span></div></div>
+    <div class="chapter mono"><span class="chapter-n">00</span><span class="chapter-name">Overview</span></div>
+  </div>
+
+  <svg class="leaders" aria-hidden="true"></svg>
+  <div class="callouts" aria-hidden="true"></div>
+
+  <div class="console" role="toolbar" aria-label="Lens mode">
+    <button class="mode is-on" data-mode="0" data-cursor="link"><span class="mono">01</span>X-Ray</button>
+    <button class="mode" data-mode="1" data-cursor="link"><span class="mono">02</span>Thermal</button>
+    <button class="mode" data-mode="2" data-cursor="link"><span class="mono">03</span>CAD</button>
+    <p class="console-hint mono"><span class="k-desk">Move to scan · Click to switch · Hold to magnify</span><span class="k-touch">Drag to scan · Hold to magnify</span></p>
+  </div>
+
+  <main id="top">
+    <section class="s hero" data-state="hero">
+      <div class="hero-copy" data-nolens>
+        <p class="eyebrow mono"><span class="tag">In stock</span> Carbon race trainer, carton of 12</p>
+        <h1 class="title" aria-label="VX-1 Carbon."><span class="t1">VX-1</span><span class="t2">Carbon.</span></h1>
+        <p class="sub">Look inside before you order.</p>
+      </div>
+      <dl class="specs mono" data-nolens>
+        <div><dt>Trade price</dt><dd>€118</dd></div>
+        <div><dt>Retail</dt><dd>€240</dd></div>
+        <div><dt>Carton</dt><dd>12<small>pairs</small></dd></div>
+        <div><dt>Weight</dt><dd>186<small>g</small></dd></div>
+      </dl>
+      <p class="hero-note" data-nolens>A full-length carbon plate, 38 mm of nitrogen-set foam and an open knit upper. Move the lens to check every part.</p>
+    </section>
+
+    <section class="s lens-s" id="lens" data-state="lens">
+      <div class="col col-r" data-nolens>
+        <p class="eyebrow mono"><span class="tag">01</span> The lens</p>
+        <h2>Your customers will ask. <em>Here is the answer.</em></h2>
+        <p class="lede">Three views of the same shoe: the parts inside, where the load goes, and the dimensions your fitters need.</p>
+        <ol class="modes">
+          <li><button data-mode="0" data-cursor="link"><span class="mono">01 — X-Ray</span><b>The shell turns to glass.</b><em>The plate and the foam lattice light up exactly where they sit.</em></button></li>
+          <li><button data-mode="1" data-cursor="link"><span class="mono">02 — Thermal</span><b>1,200 strides of pressure data.</b><em>Painted back onto the sole. Heel and forefoot carry the load.</em></button></li>
+          <li><button data-mode="2" data-cursor="link"><span class="mono">03 — CAD</span><b>The master drawing.</b><em>Stack, drop and length in millimetres.</em></button></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="s tech" id="plate" data-state="plate">
+      <div class="col col-l" data-nolens>
+        <p class="eyebrow mono"><span class="tag">02</span> Plate</p>
+        <h2>A spoon, <em>not a spring.</em></h2>
+        <p class="lede">1.1 mm of unidirectional carbon, laid in a scooped curve. It stiffens the forefoot and rolls the runner forward off a 4.2° rocker. It runs the full length of the shoe, so it does not end under the arch.</p>
+        <div class="stat"><b>8<small>mm</small></b><span class="mono">Heel-to-toe drop</span></div>
+        <ul class="minor mono"><li><b>1.1 mm</b> plate thickness</li><li><b>4.2°</b> toe spring</li><li><b>62%</b> rocker apex</li></ul>
+      </div>
+    </section>
+
+    <section class="s tech" id="foam" data-state="foam">
+      <div class="col col-r" data-nolens>
+        <p class="eyebrow mono"><span class="tag">03</span> Foam</p>
+        <h2>Thirty-eight millimetres <em>of almost nothing.</em></h2>
+        <p class="lede">VX Foam is a supercritical PEBA, expanded with nitrogen until it is 81% air. The thermal lens shows how it spreads a footstrike across the heel and forefoot.</p>
+        <div class="stat"><b>38<small>mm</small></b><span class="mono">Heel stack height</span></div>
+        <ul class="minor mono"><li><b>87%</b> energy return</li><li><b>0.09</b> g/cm³ density</li><li><b>30 mm</b> forefoot</li></ul>
+      </div>
+    </section>
+
+    <section class="s tech" id="upper" data-state="upper">
+      <div class="col col-l" data-nolens>
+        <p class="eyebrow mono"><span class="tag">04</span> Upper</p>
+        <h2>Knitted in one piece. <em>No seams to fail.</em></h2>
+        <p class="lede">A single-layer engineered mesh, knitted in one piece with 212 zones of different density — open where the foot runs hot, closed where it needs holding. The ripstop cage over the midfoot weighs less than the laces.</p>
+        <div class="stat"><b>186<small>g</small></b><span class="mono">Per shoe, US 9</span></div>
+        <ul class="minor mono"><li><b>212</b> knit zones</li><li><b>0</b> stitched seams</li><li><b>11 g</b> ripstop cage</li></ul>
+      </div>
+    </section>
+
+    <section class="s colour" id="colour" data-state="colour">
+      <div class="col col-l" data-nolens>
+        <p class="eyebrow mono"><span class="tag">05</span> Colourways</p>
+        <h2>Two colourways. <em>Same carton price.</em></h2>
+        <p class="lede">Same plate, same foam, same size run. Pick one and it carries over to your order sheet.</p>
+      <div class="swatches">
+        <button class="swatch is-on" data-way="0" data-cursor="link">
+          <i class="chip chip-w"></i>
+          <span class="mono">VX-1 / 01</span><b>Lab White / Solar</b>
+          <em>White knit with solar-orange laces and heel tab.</em>
+        </button>
+        <button class="swatch" data-way="1" data-cursor="link">
+          <i class="chip chip-b"></i>
+          <span class="mono">VX-1 / 02</span><b>Carbon / Volt</b>
+          <em>Black on graphite with volt laces.</em>
+        </button>
+        <p class="swatch-hint mono">Select a colourway</p>
+      </div>
+      </div>
+    </section>
+
+    <section class="s drop" id="drop" data-state="drop">
+      <div class="drop-inner" data-nolens>
+        <h2 class="drop-title">Order sheet <em data-o="way">Lab White / Solar</em></h2>
+        <form class="sheet">
+          <div class="run"></div>
+          <div class="sums">
+            <dl class="mono">
+              <div><dt>Pairs</dt><dd data-o="pairs">24</dd></div>
+              <div><dt>Cartons</dt><dd data-o="cartons">2</dd></div>
+              <div><dt>Per pair</dt><dd data-o="price">€118</dd></div>
+              <div><dt>Total ex VAT</dt><dd data-o="total">€2,832</dd></div>
+            </dl>
+            <ul class="tiers mono"><li data-p="118">12+ pairs <b>€118</b></li><li data-p="109">48+ pairs <b>€109</b></li><li data-p="99">96+ pairs <b>€99</b></li></ul>
+          </div>
+          <div class="acts">
+            <button class="btn btn-line add" type="button">Add carton</button>
+            <button class="btn btn-line clear" type="button">Clear</button>
+            <span class="mono note" data-o="note" role="status"></span>
+            <button class="btn btn-volt send" type="submit"><span>Send order</span></button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" id="footer" data-nolens>
+    <div class="foot-inner">
+      <h2 class="foot-title">Stock what you can <em>see through.</em></h2>
+      <div class="foot-cols">
+        <div><p class="mono k">Dispatch</p><p>Orders before 14:00 leave the same day</p></div>
+        <div><p class="mono k">Returns</p><p>Unopened cartons within 30 days</p></div>
+        <div><p class="mono k">Trade desk</p><p>trade@velocity.example</p></div>
+        <a class="btn btn-ink" href="#drop" data-magnetic>Back to the order sheet</a>
+      </div>
+      <p class="legal mono"><span>Velocity Trade is a fictional brand</span><span>3D models: Dioramas (github.com/blendi-remade/dioramas), CC BY 4.0</span></p>
+    </div>
+  </footer>
+
+  <script src="./assets/site.js"></script>
+</body>
+</html>
