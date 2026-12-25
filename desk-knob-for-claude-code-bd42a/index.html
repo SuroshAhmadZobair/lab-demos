@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
+<title>Agent deck</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="blur"></div>
+<div id="view"><main id="stage">
+  <img id="scene" alt="A white rotary knob with a round screen on a wooden desk, next to a terminal">
+  <img id="down" alt="">
+  <section id="tablet" class="plane" aria-label="Terminal">
+    <div class="pane" id="s1"><header>~/kitchen-timer</header><div class="log" aria-live="polite"></div></div>
+    <div class="pane" id="s2"><header>~/desk-clock</header><div class="log" aria-live="polite"></div></div>
+  </section>
+  <canvas id="glass" class="plane" width="720" height="720"></canvas>
+  <svg id="hud" class="plane" viewBox="-240 -240 480 480" width="480" height="480" aria-hidden="true"><g id="ticks"></g></svg>
+  <div id="knob" class="plane" tabindex="0" role="slider" aria-label="Knob: turn to move, press to choose, hold to dismiss" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0"></div>
+  <div id="keys" class="plane">
+    <button id="ccw" aria-label="Turn left"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+    <button id="cw" aria-label="Turn right"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+  </div>
+</main></div>
+<script src="layout.js"></script>
+<script src="recording.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>
