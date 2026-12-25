@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>claybarn</title>
+<link rel="stylesheet" href="../fonts.css"><style>
+:root{--mist:#f6f8f7;--ink:#000;--carbon:#0f0e12;--steel:#e5e5e5;--graphite:#b2b2b2;--link:#0071bb}
+*{box-sizing:border-box;margin:0;border-radius:0}
+body{font:300 15px/1.5 Inter,sans-serif;color:var(--ink);background:var(--mist);-webkit-font-smoothing:auto}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.w{max-width:1200px;margin:0 auto}
+header{border-bottom:1px solid var(--steel)}
+header .w{height:66px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:300;font-size:24px}
+nav{display:flex;gap:33px}nav button{display:grid;justify-items:center;gap:3px}
+svg{width:20px;height:20px;stroke:#000;fill:none;stroke-width:.8}
+.hero{background:var(--carbon);color:var(--mist);position:relative;height:560px;overflow:hidden}
+.hero img{position:absolute;left:50%;top:50%;width:900px;transform:translate(-50%,-51%)}
+.hero .l{position:absolute;left:66px;bottom:33px;color:var(--graphite)}
+.hero .r{position:absolute;right:66px;bottom:33px;color:var(--graphite)}
+.hero h1{position:absolute;left:66px;top:66px;font-weight:300;font-size:40px;line-height:1.11}
+.intro{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;padding:66px 0 33px}
+h2{font-weight:300;font-size:26px;line-height:1.15}.intro p{max-width:34ch}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--steel)}
+.c{border-right:1px solid var(--steel);border-bottom:1px solid var(--steel);padding-bottom:22px;position:relative}
+.c:nth-child(3n){border-right:0}
+.c img{width:100%;display:block;background:#fff}
+.c .t{padding:15px 22px 0;display:grid;grid-template-columns:1fr auto;column-gap:15px}
+.c .t>:nth-child(even){text-align:right}
+.c button,.lk{color:var(--link)}.c button:hover,.lk:hover{text-decoration:underline}
+.c .n{position:absolute;left:22px;top:15px;opacity:0}.c.on .n{opacity:1}
+.c .t span:first-child{font-size:19px;line-height:1.25}.c .t span:last-child{font-size:19px;line-height:1.2}.c.x{display:flex;flex-direction:column;justify-content:space-between;padding:22px;min-height:200px}
+.sheet{display:grid;grid-template-columns:1fr 2fr;gap:22px;padding:66px 0;}
+table{width:100%;border-collapse:collapse}td{border-top:1px solid #000;padding:7px 0}td:last-child{text-align:right}
+tr.on td{font-weight:300}tr.on td:first-child:before{content:'■ ';font-size:9px;vertical-align:1px}
+.row{display:flex;justify-content:space-between;border-top:1px solid var(--steel);padding:7px 0}
+.tot{border-top:1px solid #000;font-weight:300;font-size:26px;line-height:1.15;padding:15px 0;display:flex;justify-content:space-between}
+.bar{height:1px;background:var(--graphite);position:relative;margin:15px 0 7px}.bar i{position:absolute;left:0;top:-2px;height:5px;background:#000;width:calc(var(--p,0)*100%);transition:width .3s linear}
+.send{background:#000;color:var(--mist);padding:8px 16px;margin-top:22px}.send:disabled{background:none;color:#000;box-shadow:none;outline:1px solid var(--graphite);cursor:default}
+.empty{border-top:1px solid var(--steel);padding:7px 0}
+footer{background:var(--carbon);color:var(--mist);padding:33px 66px;display:flex;gap:33px}
+@media(max-width:1240px){.w{padding-left:22px;padding-right:22px}#grid{margin:0 -22px}}
+@media(max-width:700px){.c.x{grid-column:1/-1;min-height:150px;gap:22px}nav{gap:15px}.hero{height:430px}.hero img{width:440px;top:63%}.hero h1,.hero .l{left:22px}.hero h1{top:33px}.hero .r{display:none}.hero .l{bottom:22px}.intro,.sheet{grid-template-columns:1fr;padding:33px 0;gap:15px}#grid{grid-template-columns:1fr 1fr}.c:nth-child(3n){border-right:1px solid var(--steel)}.c:nth-child(2n){border-right:0}.c .t{padding:15px 12px 0;grid-template-columns:1fr}.c .t>:nth-child(even){text-align:left}footer{padding:33px 22px}}
+</style></head><body>
+<header><div class="w"><div class="logo">claybarn</div><nav>
+<button data-go="#products"><svg viewBox="0 0 20 20"><path d="M4 4h9v13H4zM13 7h4v6h-4"/></svg>products</button>
+<button data-go="#volume"><svg viewBox="0 0 20 20"><path d="M3 17V12h4v5M8 17V8h4v9M13 17V3h4v14M1 17h18"/></svg>volume</button>
+<button data-go="#order"><svg viewBox="0 0 20 20"><path d="M2 6l8-4 8 4v9l-8 4-8-4zM2 6l8 4 8-4M10 10v9"/></svg><span>order <span data-cases>0</span></span></button></nav></div></header>
+<div class="hero"><h1>stoneware,<br>by the case</h1><img src="../img/carafe.webp" alt="Carafe"><div class="l">CB-325 CARAFE</div><div class="r">1.2 litre, case of 4</div></div>
+<div class="w"><div class="intro" id="products"><h2>products</h2><p>eight pieces. one clay body, six glazes. everything stacks, everything survives the dishwasher.</p><p>minimum order €150. free freight from €400.</p></div>
+<div id="grid"></div>
+<div class="sheet" id="volume"><h2>volume</h2><table><tr data-tier="0"><td>1–4 cases</td><td>list price</td></tr><tr data-tier="0.08"><td>5–9 cases</td><td>−8%</td></tr><tr data-tier="0.12"><td>10 cases and up</td><td>−12%</td></tr></table></div>
+<div class="sheet" id="order" style="border-top:1px solid #000"><h2>order</h2><div><div id="lines"></div><div class="row"><span>volume</span><span data-disc></span></div><div class="tot"><span>total</span><span data-total></span></div><div class="bar" data-bar><i></i></div><span data-note></span><br><button class="send" data-send>send order</button></div></div></div>
+<footer><span>claybarn wholesale</span><span>freight</span><span>returns</span><span>contact</span></footer>
+<script src="shop.js"></script><script>
+shop({card:p=>`<div class="c" data-item="${p.id}"><span class="n"><span data-q="${p.id}">0</span> in order</span><img src="../img/${p.id}.webp" alt="${p.n}"><div class="t"><span>${p.n.toLowerCase()}, ${p.s}</span><span>${p.sku}</span><span>case of ${p.c}</span><span>${eur(p.u)} each</span><button data-add="${p.id}">add case</button><span>${eur(p.u*p.c)}</span></div></div>`,
+line:(p,q)=>`<div class="row"><span>${q} × ${p.n.toLowerCase()}, ${p.s} &nbsp;<button class="lk" data-sub1="${p.id}">remove</button></span><span>${eur(q*p.c*p.u)}</span></div>`});
+$('#grid').insertAdjacentHTML('beforeend','<div class="c x"><h2>mixed cases<br>count too</h2><span>five cases of anything take 8% off the whole order. <button data-go="#volume">see volume</button></span></div>');
+</script></body></html>

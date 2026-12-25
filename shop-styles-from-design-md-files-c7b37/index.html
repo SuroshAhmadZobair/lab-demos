@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One shop, in four DESIGN.md files</title>
+<link rel="stylesheet" href="fonts.css"><style>
+:root{--ink:#0c0d12;--mut:#6b6e78;--line:#e6e8ef;--wash:#f6f7fb}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}
+body{font:450 15px/1.5 Inter,sans-serif;color:var(--ink);background:#fff}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.top{height:64px;display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid var(--line)}
+.mark{height:32px;padding:0 9px;border:2.5px solid var(--ink);border-radius:9px;font-weight:750;font-size:14px;display:grid;place-items:center}
+.top .sl{font-size:20px}.top .home{display:flex;align-items:center;gap:12px;font-size:20px;letter-spacing:-.02em}
+.gal{max-width:1128px;margin:0 auto;padding:72px 20px 96px}
+.gal h1{font:400 clamp(42px,6.2vw,76px)/1.02 Newsreader,serif;letter-spacing:-.035em;text-align:center;text-wrap:balance}
+.gal .sub{color:var(--mut);text-align:center;font-size:17px;margin:18px auto 56px;max-width:50ch;text-wrap:balance}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:40px 28px}
+.k{text-align:left;display:block}
+.k .f{display:block;background:var(--wash);border-radius:32px;padding:44px 44px 0;overflow:hidden;transition:background .3s}
+.k:hover .f{background:#eceef6}
+.k .v{display:block;height:300px;overflow:hidden;border-radius:10px 10px 0 0;box-shadow:0 0 0 1px var(--line)}
+.k img{width:100%;display:block;transition:transform 2.6s cubic-bezier(.3,0,.2,1)}
+.k:hover img{transform:translateY(-34%)}
+.k .n{display:flex;justify-content:space-between;align-items:center;margin:16px 6px 0;font-weight:600;font-size:17px;letter-spacing:-.01em}
+.sw{display:flex}.sw i{width:20px;height:20px;border-radius:99px;margin-left:-5px;box-shadow:0 0 0 2px #fff,inset 0 0 0 1px rgba(0,0,0,.12)}
+.k .m{display:block;margin:2px 6px 0;color:var(--mut);max-width:46ch}
+.det{display:none;height:100dvh;flex-direction:column}
+.open .gal,.open>.top{display:none}.open .det{display:flex}
+.det .top{flex:none;height:56px;justify-content:space-between}
+.pick{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.pick button{white-space:nowrap;padding:7px 14px;border-radius:10px;font-size:14px;font-weight:500;border:1px solid transparent;display:flex;gap:8px;align-items:center;color:var(--mut)}
+.pick button.on{background:var(--wash);border-color:var(--line);color:var(--ink)}
+.pick i{width:12px;height:12px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.panes{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px 12px;background:var(--wash)}
+.pane{min-width:0;min-height:0;display:flex;flex-direction:column}
+.lab{height:46px;flex:none;display:flex;align-items:center;gap:4px;justify-content:space-between;font-size:14px;font-weight:550}
+.lab .g{display:flex;gap:2px}.lab button{padding:5px 12px;border-radius:8px;color:var(--mut)}.lab button.on{color:var(--ink);background:#fff;box-shadow:0 0 0 1px var(--line)}
+.lab>span{padding:0 6px}
+.win{flex:1;min-height:0;position:relative;overflow:hidden;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+iframe{border:0;position:absolute;left:0;top:0;transform-origin:0 0;background:#fff}
+.md{position:absolute;inset:0;overflow:auto;background:#fff;padding:28px 32px 60px;font:400 13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;display:none}
+.spec .md{display:block}
+.md h2{font:inherit;font-weight:700;margin:26px 0 8px}.md .q{color:var(--mut);margin-top:8px}
+.md .c{display:grid;grid-template-columns:22px 82px 1fr;gap:0 10px;padding:6px 0;border-top:1px solid var(--line)}.md .c i{width:22px;height:22px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}.md .c span{color:var(--mut)}
+.md li{list-style:none;padding:5px 0 5px 18px;text-indent:-18px}.md li:before{content:'- ';color:var(--mut)}
+.md p code{background:var(--wash);padding:2px 7px;border-radius:6px;display:inline-block;margin:0 6px 6px 0;font:inherit}
+.wide .panes{grid-template-columns:1fr}.wide .pane.a{display:none}
+.only{display:none}
+@media(max-width:760px){.gal{padding:44px 16px 64px}.gal .sub{margin-bottom:36px;font-size:16px}.cards{grid-template-columns:1fr;gap:32px}.k .f{padding:26px 26px 0;border-radius:26px}.k .v{height:240px}
+.det .home b,.det .home .sl{display:none}.det .top{padding:0 10px;gap:8px;justify-content:start}
+.panes{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:0;padding:0 8px 8px}.pane{display:contents}.lab{grid-row:1;grid-column:1}.pane.b .lab{display:none}.win{grid-row:2;grid-column:1}.lab .g{width:100%}.lab .g button{flex:1}.only{display:block}#wide{display:none}
+.right .pane.a .win{visibility:hidden}body:not(.right) .pane.b .win{visibility:hidden}.md{padding:20px 18px 40px}}
+</style></head><body>
+<div class="top"><button class="home" data-home><span class="mark">.md</span><span class="sl">/</span><span>Styles</span></button></div>
+<main class="gal"><h1>One shop, in four DESIGN.md files</h1><p class="sub">Same products, same order logic, same brief. Open a style to see the shop with and without it.</p><div class="cards" id="cards"></div></main>
+<section class="det"><div class="top"><button class="home" data-home aria-label="All styles"><span class="mark">.md</span><span class="sl">/</span><b style="font-weight:450">Styles</b></button><div class="pick" id="pick"></div></div>
+<div class="panes"><div class="pane a"><div class="lab"><div class="g"><button data-l="plain" class="on">Without</button><button data-l="spec">DESIGN.md</button><button data-l="with" class="only">With</button></div></div><div class="win" id="wa"><iframe id="fa" title="Shop built without a DESIGN.md"></iframe><div class="md" id="md"></div></div></div>
+<div class="pane b"><div class="lab"><span>With DESIGN.md</span><button id="wide">Full width</button></div><div class="win" id="wb"><iframe id="fb" title="Shop built with the DESIGN.md"></iframe></div></div></div></section>
+<script src="design.js"></script><script>
+const SW={catalogue:['#f6f8f7','#e5e5e5','#b2b2b2','#0f0e12'],darkroom:['#ffedd7','#6c5f51','#382416','#100904'],lime:['#e2f6d5','#9fe870','#054d28','#163300'],apothecary:['#fef9ef','#d1c9bf','#b05a36','#2a2b2f']};
+const q=s=>document.querySelector(s),B=document.body.classList,fa=q('#fa'),fb=q('#fb');let cart={},cur=null,pos=0;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/`/g,'');
+const cap=s=>s[0].toUpperCase()+s.slice(1),first=s=>cap(s.split(/ — |\. |\.$/)[0]);
+q('#cards').innerHTML=Object.entries(D).map(([k,d])=>`<button class="k" data-k="${k}"><span class="f"><span class="v"><img src="img/t-${k}.webp" alt=""></span></span><span class="n">${d.name}<span class="sw">${SW[k].map(c=>`<i style="background:${c}"></i>`).join('')}</span></span><span class="m">${first(d.mood)}</span></button>`).join('');
+q('#pick').innerHTML=Object.entries(D).map(([k,d])=>`<button data-k="${k}"><i style="background:${{catalogue:'#e5e5e5',darkroom:'#382416',lime:'#9fe870',apothecary:'#b05a36'}[k]}"></i>${d.name}</button>`).join('');
+function md(d){return `<div># ${d.name}</div><div class="q">&gt; ${esc(d.mood)}</div><h2>## Colors</h2>${d.cols.map(c=>`<div class="c"><i style="background:${c[1]}"></i><div>${c[1]}</div><div>${esc(c[0])} <span>${esc(c[2].split(/ — |\. |; /)[0])}</span></div></div>`).join('')}
+<h2>## Type scale</h2><p>${d.scale.map(s=>`<code>${s[0]} ${s[1]}/${s[2]}</code>`).join('')}</p><h2>## Border radius</h2><p>${d.rad.map(s=>`<code>${s[0]} ${s[1]}</code>`).join('')}</p><h2>## Do</h2><ul style="padding:0">${d.dos.map(s=>`<li>${esc(s)}</li>`).join('')}</ul><h2>## Don't</h2><ul style="padding:0">${d.donts.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`}
+function fit(){for(const[f,w]of[[fa,q('#wa')],[fb,q('#wb')]]){const W=w.clientWidth,H=w.clientHeight;if(!W)continue;const V=innerWidth<=760?W:Math.max(W,1000),s=W/V;f.style.width=V+'px';f.style.height=H/s+'px';f.style.transform=`scale(${s})`}}
+function open(k){cur=k;B.add('open');if(!fa.getAttribute('src'))fa.src='shops/plain.html';fb.src=`shops/${k}.html`;q('#md').innerHTML=md(D[k]);q('#md').scrollTop=0;
+ document.querySelectorAll('#pick button').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);if(on)q('#pick').scrollLeft=b.offsetLeft-q('#pick').offsetLeft-20});if(location.hash!=='#'+k)history.pushState(null,'','#'+k);scrollTo(0,0);fit()}
+function left(m){B.toggle('spec',m==='spec');B.toggle('right',m==='with');document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===m))}
+function home(){B.remove('open','wide');cur=null;q('#wide').textContent='Full width'}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k){if(!cur)left(innerWidth<=760?'with':'plain');open(b.dataset.k)}else if('home'in b.dataset){home();history.pushState(null,'',location.pathname+location.search)}else if(b.dataset.l)left(b.dataset.l);else if(b.id==='wide'){b.textContent=B.toggle('wide')?'Side by side':'Full width';fit()}});
+// one order and one scroll position, shared by both versions
+addEventListener('message',e=>{const m=e.data||{},src=e.source,o=src===fa.contentWindow?fb:src===fb.contentWindow?fa:null;if(!o)return;
+ if(m.ready){src.postMessage({cart,scroll:pos},'*')}if(m.cart){cart=m.cart;o.contentWindow.postMessage({cart},'*')}if(m.scroll!=null){pos=m.scroll;o.contentWindow.postMessage({scroll:pos},'*')}});
+const route=()=>{const k=location.hash.slice(1);if(D[k]){if(!cur)left(innerWidth<=760?'with':'plain');open(k)}else home()};
+addEventListener('popstate',route);addEventListener('resize',fit);route();
+</script></body></html>

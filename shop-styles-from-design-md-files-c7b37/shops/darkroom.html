@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CLAYBARN</title>
+<link rel="stylesheet" href="../fonts.css"><style>
+:root{--cream:#ffedd7;--walnut:#100904;--bark:#382416;--cork:#40372e;--drift:#6c5f51;--ember:#dc5000}
+*{box-sizing:border-box;margin:0}
+body{font:500 12px/1.2 Inter,sans-serif;text-transform:uppercase;color:var(--cream);background:var(--walnut)}
+button{font:inherit;text-transform:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+header{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;padding:24px;pointer-events:none}header>*{pointer-events:auto}
+nav{display:flex;gap:31px}nav button{padding-bottom:5px;border-bottom:1px dashed transparent}nav button:first-child,nav button:hover{border-color:var(--drift)}
+.side{position:fixed;right:24px;top:50%;writing-mode:vertical-rl;transform:translateY(-50%);font-size:10px;z-index:8}
+.hero,.void{min-height:100vh;position:relative;display:grid;align-items:center;overflow:hidden}
+.hero img{position:absolute;left:50%;top:50%;height:108vh;min-height:640px;transform:translate(-50%,-50%)}
+.hero h1{position:absolute;left:24px;top:68px;font-weight:500;font-size:clamp(41px,7.4vw,102px);line-height:.9}
+.hero small{display:block;font-size:12px;line-height:1.2;margin-bottom:14px}
+.info{position:absolute;left:24px;bottom:24px;width:270px;padding:24px;border-radius:12px;background:rgba(56,36,22,.55);line-height:1.35}
+.info hr,.dash{border:0;border-top:1px dashed var(--drift);margin:14px 0}
+.go{position:absolute;right:68px;bottom:24px}
+.pill{background:var(--bark);border-radius:36px;padding:14px 24px}.pill:disabled{background:none;outline:1px dashed var(--drift);cursor:default}
+.ghost{border:1px solid var(--cream);border-radius:22.5px;padding:7.5px 18px}.ghost:hover{background:var(--cream);color:var(--walnut)}
+.body{font-weight:400;font-size:29px;line-height:1.26;text-transform:none}
+h2{font-weight:500;font-size:41px;line-height:.9}
+.void{grid-template-columns:1fr 40% 1fr;gap:18px;padding:68px 68px 68px 24px;border-top:1px dashed var(--cork)}
+.stage{position:relative;aspect-ratio:1;pointer-events:none}.stage img{position:absolute;inset:-12%;width:124%;opacity:0;transition:opacity .5s,transform .8s;transform:scale(.94);filter:sepia(.28) brightness(.82) contrast(1.08)}
+.stage img.on{opacity:1;transform:none}
+#grid{position:relative;z-index:2}header.s{background:var(--walnut);border-bottom:1px dashed var(--cork);padding:18px 24px 13px}
+.p{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:12px 0;border-top:1px dashed var(--cork);cursor:pointer;color:rgba(255,237,215,.62);transition:color .2s}
+.p b{white-space:nowrap;font-weight:500;font-size:clamp(18px,1.8vw,24px);line-height:1.09}.p.cur{color:var(--cream)}.p .ghost{border-color:currentColor;font-size:10px;padding:7.5px 12px;white-space:nowrap}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:9px 24px;margin-top:31px}
+.meta span:nth-child(even){text-align:right}.meta span:nth-child(odd){color:rgba(255,237,215,.62)}
+.ord{min-height:100vh;border-top:1px dashed var(--cork);padding:204px 68px 45px 24px;display:grid;grid-template-columns:1fr 1fr;gap:68px;align-content:start}
+.row{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px dashed var(--cork)}
+.tot{display:flex;justify-content:space-between;font-size:51px;line-height:.9;padding:31px 0;border-top:1px dashed var(--cork)}
+.bar{border-top:1px dashed var(--drift);position:relative;margin:9px 0 14px}.bar i{position:absolute;left:0;top:-1.5px;height:2px;background:var(--cream);width:calc(var(--p,0)*100%);transition:width .4s}
+.tiers{margin-top:45px}.tiers div{display:flex;justify-content:space-between;padding:12px 0;border-top:1px dashed var(--cork);color:rgba(255,237,215,.62)}.tiers .on{color:var(--cream)}
+.empty{padding:14px 0;color:var(--drift)}u{text-underline-offset:4px;cursor:pointer}
+.credit{grid-column:1/-1;color:var(--ember);font-size:10px;margin-top:45px}
+@media(max-width:800px){header{background:var(--walnut);padding:14px 24px}.side{display:none}nav{gap:18px}.hero img{height:auto;min-height:0;width:150vw;top:52%}.go{right:24px;bottom:24px;display:none}.info{width:auto;right:24px}
+.void{grid-template-columns:1fr;padding:68px 24px;gap:24px}.stage{width:80%;margin:auto;order:-1}.ord{grid-template-columns:1fr;padding:68px 24px;gap:41px}.body{font-size:24px}.tot{font-size:41px}.void .body{display:none}}
+</style></head><body>
+<header><span>Claybarn</span><nav><button data-go=".hero">Intro</button><button data-go="#products">Range</button><button data-go="#order">Order (<span data-cases>0</span>)</button></nav></header>
+<div class="side">Claybarn CB-1 range</div>
+<div class="hero"><img src="../img/dark.webp" alt="Ridge mug"><h1><small>Fired slow, sold by the case.</small>Stone<br>ware</h1><div class="info">Eight pieces for cafés, kitchens and shops.<hr>Minimum order €150<br>Free freight over €400</div><div class="go"><button class="pill" data-go="#products">See the range</button></div></div>
+<div class="void" id="products"><div><div id="grid"></div></div><div class="stage" id="stage"></div><div><p class="body" id="say"></p><div class="meta" id="meta"></div></div></div>
+<div class="ord" id="order"><div><h2>Five cases.<br>Eight percent.</h2><div class="tiers"><div data-tier="0"><span>1–4 cases</span><span>List price</span></div><div data-tier="0.08"><span>5–9 cases</span><span>8% off</span></div><div data-tier="0.12"><span>10+ cases</span><span>12% off</span></div></div></div>
+<div><div id="lines"></div><div class="row"><span>Volume</span><span data-disc></span></div><div class="tot"><span>Total</span><span data-total></span></div><div class="bar" data-bar><i></i></div><span data-note></span><div style="margin-top:31px"><button class="pill" data-send>Send order</button></div></div><div class="credit">Thrown and fired by Claybarn</div></div>
+<script src="shop.js"></script><script>
+const SAY={mug:'Ridges you can feel. A handle that takes three fingers.',bowl:'Low, wide and heavy enough to stay where you put it.',plate:'A raised rim keeps the sauce where the chef left it.',jar:'The lid is bare clay, so it grips when hands are wet.',carafe:'Pours clean from the lip, every time.',bud:'One stem is plenty.',planter:'Drains into its own saucer. No rings on the shelf.',cup:'Thick walls. The espresso waits for you.'};
+shop({card:p=>`<div class="p" data-item="${p.id}" data-see="${p.id}"><b>${p.n}</b><span data-q="${p.id}">0</span><button class="ghost" data-add="${p.id}">Add case</button></div>`,
+line:(p,q)=>`<div class="row"><span>${q} × ${p.n}</span><span><u data-sub1="${p.id}">Remove</u> &nbsp; ${eur(q*p.c*p.u)}</span></div>`});
+$('#stage').innerHTML=P.map(p=>`<img id="s-${p.id}" src="../img/${p.id}.webp" alt="${p.n}">`).join('');
+function see(id){const p=P.find(x=>x.id===id);$$('.stage img').forEach(i=>i.classList.toggle('on',i.id==='s-'+id));$$('.p').forEach(i=>i.classList.toggle('cur',i.dataset.see===id));
+$('#say').textContent=SAY[id];$('#meta').innerHTML=[['Size',p.s],['Glaze',p.g],['Number',p.sku],['Case of',p.c],['Each',eur(p.u)],['Case',eur(p.u*p.c)]].map(r=>`<span>${r[0]}</span><span>${r[1]}</span>`).join('')}
+$$('.p').forEach(e=>{e.onmouseenter=e.onclick=()=>see(e.dataset.see)});see('bowl');
+addEventListener('scroll',()=>$('header').classList.toggle('s',scrollY>40),{passive:true});
+</script></body></html>

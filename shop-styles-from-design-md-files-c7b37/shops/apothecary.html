@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claybarn</title>
+<link rel="stylesheet" href="../fonts.css"><style>
+:root{--terra:#b05a36;--parch:#fef9ef;--aged:#f5eee1;--taupe:#d1c9bf;--ink:#2a2b2f;--char:#333;--graph:#515151}
+*{box-sizing:border-box;margin:0}
+body{font:400 16px/1.5 Inter,sans-serif;letter-spacing:-.023em;color:var(--char);background:var(--parch)}
+button{font:inherit;letter-spacing:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.w{max-width:1280px;margin:0 auto;padding:0 40px}
+.ann{background:var(--terra);color:var(--parch);text-align:center;font-size:14px;padding:8px 16px}.ann u{cursor:pointer;text-underline-offset:3px}
+header{position:sticky;top:0;z-index:9;background:var(--parch);border-bottom:1px solid var(--taupe)}
+header .w{height:68px;display:flex;align-items:center;justify-content:space-between;color:var(--ink)}
+.logo{display:flex;align-items:center;gap:10px;font:400 24px/1 Newsreader,serif;letter-spacing:0}.logo i{width:18px;height:18px;border-radius:99px;background:var(--terra)}
+nav{display:flex;gap:8px}nav button{padding:8px 12px;font-size:15px;border-radius:12px}nav button:hover{background:var(--aged)}
+.cta{background:var(--terra);color:#fff;font-weight:600;padding:12px 24px;border-radius:40px}.cta:disabled{background:none;box-shadow:inset 0 0 0 1px #808988;color:var(--graph);cursor:default}
+.sec{box-shadow:inset 0 0 0 1.5px currentColor;border-radius:40px;padding:12px 24px;font-weight:600}
+.s{font-family:Newsreader,serif;font-weight:400;letter-spacing:0;color:var(--ink)}.s em{font-weight:300;font-style:italic}
+.hero{position:relative;height:min(720px,88vh);min-height:560px;display:flex;align-items:end;overflow:hidden;background:#24150d}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,15,8,.62),rgba(28,15,8,.10) 58%,rgba(28,15,8,.45))}
+.hero .w{position:absolute;z-index:1;top:52px;left:0;right:0;color:var(--parch)}
+.hero h1{font-size:clamp(52px,7vw,88px);line-height:.95;color:var(--parch);max-width:16ch}
+.eye{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:-.28px;margin-bottom:12px;color:var(--terra)}.hero .eye{color:var(--parch)}
+.hero p{font-weight:300;font-size:18px;opacity:.85;max-width:38ch;margin:20px 0 24px}.hero .b{display:flex;gap:16px}
+.stats{display:flex;padding:56px 0}.stats div{flex:1;padding:0 32px;border-left:1px solid var(--taupe)}.stats div:first-child{padding-left:0;border:0}
+.stats b{display:block;font-size:45px;line-height:1.1}.stats span{font-size:14px;color:var(--graph)}
+.pr{padding:24px 0 96px}.pr h2,.vol h2{font-size:64px;line-height:1;margin-bottom:40px}
+#grid{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(4,1fr);gap:16px}
+.c{background:var(--aged);border-radius:24px;padding:24px;display:flex;flex-direction:column;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .25s}
+.c.on{box-shadow:inset 0 0 0 1.5px var(--terra)}
+.c.f{grid-column:span 2;flex-direction:row;align-items:end;gap:0;position:relative;overflow:hidden}.c.f img{position:absolute;right:-8%;top:50%;transform:translateY(-52%);width:74%;margin:0}.c.f{min-height:300px}.c.f>div{position:relative;width:45%}
+.c img{width:calc(100% + 32px);margin:-12px -16px 0;display:block;mix-blend-mode:multiply}
+.c h3{font-size:26px;line-height:1.15}.c.f h3{font-size:45px;line-height:1}
+.c small{display:block;font-size:14px;color:var(--graph);margin-top:4px}
+.c .x{display:flex;justify-content:space-between;align-items:center;margin-top:16px;color:var(--ink)}.c .x b{font-weight:600;font-size:18px}.c.f .x{justify-content:start;gap:20px}
+.add{font-weight:600;font-size:14px;color:var(--terra);box-shadow:inset 0 0 0 1.5px var(--terra);border-radius:40px;padding:8px 16px;transition:.2s}.add:hover,.c.on .add{background:var(--terra);color:#fff}
+.vol{background:var(--aged);padding:96px 0}.vol .w{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.tier{display:grid;grid-template-columns:110px 1fr;align-items:baseline;padding:20px 0;border-top:1px solid var(--taupe)}.tier b{font-size:45px;line-height:1;transition:color .2s}.tier.on span{color:var(--terra);font-weight:600}
+.card{background:var(--parch);border-radius:24px;padding:40px 32px;box-shadow:rgba(42,43,47,.1) 12px 32px 80px}
+.card h3{font-size:34px;line-height:1.15;margin-bottom:20px}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--taupe)}.row button{color:var(--graph);font-size:14px;margin-left:8px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ink);padding-top:16px;font-size:34px}
+.bar{height:6px;background:var(--aged);margin:16px 0 8px}.bar i{display:block;height:100%;border-radius:2px;background:var(--terra);width:calc(var(--p,0)*100%);transition:width .4s}
+.card .cta{width:100%;margin-top:24px}.empty{padding:10px 0;color:var(--graph);border-top:1px solid var(--taupe)}
+footer{padding:40px 0;font-size:14px;color:var(--char)}footer i{color:var(--terra);font-style:normal;padding:0 16px}
+@media(max-width:960px){#grid{grid-template-columns:1fr 1fr}.vol .w{grid-template-columns:1fr;gap:56px}}
+@media(max-width:640px){.w{padding:0 20px}nav{display:none}.hero{height:660px}.hero h1{font-size:min(46px,12vw);white-space:nowrap}.hero .w{top:32px}.hero p{font-size:16px;margin:12px 0 18px}.stats{padding:36px 0}.stats div{padding:0 12px}.stats b{font-size:30px}.stats span{font-size:12px;display:block;line-height:1.3}#grid{gap:10px}.c{padding:16px}.c h3{font-size:21px}.c .x{flex-direction:column;align-items:start;gap:10px}.c.f{min-height:250px}.c.f h3{font-size:34px}.pr h2,.vol h2{font-size:45px;margin-bottom:28px}.pr,.vol{padding-bottom:64px}.vol{padding-top:64px}.card{padding:28px 20px}}
+</style></head><body>
+<div class="ann">Freight is free from €400. <u data-go="#order">See your order</u></div>
+<header><div class="w"><div class="logo"><i></i>Claybarn</div><nav><button data-go="#products">The range</button><button data-go="#volume">Volume</button><button data-go="#order">Freight</button></nav><button class="cta" data-go="#order">Order · <span data-cases>0</span></button></div></header>
+<div class="hero"><img src="../img/warm.webp" alt="Stoneware on a table in evening light"><div class="w"><div class="eye">Wholesale stoneware</div><h1 class="s">Made to be <em>used</em></h1><p>Eight honest pieces for cafés, kitchens and shops, sold by the case.</p><div class="b"><button class="cta" data-go="#products">Start an order</button><button class="sec" data-go="#volume">Volume prices</button></div></div></div>
+<div class="w"><div class="stats"><div><b class="s">8 pieces</b><span>One clay body, six glazes</span></div><div><b class="s">€150</b><span>Minimum order</span></div><div><b class="s">12%</b><span>Off from ten cases</span></div></div>
+<div class="pr" id="products"><div class="eye">The range</div><h2 class="s">Order it by the <em>case</em></h2><div id="grid"></div></div></div>
+<div class="vol" id="volume"><div class="w"><div><div class="eye">Volume</div><h2 class="s">Fill the shelf, <em>pay less</em></h2><div class="tier" data-tier="0"><b class="s">0%</b><span>1–4 cases</span></div><div class="tier" data-tier="0.08"><b class="s">8%</b><span>5–9 cases</span></div><div class="tier" data-tier="0.12"><b class="s">12%</b><span>10 cases or more</span></div></div>
+<div class="card" id="order"><h3 class="s">Your <em>order</em></h3><div id="lines"></div><div class="row"><span>Volume discount</span><span data-disc></span></div><div class="tot s"><span>Total</span><span data-total></span></div><div class="bar" data-bar><i></i></div><small data-note></small><button class="cta" data-send>Send order</button></div></div></div>
+<footer><div class="w">Claybarn Wholesale<i>·</i>Freight<i>·</i>Returns<i>·</i>Contact</div></footer>
+<script src="shop.js"></script><script>
+shop({card:p=>`<div class="c ${['mug','carafe','planter','cup'].includes(p.id)?'f':''}" data-item="${p.id}"><img src="../img/${p.id}.webp" alt="${p.n}"><div><h3 class="s">${p.n}</h3><small>${p.s}, case of ${p.c}</small><small>${p.sku} · ${eur(p.u)} each</small><div class="x"><b>${eur(p.u*p.c)}</b><button class="add" data-add="${p.id}">Add case</button></div></div></div>`,
+line:(p,q)=>`<div class="row"><span>${q} × ${p.n}<button data-sub1="${p.id}">Remove</button></span><span>${eur(q*p.c*p.u)}</span></div>`});
+</script></body></html>

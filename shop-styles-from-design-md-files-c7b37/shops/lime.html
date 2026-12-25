@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claybarn</title>
+<link rel="stylesheet" href="../fonts.css"><style>
+:root{--forest:#163300;--lime:#9fe870;--linen:#e2f6d5;--char:#454745;--obs:#0e0f0c;--pebble:#868685;--slate:#6a6c6a;--fog:#e8ebe6}
+*{box-sizing:border-box;margin:0}
+body{font:400 16px/1.5 Inter,sans-serif;letter-spacing:-.006em;color:var(--char);background:#fff}
+button{font:inherit;letter-spacing:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.w{max-width:1200px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;background:#fff;z-index:9}
+header .w{height:64px;display:flex;align-items:center;justify-content:space-between;color:var(--forest)}
+.logo{font-weight:900;font-size:24px;letter-spacing:-.04em}
+.seg{display:flex;font-weight:500}.seg button{padding:8px 16px;border-radius:9999px}.seg button:hover{background:var(--linen)}
+.out{border:1px solid var(--forest)!important;border-radius:9999px;padding:7px 16px;font-weight:500;color:var(--forest);background:#fff}
+.cta{background:var(--lime);color:var(--forest);border-radius:9999px;padding:11px 24px;font-weight:500}.cta:disabled{background:var(--spruce,#054d28);color:var(--linen);cursor:default}
+.tl{color:var(--forest);font-weight:500;text-decoration:underline;text-underline-offset:4px}
+.big{font-weight:900;line-height:.85;letter-spacing:-.045em;text-transform:uppercase;color:var(--obs)}
+.hero{text-align:center;padding-top:56px;position:relative}
+.hero h1{font-size:clamp(59px,11.4vw,150px)}
+.hero p{font-size:18px;margin:28px auto 24px;max-width:44ch}
+.hero .a{display:flex;gap:24px;justify-content:center;align-items:center}
+.hero img{display:block;width:min(1080px,100%);max-width:none;margin:-24px 0 -150px;position:relative;z-index:1;left:50%;transform:translateX(-50%)}
+.band{background:var(--linen);padding:200px 0 80px}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
+.hd .big{font-size:clamp(52px,7vw,89px)}
+.tabs{display:flex;background:#fff;border-radius:9999px;padding:4px}.tabs button{height:40px;padding:0 16px;border-radius:9999px;font-weight:500;font-size:14px}.tabs .on{background:var(--forest);color:var(--lime)}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px 24px}
+.c{text-align:center;display:flex;flex-direction:column;align-items:center}
+.c .m{width:100%;aspect-ratio:1;border-radius:1000px;background:#fff;overflow:hidden;position:relative;transition:background .25s}
+.c .m img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);display:block}
+.c.on .m{background:var(--lime)}
+.c h3{font-weight:700;font-size:18px;color:var(--obs);margin-top:16px;letter-spacing:-.01em}
+.c small{font-size:14px;color:var(--slate)}.c .pr{font-weight:600;color:var(--forest);font-size:18px;margin:4px 0 12px}
+.step{display:inline-flex;align-items:center;border:1px solid var(--forest);border-radius:9999px;background:#fff;color:var(--forest);font-weight:500}
+.step button{width:40px;height:40px;font-size:20px;border-radius:99px}.step button:hover{background:var(--linen)}.step span{min-width:58px;font-size:14px}
+.dark{background:var(--forest);color:#fff;padding:80px 0}
+.dark .w{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:start}
+.dark .big{color:var(--lime);font-size:clamp(59px,8vw,105px)}
+.tiers{display:grid;gap:12px;margin-top:40px;max-width:420px}.tiers div{display:flex;justify-content:space-between;padding:12px 20px;border-radius:9999px;background:#054d28}.tiers .on{background:var(--linen);color:var(--forest);font-weight:600}
+.box{background:#fff;color:var(--char);border-radius:28px;padding:32px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--fog)}
+.row div{display:flex;align-items:center;gap:12px;font-weight:500;color:var(--forest)}.row img{width:44px;height:44px;border-radius:99px;background:var(--fog)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;color:var(--obs);font-weight:700;font-size:36px;letter-spacing:-.02em;margin-top:16px}
+.bar{height:12px;border-radius:99px;background:var(--fog);margin:12px 0 8px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:var(--forest);width:calc(var(--p,0)*100%);transition:width .35s}
+.box .cta{width:100%;margin-top:20px;padding:14px}.empty{padding:10px 0;color:var(--slate)}.box .cta:disabled{background:var(--fog);color:var(--slate)}
+footer{padding:40px 0;color:var(--forest);font-weight:500}footer .w{display:flex;justify-content:space-between}
+@media(max-width:900px){#grid{grid-template-columns:1fr 1fr;gap:28px 16px}.dark .w{grid-template-columns:1fr;gap:40px}.hd{flex-direction:column;align-items:start}}
+@media(max-width:640px){.hero h1{font-size:14.6vw}.seg{display:none}.w{padding:0 16px}.hero{padding-top:32px}.hero img{width:135%;margin:-10px 0 -70px}.band{padding:110px 0 56px}.tabs button{padding:0 11px}.box{padding:20px}.step button{width:36px}.step span{min-width:48px}}
+</style></head><body>
+<header><div class="w"><div class="logo">claybarn</div><div class="seg"><button data-go="#products">Range</button><button data-go="#volume">Volume</button><button data-go="#order">Freight</button></div><button class="out" data-go="#order">Order · <span data-cases>0</span></button></div></header>
+<div class="hero"><div class="w"><h1 class="big">Stoneware<br>by the case</h1><p>Mugs, bowls and jars for people who sell them. Order from €150. Freight is free from €400.</p><div class="a"><button class="cta" data-go="#products">Start an order</button><button class="tl" data-go="#volume">See volume prices</button></div></div><div style="overflow-x:clip"><img src="../img/group.webp" alt="The stoneware range"></div></div>
+<div class="band" id="products"><div class="w"><div class="hd"><h2 class="big">Pick your<br>cases</h2><div class="tabs" id="tabs"></div></div><div id="grid"></div></div></div>
+<div class="dark" id="volume"><div class="w"><div><h2 class="big">More<br>cases,<br>less<br>money</h2><div class="tiers"><div data-tier="0"><span>1–4 cases</span><span>List price</span></div><div data-tier="0.08"><span>5–9 cases</span><span>8% off</span></div><div data-tier="0.12"><span>10+ cases</span><span>12% off</span></div></div></div>
+<div class="box" id="order"><div id="lines"></div><div class="row"><span>Volume discount</span><span data-disc></span></div><div class="tot"><span>Total</span><span data-total></span></div><div class="bar" data-bar><i></i></div><small data-note></small><button class="cta" data-send>Send order</button></div></div></div>
+<footer><div class="w"><span>Claybarn Wholesale</span><span>Freight · Returns · Contact</span></div></footer>
+<script src="shop.js"></script><script>
+shop({card:p=>`<div class="c" data-item="${p.id}" data-k="${p.k}"><div class="m"><img src="../img/${p.id}.webp" alt="${p.n}"></div><h3>${p.n}</h3><small>${p.s} · case of ${p.c} · <span style="white-space:nowrap">${p.sku}</span></small><div class="pr">${eur(p.u*p.c)}</div><div class="step"><button data-sub1="${p.id}" aria-label="Remove a case">−</button><span><span data-q="${p.id}" style="min-width:0">0</span> <span data-u="${p.id}" style="min-width:0">cases</span></span><button data-add="${p.id}" aria-label="Add a case">+</button></div></div>`,
+line:(p,q)=>`<div class="row"><div><img src="../img/${p.id}.webp" alt="">${q} × ${p.n}</div><span>${eur(q*p.c*p.u)}</span></div>`});
+const K=['All','Cups','Table','Storage','Home'];$('#tabs').innerHTML=K.map((k,i)=>`<button class="${i?'':'on'}">${k}</button>`).join('');
+$('#tabs').onclick=e=>{if(e.target.tagName!=='BUTTON')return;$$('#tabs button').forEach(b=>b.classList.toggle('on',b===e.target));const k=e.target.textContent;$$('.c').forEach(c=>c.style.display=k==='All'||c.dataset.k===k?'':'none')};
+</script></body></html>
