@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>house.txt</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" exponent="3"/><feFuncG type="gamma" exponent="3"/><feFuncB type="gamma" exponent="3"/></feComponentTransfer></filter></svg>
+<main id="app">
+  <section class="model" id="model" aria-label="3D view">
+    <canvas id="gl"></canvas>
+    <div class="count"><b id="n">0</b><span>lines of input</span></div>
+    <div class="ticker" id="ticker">starting the engine</div>
+    <div class="tools">
+      <button id="roof" aria-pressed="false">Roof</button>
+      <button id="fit">Reset view</button>
+    </div>
+  </section>
+
+  <section class="docs">
+    <nav class="tabs" id="tabs" role="tablist">
+      <button role="tab" data-view="Level 1" aria-selected="true">Level 1</button>
+      <button role="tab" data-view="Section 1">Section 1</button>
+      <button role="tab" data-view="South">South</button>
+      <button role="tab" data-view="A101">A101</button>
+      <button role="tab" data-view="A102">A102</button>
+      <button role="tab" data-view="ifc">IFC4</button>
+    </nav>
+    <div class="paper" id="paper">
+      <div id="plan"><div id="planart"></div><svg id="hits"></svg></div>
+      <img id="drawing" alt="" hidden>
+      <pre id="ifc" hidden></pre>
+      <a id="save" class="save" hidden download="house.ifc">Save house.ifc</a>
+    </div>
+    <div class="table">
+      <header>Room Schedule<em id="hint">Drag a wall in the plan</em></header>
+      <table><thead><tr><th>No.</th><th>Name</th><th>Level</th><th class="r">Area</th></tr></thead><tbody id="rooms"></tbody></table>
+    </div>
+  </section>
+
+  <section class="script">
+    <header><span>house.txt</span><button id="again">Run again</button></header>
+    <ol id="lines"></ol>
+    <form id="cmd" autocomplete="off">
+      <div class="row"><button type="button" id="undo">Undo</button><button type="button" id="redo">Redo</button></div>
+      <div class="entry"><input id="input" aria-label="Command" spellcheck="false" autocapitalize="off" value='window {"at": [0, 5500]}'><button>Run</button></div>
+      <output id="reply"></output>
+    </form>
+  </section>
+</main>
+<script src="engine.wasm.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
