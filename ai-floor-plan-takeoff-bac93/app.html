@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#121c2c"><title>OpenTakeoff canvas</title>
+<script>document.documentElement.setAttribute("data-theme","dark");
+try{localStorage.setItem("ot.workspace-layout.v1",'{"version":1,"enabled":false}');localStorage.setItem("ot.liveCounterMin.v1","true");localStorage.setItem("ot_canvas_focus",(innerWidth<760||innerHeight<620)?"1":"0")}catch(e){}</script>
+<link rel="stylesheet" href="canvas.css">
+<style>html,body{margin:0;background:#121c2c}#root{opacity:0;transition:opacity .5s}body.on #root{opacity:1}
+@media (max-width:759px){[data-quantity-readout]{left:52px!important;bottom:8px!important}[data-panel-rail]{display:none!important}}</style></head><body><div id="root"></div>
+<script src="plan.js"></script><script src="canvas.js"></script><script src="bridge.js"></script></body></html>
