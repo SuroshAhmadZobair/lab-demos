@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Seaside suite</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#0e1916;--line:#24342f;--ink:#eef0ea;--dim:#93a39c;--gold:#d9bd84}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:13px/1.35 "Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;display:flex;justify-content:center;align-items:center;min-height:100dvh;-webkit-tap-highlight-color:transparent}
+main{--w:min(100vw,calc((100dvh - 116px)/.8958));width:var(--w);min-width:min(100vw,560px)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#stage{position:relative;aspect-ratio:16/9;overflow:hidden;background:#cfc8bc;user-select:none;-webkit-user-select:none}
+#stage video,#stage .wipe,#stage .wipe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#title{position:absolute;left:0;right:0;bottom:11%;text-align:center;font:400 clamp(28px,6.2vmin,58px)/1 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Liberation Serif",serif;letter-spacing:.01em;color:#fff;text-shadow:0 1px 26px rgba(20,14,8,.6),0 1px 3px rgba(20,14,8,.45);pointer-events:none;transition:opacity .9s}
+#title.off{opacity:0}
+.wipe{visibility:hidden;touch-action:pan-y;cursor:ew-resize}
+.compare .wipe{visibility:visible}
+.wipe img{pointer-events:none}
+.wipe .ph{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.45);pointer-events:none}
+.knob{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#fff;color:#16231f;display:grid;place-items:center;box-shadow:0 2px 14px rgba(0,0,0,.35)}
+.tag{position:absolute;top:12px;padding:5px 9px;background:rgba(12,22,19,.72);font-size:11px;letter-spacing:.07em;text-transform:uppercase;pointer-events:none}
+.tag.l{left:12px}.tag.r{right:12px;color:var(--gold)}
+#ctl{display:flex;align-items:stretch;height:48px;border-bottom:1px solid var(--line)}
+#play{width:52px;display:grid;place-items:center;flex:none}
+#play svg{width:16px;height:16px;fill:currentColor}
+#rooms{flex:1;display:flex;gap:3px;min-width:0;padding-right:10px}
+.room{position:relative;min-width:0;text-align:left;color:var(--dim);font-size:12.5px;padding:9px 0 0 1px;white-space:nowrap}
+.room i{position:absolute;left:0;right:0;top:0;height:3px;background:var(--line);overflow:hidden}
+.room i b{position:absolute;inset:0;background:var(--gold);transform-origin:0 0;transform:scaleX(0)}
+.room span{display:block;padding-top:7px;overflow:hidden}
+.room.on{color:var(--ink)}
+@media(hover:hover){.room:not(.on):hover{text-decoration:underline;text-underline-offset:5px}}
+#pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
+#pair button{display:block;width:100%;text-align:left}
+.cap{display:block;padding:10px 2px 8px;height:58px;overflow:hidden}
+.cap small{display:block;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+.cap em{font-style:normal;font-size:14px}
+#pair button+button .cap small{color:var(--gold)}
+.frame{display:block;position:relative;aspect-ratio:3/2;overflow:hidden;background:#1a2824}
+.frame img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .45s}
+.frame img.on{opacity:1}
+@media(hover:hover){#pair button:hover .frame{box-shadow:0 0 0 2px var(--gold)}}
+@media (max-width:620px){main{width:100vw}#pair{gap:3px}.cap{padding-left:10px}.room{font-size:11px}.knob{width:40px;height:40px;margin:-20px}
+ #stage{aspect-ratio:4/3}.room{flex:1 1 0!important}#play{width:46px}}
+@media (max-height:480px) and (orientation:landscape){body{align-items:flex-start}main{--w:min(100vw,calc((100dvh - 48px)*16/9))}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div id="stage">
+    <video id="film" muted playsinline loop autoplay preload="auto" poster="media/poster.jpg">
+      <source src="media/walk.mp4" type="video/mp4"><source src="media/walk.webm" type="video/webm">
+    </video>
+    <h1 id="title">Seaside suite</h1>
+    <div class="wipe" id="wipe" style="--x:50%" role="slider" tabindex="-1" aria-label="Photo against render" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <img class="rn" alt=""><img class="ph" alt="">
+      <div class="tag l">Photo</div><div class="tag r">Render</div>
+      <div class="bar"><div class="knob"><svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 1 1 6l5 5M14 1l5 5-5 5"/></svg></div></div>
+    </div>
+  </div>
+  <div id="ctl"><button id="play" aria-label="Pause"></button><div id="rooms"></div></div>
+  <div id="pair">
+    <button id="bp" aria-label="Compare photo and render"><span class="cap"><small>Original photo</small><em></em></span><span class="frame" id="fp"></span></button>
+    <button id="br" aria-label="Compare photo and render"><span class="cap"><small>Rendered view</small><em></em></span><span class="frame" id="fr"></span></button>
+  </div>
+</main>
+<script>
+const VIEWS=[['entry','Entry',0],['lounge','Lounge',3.4],['desk','Desk',6.2],['window','Window',8.9],['corner','Corner',10.9],['bed','Bed',12.2],['window','Balcony',16.1]];
+const $=s=>document.querySelector(s),film=$('#film'),stage=$('#stage'),wipe=$('#wipe'),title=$('#title'),play=$('#play');
+const ICON={pause:'<svg viewBox="0 0 16 16"><path d="M3 2h3.6v12H3zM9.4 2H13v12H9.4z"/></svg>',play:'<svg viewBox="0 0 16 16"><path d="M3.5 1.5 14 8 3.5 14.5z"/></svg>'};
+let LEN=19.5,cur=-1,comparing=false;
+for(const k of new Set(VIEWS.map(v=>v[0])))for(const[box,dir]of[['#fp','photo'],['#fr','render']]){const im=new Image();im.src=`media/${dir}-${k}.jpg`;im.alt='';im.dataset.k=k;$(box).append(im)}
+const rooms=VIEWS.map((v,i)=>{const b=document.createElement('button');b.className='room';b.innerHTML=`<i><b></b></i><span>${v[1]}</span>`;b.onclick=()=>go(i);$('#rooms').append(b);return b});
+function layout(){VIEWS.forEach((v,i)=>rooms[i].style.flex=`${(VIEWS[i+1]?.[2]??LEN)-v[2]} 1 0`)}
+function show(i){if(i===cur)return;cur=i;const[k,name]=VIEWS[i];
+  document.querySelectorAll('.frame img').forEach(m=>m.classList.toggle('on',m.dataset.k===k));
+  document.querySelectorAll('.cap em').forEach(e=>e.textContent=`${String(i+1).padStart(2,'0')} / ${name}`);
+  rooms.forEach((r,j)=>r.classList.toggle('on',j===i));
+  wipe.querySelector('.ph').src=`media/photo-${k}.jpg`;wipe.querySelector('.rn').src=`media/render-${k}.jpg`}
+function setX(p){p=Math.max(0,Math.min(100,p));wipe.style.setProperty('--x',p+'%');wipe.setAttribute('aria-valuenow',Math.round(p))}
+function compare(on){comparing=on;stage.classList.toggle('compare',on);wipe.tabIndex=on?0:-1;if(on){film.pause();setX(50)}else film.play().catch(()=>{});icon()}
+function icon(){const p=film.paused;play.innerHTML=p?ICON.play:ICON.pause;play.setAttribute('aria-label',p?'Play':'Pause')}
+function go(i){film.currentTime=VIEWS[i][2]+.02;show(i);comparing?setX(50):film.play().catch(()=>{})}
+function tick(){const t=film.currentTime;if(!film.seeking){let i=VIEWS.length-1;while(i&&t<VIEWS[i][2])i--;show(i);}
+  VIEWS.forEach((v,i)=>{const e=VIEWS[i+1]?.[2]??LEN;rooms[i].querySelector('b').style.transform=`scaleX(${Math.max(0,Math.min(1,(t-v[2])/(e-v[2])))})`});
+  title.classList.toggle('off',comparing||t<.35||t>3);requestAnimationFrame(tick)}
+film.addEventListener('loadedmetadata',()=>{LEN=film.duration||LEN;layout()});film.addEventListener('play',icon);film.addEventListener('pause',icon);
+play.onclick=()=>comparing?compare(false):film.paused?film.play():film.pause();
+film.onclick=()=>film.paused?film.play():film.pause();
+$('#bp').onclick=$('#br').onclick=()=>{compare(!comparing);if(comparing&&stage.getBoundingClientRect().top<0)stage.scrollIntoView({behavior:'smooth'})};
+const at=e=>{const r=wipe.getBoundingClientRect();setX((e.clientX-r.left)/r.width*100)};
+wipe.addEventListener('pointerdown',e=>{wipe.setPointerCapture(e.pointerId);at(e)});
+wipe.addEventListener('pointermove',e=>{if(wipe.hasPointerCapture(e.pointerId))at(e)});
+wipe.addEventListener('keydown',e=>{const d={ArrowLeft:-4,ArrowRight:4}[e.key];if(d){setX(+wipe.getAttribute('aria-valuenow')+d);e.preventDefault()}if(e.key==='Escape')compare(false)});
+layout();show(0);icon();tick();
+</script>
+</body>
+</html>
