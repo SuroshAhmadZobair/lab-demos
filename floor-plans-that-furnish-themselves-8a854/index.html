@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<title>Floor plan to furnished 3D home</title><meta name="theme-color" content="#08090f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 11 12 4l9 7v9H3z' fill='%237c5cff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css"></head>
+<body data-mode="plan">
+<canvas id="c2" aria-label="Floor plan"></canvas><canvas id="c3" aria-label="3D home"></canvas>
+<header>
+  <div class="mark"><svg viewBox="0 0 24 24"><path d="M4 11.2 12 5l8 6.2V19H4z"/><path d="M12 19v-5"/></svg></div>
+  <nav class="seg" id="modes"><button data-m="plan" class="on">Plan</button><button data-m="light">Light</button><button data-m="3d">3D</button></nav>
+  <div class="right"><button class="ic" id="undo" title="Undo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 7 4.5 11.5 9 16M5 11.5h9a5 5 0 0 1 0 10h-2"/></svg></button><button class="ic" id="redo" title="Redo" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="m15 7 4.500 4.500L15 16M19 11.500h-9a5 5 0 0 0 0 10h2"/></svg></button>
+  <button class="ic" id="more" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+  <div id="menu" hidden><button id="new">New plan</button><button id="sample">Example home</button><hr><button id="png">Save image (.png)</button><button id="glb">Save 3D model (.glb)</button></div></div>
+</header>
+<aside id="tools">
+  <button data-t="select" class="on"><svg viewBox="0 0 24 24"><path d="m6 4 12 7.500-5.300 1.300L10 18z"/></svg><span>Select</span></button>
+  <button data-t="wall"><svg viewBox="0 0 24 24"><path d="M4 19V5h16v8M4 19h9"/><circle cx="17" cy="18" r="2.200"/></svg><span>Wall</span></button>
+  <button data-t="door"><svg viewBox="0 0 24 24"><path d="M5 20V6M5 6a14 14 0 0 1 14 14M3 20h18"/></svg><span>Door</span></button>
+  <button data-t="window"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM12 4v16M5 12h14"/></svg><span>Window</span></button>
+  <button data-t="measure"><svg viewBox="0 0 24 24"><path d="M3 15 15 3l6 6L9 21zM7 11l2 2M10 8l3 3M13 5l2 2"/></svg><span>Measure</span></button>
+</aside>
+<div id="draw" hidden><span id="hint">Click to start a wall</span><label id="lenbox" hidden><input id="len" inputmode="decimal" autocomplete="off" aria-label="Wall length in metres"><b>m</b><kbd>⏎</kbd></label><button id="done" hidden>Done</button></div>
+<div id="styles"></div>
+<div id="ctx" hidden></div>
+<div id="view"><button id="night" class="chip"><svg viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/></svg><span>Night</span></button><button id="slice" class="chip"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM12 2v20"/></svg><span>Slice</span></button>
+  <div id="cut" hidden><label>Position<input type="range" id="pos" min="0.02" max="0.98" step="0.005" value="0.62"></label><label>Angle<input type="range" id="ang" min="-180" max="180" step="1" value="-60"></label></div></div>
+<div id="gen"><div id="count" hidden></div><button id="go"><svg viewBox="0 0 24 24"><path d="M12 3l1.900 6.100L20 11l-6.100 1.900L12 19l-1.900-6.100L4 11l6.100-1.900z"/></svg><span>Generate</span></button></div>
+<script src="app.js"></script></body></html>
