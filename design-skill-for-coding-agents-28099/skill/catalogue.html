@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#CFE2F5">
+<title>Today's market list | Cratefield</title>
+<style>
+:root {
+  --paper: #CFE2F5; --ink: #0E2036; --muted: #46596F; --line: #CBD7E4; --white: #fff;
+  --accent: #1450B5; --accent-press: #0D3C8C; --wash: #E8F0F9; --r: 6px;
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+body {
+  font: 400 16px/1.3 -apple-system, "SF Pro Text", Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink); -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased;
+}
+main { max-width: 480px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; background: var(--white); display: flex; flex-direction: column; }
+button, input, textarea { font: inherit; color: inherit; }
+button { border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
+a { color: var(--accent); }
+svg { display: block; }
+h1, h2 { font-weight: 700; text-wrap: balance; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 20px;
+  border-radius: var(--r); background: var(--accent); color: var(--white); font-weight: 700; font-size: 17px; text-decoration: none;
+}
+.btn:active { background: var(--accent-press); }
+.btn.quiet { background: var(--wash); color: var(--accent); }
+.btn.quiet:active { background: var(--paper); }
+.btn:disabled { background: var(--wash); color: var(--muted); cursor: default; }
+.foot { position: sticky; bottom: 0; background: var(--white); border-top: 1px solid var(--line); padding: 12px 16px max(20px, env(safe-area-inset-bottom)); z-index: 2; }
+header { background: var(--paper); padding: 50px 16px 12px; }
+.top { display: flex; align-items: center; justify-content: space-between; height: 44px; }
+.brand { font-weight: 700; font-size: 17px; }
+.van { display: flex; align-items: center; gap: 7px; min-height: 44px; font-weight: 700; font-size: 15px; text-decoration: none; }
+h1 { font-size: 27px; line-height: 34px; letter-spacing: -.02em; }
+.search { position: relative; margin-top: 8px; }
+.search .i { position: absolute; left: 13px; top: 13px; color: var(--muted); pointer-events: none; }
+.search input { width: 100%; height: 48px; border: 1px solid #7E95AD; border-radius: var(--r); background: var(--white); padding: 0 48px 0 45px; font-size: 17px; appearance: none; -webkit-appearance: none; }
+.search input::placeholder { color: var(--muted); opacity: 1; }
+.search input::-webkit-search-cancel-button { display: none; }
+.search button { position: absolute; right: 2px; top: 2px; width: 44px; height: 44px; display: grid; place-items: center; }
+.search button .i { position: static; }
+.filters { display: flex; gap: 6px; margin-top: 10px; }
+.filters button { flex: 1 1 auto; height: 44px; padding: 0 10px; border-radius: var(--r); font-size: 15px; font-weight: 700; background: var(--white); }
+.filters button[aria-pressed=true] { background: var(--ink); color: var(--white); }
+ul { list-style: none; padding: 0; flex: 1; display: flex; flex-direction: column; }
+li { flex: 1 0 84px; max-height: 92px; display: flex; align-items: stretch; }
+.crate { flex: none; width: 104px; position: relative; overflow: hidden; }
+.crate > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.row { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 16px 0 14px; border-bottom: 1px solid var(--line); }
+.info { min-width: 0; color: inherit; text-decoration: none; }
+.name { display: block; font-weight: 700; font-size: 17px; line-height: 22px; }
+.cost { display: block; line-height: 21px; color: var(--muted); font-size: 14px; white-space: nowrap; }
+.cost b { color: var(--ink); font-size: 16px; margin-right: 3px; }
+.deal { display: block; font-size: 14px; line-height: 20px; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+.step { display: flex; align-items: center; flex: none; }
+.step button { width: 44px; height: 44px; border-radius: var(--r); display: grid; place-items: center; background: var(--accent); color: var(--white); }
+.step button:active { background: var(--accent-press); }
+.step .less { background: var(--wash); color: var(--accent); }
+.step .less:active { background: var(--paper); }
+.step output { width: 30px; text-align: center; font-weight: 700; font-size: 17px; }
+.none { flex: 1; padding: 40px 16px; }
+.none h2 { font-size: 20px; }
+.none p { color: var(--muted); margin: 6px 0 18px; }
+.foot { height: 88px; display: flex; flex-direction: column; justify-content: center; }
+.foot .btn { justify-content: space-between; }
+.cutoff { text-align: center; color: var(--muted); font-size: 15px; }
+.cutoff b { color: var(--ink); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="top">
+      <span class="brand">Cratefield</span>
+      <a class="van" href="delivery.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v11H9.5M4.500 17H2V6M14 10h4l4 4v3h-1.500M15.500 17H14"/><circle cx="7" cy="17.500" r="2"/><circle cx="18" cy="17.500" r="2"/></svg>Van due 06:20</a>
+    </div>
+    <h1>Today's market list</h1>
+    <div class="search">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg>
+      <input id="q" type="search" placeholder="Search the list" aria-label="Search the list" autocomplete="off" enterkeyhint="search">
+      <button id="clear" type="button" aria-label="Clear search" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="filters" role="group" aria-label="Show">
+      <button type="button" data-kind="" aria-pressed="true">All</button>
+      <button type="button" data-kind="fruit" aria-pressed="false">Fruit</button>
+      <button type="button" data-kind="vegetables" aria-pressed="false">Vegetables</button>
+      <button type="button" data-kind="herbs" aria-pressed="false">Herbs</button>
+    </div>
+  </header>
+  <ul id="list" aria-label="Products"></ul>
+  <div class="none" id="none" hidden>
+    <h2 id="noneTitle"></h2>
+    <p id="noneText"></p>
+    <button class="btn quiet" id="reset" type="button">Show the whole list</button>
+  </div>
+  <div class="foot">
+    <p class="cutoff" id="cutoff">Order by <b class="num">22:00</b> for delivery tomorrow</p>
+    <a class="btn" id="view" href="order.html" hidden><span>View order</span><span class="num" id="sum"></span></a>
+  </div>
+  <p class="vh" role="status" id="live"></p>
+</main>
+<script>
+// Produce drawings. Each fruit is drawn around 0,0 at a radius of about 10.
+const at = (x, y, k, r, s) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${s}</g>`;
+const turn = (r, s) => `<g transform="rotate(${r})">${s}</g>`;
+const seeded = s => () => (s = s * 16807 % 2147483647) / 2147483647;
+const SHADE = 'M8.66 -5A10 10 0 0 1 -5 8.66A12.5 12.5 0 0 0 8.66 -5Z';
+const SHINE = '<ellipse rx="2.6" ry="1.4" transform="translate(-4.4 -5) rotate(-42)" fill="#fff" opacity=".42"/>';
+
+const orange = r => `<circle r="10" fill="#EC7A1C"/>` +
+  turn(r, `<path d="M-9 -2C-6 -9 3 -10 6 -6C8 -2 2 0 -1 3C-5 7 -9 4 -9 -2Z" fill="#C5341A" opacity=".55"/><path d="M4 2.2L5 3.4L6.5 3.2L5.7 4.5L6.3 5.9L4.8 5.5L3.7 6.6L3.6 5.1L2.2 4.4L3.6 3.8Z" fill="#5F7328"/>`) +
+  `<path d="${SHADE}" fill="#8F2A0C" opacity=".42"/>${SHINE}`;
+const FLESH = ['#A5142C', '#C4243B', '#8C1027', '#B81C34', '#D03A44'];
+const half = r => `<circle r="10" fill="#EC7A1C"/><circle r="9.1" fill="#FFE6C9"/>` + turn(r,
+  Array.from({ length: 10 }, (_, i) => turn(i * 36, `<path d="M0 -1.5L2 -7.3Q0 -8.4 -2 -7.3Z" fill="${FLESH[i % 5]}" stroke="${FLESH[i % 5]}" stroke-width=".55" stroke-linejoin="round"/><path d="M-.5 -4L-.8 -6.6M.6 -3.6L.8 -5.6" stroke="#F0806F" stroke-width=".28" stroke-linecap="round" opacity=".7"/>`)).join(''));
+const tomato = r => `<circle r="10" fill="#DB3322"/><path d="${SHADE}" fill="#7E0F12" opacity=".5"/>${SHINE}` +
+  turn(r, [0, 72, 144, 216, 288].map(a => turn(a, '<path d="M0 0L1.3 -2.6L0 -6.4L-1.3 -2.6Z" fill="#3C7434"/>')).join('') + '<circle r="1.5" fill="#28532A"/>');
+const lemon = () => `<path d="M-13 0C-11 -1 -10 -9 0 -9C9 -9 10 -2 13 0C10 2 9 9 0 9C-10 9 -11 1 -13 0Z" fill="#F7CB23"/><path d="M13 0C10 2 9 9 0 9C-5 9 -8 6.6 -9.6 4C-4 7 6 6 13 0Z" fill="#CF930A" opacity=".75"/><ellipse cx="-3" cy="-5" rx="4" ry="1.3" transform="rotate(-10)" fill="#fff" opacity=".5"/>`;
+const aubergine = () => `<path d="M-16 -1C-16 -9 -8 -9 0 -7C8 -5 13 -5 13 0C13 5 8 5 0 7C-8 9 -16 8 -16 -1Z" fill="#40204F"/><path d="M-15.5 2C-14 9 -7 8.6 0 7C8 5 13 5 13 0C6 4 -8 6 -15.5 2Z" fill="#1E0C2A" opacity=".7"/><path d="M-12 -4C-8 -7 -2 -5.6 4 -3.8" fill="none" stroke="#B79AC6" stroke-width="1.3" stroke-linecap="round"/><path d="M14 -4.6L7 -5.4L9.6 -2.4L6.4 0L9.6 2.4L7 5.4L14 4.6L15 1.4L19 1L19 -1L15 -1.4Z" fill="#5C8638"/>`;
+const fennel = () => `<path d="M7 -3L18 -6M8 0L19 0M7 3L18 6" stroke="#8DB45A" stroke-width="3" stroke-linecap="round"/><path d="M17 -6L22 -9M17 -6L23 -5M18 0L23 -2M18 0L23 2M17 6L23 5M17 6L22 9" stroke="#3F7F35" stroke-width="1.5" stroke-linecap="round"/><path d="M-11 0C-11 -9 2 -10 9 -4.5L9 4.5C2 10 -11 9 -11 0Z" fill="#EDF4D6"/><path d="M-10 3C-7 9.6 3 8.6 9 4.5L9 2C2 6 -6 6 -10 3Z" fill="#B7CD8C"/><path d="M-9.5 -1.5C-4 -5 3 -5 9 -2.4M-10 .8C-3 -.8 3 -.6 9 .4" fill="none" stroke="#A3BF74" stroke-width=".9"/>`;
+const LEAF = '<path d="M0 4L-1 1L-4.6 1.6L-3.2 -.4L-4.4 -2.6L-1.6 -2L-1.8 -4.4L0 -5.6L1.8 -4.4L1.6 -2L4.4 -2.6L3.2 -.4L4.6 1.6L1 1Z"/>';
+const parsley = rnd => `<circle r="10.5" fill="#1F5227"/>` + Array.from({ length: 9 }, (_, i) =>
+  `<g fill="${['#2F7A35', '#4B9A45', '#3A8A3C'][i % 3]}">${at((i ? 7.6 * Math.cos(i * .785) : 0).toFixed(1), (i ? 7.6 * Math.sin(i * .785) : 0).toFixed(1), 1.05, Math.round(rnd() * 360), LEAF)}</g>`).join('');
+
+// Rows of fruit offset like a packed tray: [xs for even rows], [xs for odd rows], ys
+const packed = (even, odd, ys, draw) => ys.map((y, j) => (j % 2 ? odd : even).map((x, i) => draw(x, y, i, j)).join('')).join('');
+const FILL = {
+  oranges: r => packed([17, 40.5, 64, 87.5], [28.7, 52.2, 75.7], [17, 42, 67], (x, y, i, j) => at(x, y, 1.18, 0, j === 1 && i === 1 ? half(10) : orange(r() * 360 | 0))),
+  tomatoes: r => packed([15, 33.5, 52, 70.5, 89], [24, 42.7, 61.2, 79.8], [15, 33, 51, 69], (x, y) => at(x, y, .95, 0, tomato(r() * 360 | 0))),
+  lemons: r => packed([20, 52, 84], [4, 36, 68, 100], [15, 33, 51, 69], (x, y) => at(x, y, 1.12, (r() - .5) * 36 | 0, lemon())),
+  aubergines: () => packed([28, 77], [30, 79], [16, 33.5, 51, 68.5], (x, y, i, j) => at(x, y, 1.3, j % 2 ? 180 : 0, aubergine())),
+  fennel: () => packed([20, 66], [38, 84], [17, 42, 67], (x, y, i, j) => at(x, y, 1.25, j % 2 ? 180 : 0, fennel())),
+  parsley: r => packed([17, 40.5, 64, 87.5], [17, 40.5, 64, 87.5], [17, 42, 67], (x, y) => at(x, y, 1.12, 0, parsley(r)))
+};
+// A crate seen from above, lined with blue paper.
+const crateTop = id => `<svg viewBox="0 0 104 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#DDB881" d="M0 0H104V84H0Z"/><path fill="#B48748" d="M0 82.6H104V84H0ZM3.6 3.6H100.4V80H3.6Z"/><svg x="5" y="5" width="94" height="74" viewBox="5 5 94 74"><path fill="#8DB9E8" d="M0 0H104V84H0Z"/>${FILL[id](seeded(id.length * 971 + 13))}<path fill="#0E2036" opacity=".16" d="M0 0H104V8H0Z"/></svg></svg>`;
+
+const LIST = [
+  { id: 'oranges', name: 'Blood oranges', pack: '10 kg crate', price: 18.4, kind: 'fruit' },
+  { id: 'tomatoes', name: 'Vine tomatoes', pack: '6 kg crate', price: 14.2, kind: 'vegetables' },
+  { id: 'lemons', name: 'Lemons', pack: '10 kg crate', price: 16.9, kind: 'fruit' },
+  { id: 'aubergines', name: 'Aubergines', pack: '5 kg crate', price: 11.5, kind: 'vegetables' },
+  { id: 'fennel', name: 'Fennel', pack: '8 kg crate', price: 13.8, kind: 'vegetables' },
+  { id: 'parsley', name: 'Flat parsley', pack: '20 bunches', price: 9.6, kind: 'herbs' }
+];
+const $ = id => document.getElementById(id);
+const eur = n => '€' + n.toFixed(2);
+const crates = n => n + (n === 1 ? ' crate' : ' crates');
+const unit = (p, n) => p.id === 'oranges' ? (n >= 10 ? 15.9 : n >= 5 ? 17.2 : 18.4) : p.price;
+
+// The order travels between screens in the link, for example ?o=oranges:6,lemons:2
+const order = {};
+(new URLSearchParams(location.search).get('o') || '').split(',').forEach(s => {
+  const [id, n] = s.split(':');
+  if (LIST.some(p => p.id === id) && +n > 0) order[id] = Math.min(99, Math.floor(+n));
+});
+const query = () => {
+  const s = Object.entries(order).filter(e => e[1]).map(e => e.join(':')).join(',');
+  return s ? '?o=' + s : '';
+};
+
+const PLUS = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+const MINUS = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>';
+$('list').innerHTML = LIST.map(p => {
+  const deal = p.id === 'oranges';
+  const text = `<span class="name">${p.name}</span><span class="cost num"><b>${eur(p.price)}</b> ${p.pack}</span>`;
+  return `<li data-id="${p.id}"><div class="crate">${crateTop(p.id)}</div><div class="row">` +
+    (deal ? `<a class="info" href="product.html">${text}<span class="deal num">10+ at €15.90</span></a>` : `<div class="info">${text}</div>`) +
+    `<div class="step"><button type="button" class="less" aria-label="Remove a crate of ${p.name.toLowerCase()}">${MINUS}</button><output class="num"></output><button type="button" class="more" aria-label="Add a crate of ${p.name.toLowerCase()}">${PLUS}</button></div></div></li>`;
+}).join('');
+
+function drawOrder() {
+  let n = 0, total = 0;
+  LIST.forEach(p => {
+    const k = order[p.id] || 0, li = $('list').querySelector(`[data-id=${p.id}]`);
+    n += k; total += k * unit(p, k);
+    li.querySelector('.less').hidden = li.querySelector('output').hidden = !k;
+    li.querySelector('output').textContent = k;
+    li.querySelector('.more').disabled = k >= 99;
+  });
+  $('cutoff').hidden = n > 0;
+  $('view').hidden = !n;
+  $('view').href = 'order.html' + query();
+  $('sum').textContent = crates(n) + ', ' + eur(total);
+  $('list').querySelector('a.info').href = 'product.html' + query();
+  document.querySelector('.van').href = 'delivery.html' + query();
+  // Keeps the order when coming back to this page; some browsers refuse this on local files.
+  try { history.replaceState(null, '', location.pathname + query()); } catch {}
+}
+$('list').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const id = b.closest('li').dataset.id, p = LIST.find(x => x.id === id);
+  order[id] = Math.max(0, (order[id] || 0) + (b.className === 'more' ? 1 : -1));
+  drawOrder();
+  if (!order[id]) b.closest('li').querySelector('.more').focus({ preventScroll: true });
+  $('live').textContent = `${p.name}: ${crates(order[id])}`;
+});
+
+let kind = '';
+function filter() {
+  const q = $('q').value.trim(), needle = q.toLowerCase();
+  let seen = 0;
+  LIST.forEach(p => {
+    const show = (!kind || p.kind === kind) && p.name.toLowerCase().includes(needle);
+    $('list').querySelector(`[data-id=${p.id}]`).hidden = !show;
+    seen += show;
+  });
+  $('clear').hidden = !q;
+  $('list').hidden = !seen;
+  $('none').hidden = !!seen;
+  $('noneTitle').textContent = `No match for “${q}”`;
+  $('noneText').textContent = kind ? `You are only looking at ${kind}. Try the whole list.` : 'It is not on the market list today.';
+  document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', b.dataset.kind === kind));
+}
+$('q').addEventListener('input', filter);
+$('clear').addEventListener('click', () => { $('q').value = ''; filter(); $('q').focus(); });
+$('reset').addEventListener('click', () => { $('q').value = ''; kind = ''; filter(); });
+document.querySelector('.filters').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) { kind = b.dataset.kind; filter(); }
+});
+drawOrder();
+</script>
+</body>
+</html>

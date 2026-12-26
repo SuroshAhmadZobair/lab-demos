@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Today's market list · Cratefield</title>
+<style>
+:root {
+  --dawn: #cfdffa;      /* early light: the ground behind every header */
+  --dawn-deep: #b7cdf4;
+  --white: #ffffff;
+  --mist: #edf2fc;
+  --line: #d9e2f3;
+  --ink: #131d47;
+  --soft: #4a5680;
+  --crate: #1f43d0;     /* the blue plastic crate: also every action */
+  --crate-dark: #17339f;
+  --red: #b3261e;
+  --tabs: 74px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--dawn);
+  color: var(--ink);
+  font: 400 16px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+button, input, textarea { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+svg { display: block; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--crate); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.app {
+  position: relative;
+  display: flex; flex-direction: column;
+  height: 100vh; height: 100dvh;
+  max-width: 430px; margin: 0 auto;
+  overflow: hidden;
+  background: var(--dawn);
+}
+.scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+h1 { font-size: 27px; line-height: 1.15; font-weight: 800; letter-spacing: -.025em; }
+
+.cta {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; min-height: 54px; padding: 0 20px;
+  border-radius: 12px; background: var(--crate); color: #fff;
+  font-size: 17px; font-weight: 700;
+}
+.cta:active { background: var(--crate-dark); }
+.cta:disabled { background: var(--line); color: var(--soft); cursor: default; }
+
+.stepper { display: flex; align-items: center; height: 44px; border-radius: 10px; background: var(--mist); }
+.stepper button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; color: var(--crate); }
+.stepper button:active { background: var(--dawn); }
+.stepper output { width: 28px; text-align: center; font-size: 17px; font-weight: 700; }
+
+.tabs {
+  flex: none; display: grid; grid-template-columns: repeat(3, 1fr);
+  height: var(--tabs); padding: 6px 12px 16px;
+  background: var(--white); border-top: 1px solid var(--line);
+}
+.tabs a {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  border-radius: 10px; color: var(--soft); font-size: 13px; line-height: 1; font-weight: 600;
+}
+.tabs a[aria-current] { color: var(--crate); font-weight: 700; }
+.tabs b {
+  position: absolute; top: 0; left: calc(50% + 7px);
+  min-width: 20px; height: 18px; padding: 0 5px; border-radius: 9px;
+  background: var(--crate); color: #fff; font-size: 12px; line-height: 18px; text-align: center;
+  box-shadow: 0 0 0 2px var(--white);
+}
+
+.toast {
+  position: absolute; left: 16px; right: 16px; bottom: calc(var(--tabs) + 12px); z-index: 5;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 52px; padding: 4px 8px 4px 16px; border-radius: 12px;
+  background: var(--ink); color: #fff; font-size: 15px;
+}
+.toast button { min-height: 44px; padding: 0 12px; font-weight: 700; color: #c6d6ff; }
+@media (prefers-reduced-motion: no-preference) {
+  .toast { animation: rise .22s cubic-bezier(.2,.8,.3,1); }
+  @keyframes rise { from { transform: translateY(12px); opacity: 0; } }
+}
+
+header { flex: none; padding: 54px 16px 12px; }
+.brand { display: flex; align-items: center; justify-content: space-between; height: 24px; font-size: 14px; color: var(--soft); }
+.brand strong { display: flex; align-items: center; gap: 7px; color: var(--crate); font-size: 17px; font-weight: 800; letter-spacing: -.02em; }
+h1 { margin: 6px 0 12px; }
+.search { position: relative; }
+.search svg { position: absolute; left: 14px; top: 14px; color: var(--soft); pointer-events: none; }
+.search input {
+  width: 100%; height: 48px; padding: 0 14px 0 44px; border: 0; border-radius: 12px;
+  background: var(--white); font-size: 17px; -webkit-appearance: none; appearance: none;
+}
+.search input::placeholder { color: var(--soft); opacity: 1; }
+.filters { display: flex; gap: 8px; margin-top: 10px; }
+.filters button { flex: 1 1 auto; height: 44px; padding: 0 10px; border-radius: 12px; background: var(--dawn-deep); font-size: 15px; font-weight: 600; }
+.filters button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+main { background: var(--white); }
+li { display: flex; align-items: center; gap: 12px; min-height: 87px; padding: 7px 16px; }
+li + li { border-top: 1px solid var(--line); }
+.item { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; }
+.pic { flex: none; width: 80px; }
+.pic svg { width: 80px; height: 60px; }
+.name { display: flex; align-items: center; gap: 3px; font-size: 17px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
+.name svg { color: var(--crate); }
+.unit { font-size: 14px; color: var(--soft); white-space: nowrap; }
+.price { font-size: 17px; font-weight: 700; margin-top: 1px; white-space: nowrap; }
+.price small { font-size: 13px; font-weight: 600; color: var(--crate); margin-left: 4px; }
+.add { flex: none; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; background: var(--crate); color: #fff; }
+.add:active { background: var(--crate-dark); }
+.none { padding: 48px 32px; text-align: center; color: var(--soft); }
+.none button { min-height: 44px; margin-top: 8px; padding: 0 16px; font-weight: 700; color: var(--crate); }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <strong><svg width="22" height="18" viewBox="0 0 22 18" fill="currentColor" aria-hidden="true"><path d="M2 0h18a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2Zm6 3v2h6V3ZM3 8v2.500h16V8Zm0 4.500V15h16v-2.500Z" fill-rule="evenodd"/></svg>Cratefield</strong>
+      <span>Order by 22:00</span>
+    </div>
+    <h1>Today's market list</h1>
+    <div class="search">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m13.500 13.500 4 4"/></svg>
+      <input id="q" type="search" placeholder="Search the list" aria-label="Search the list" autocomplete="off" enterkeyhint="search">
+    </div>
+    <div class="filters" role="group" aria-label="Filter the list">
+      <button data-type="all" aria-pressed="true">All</button>
+      <button data-type="fruit" aria-pressed="false">Fruit</button>
+      <button data-type="vegetables" aria-pressed="false">Vegetables</button>
+      <button data-type="herbs" aria-pressed="false">Herbs</button>
+    </div>
+  </header>
+  <main class="scroll">
+    <ul id="list"></ul>
+    <div class="none" id="none" hidden><p></p><button>Show the whole list</button></div>
+  </main>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <nav class="tabs" aria-label="Main"></nav>
+</div>
+<script>
+/* ---------- data shared by the Cratefield screens ---------- */
+const PRODUCTS = {
+  oranges:    { name: 'Blood oranges', unit: '10 kg crate',      type: 'fruit',      price: 18.40, tiers: [[1, 18.40], [5, 17.20], [10, 15.90]] },
+  tomatoes:   { name: 'Vine tomatoes', unit: '6 kg crate',       type: 'vegetables', price: 14.20 },
+  lemons:     { name: 'Lemons',        unit: '10 kg crate',      type: 'fruit',      price: 16.90 },
+  aubergines: { name: 'Aubergines',    unit: '5 kg crate',       type: 'vegetables', price: 11.50 },
+  fennel:     { name: 'Fennel',        unit: '8 kg crate',       type: 'vegetables', price: 13.80 },
+  parsley:    { name: 'Flat parsley',  unit: 'crate of 20 bunches', type: 'herbs',   price: 9.60 }
+};
+const euro = n => '€' + n.toFixed(2);
+const crates = n => n + (n === 1 ? ' crate' : ' crates');
+const priceFor = (id, qty) => {
+  const p = PRODUCTS[id];
+  return p.tiers ? p.tiers.reduce((best, [from, price]) => qty >= from ? price : best, p.price) : p.price;
+};
+
+/* The order travels between screens for as long as this tab is open. */
+const KEY = 'cratefield';
+const store = {
+  touched: false, placed: false, window: '06:00-07:00',
+  items: { oranges: 6, tomatoes: 3, lemons: 2, parsley: 4 }
+};
+try { Object.assign(store, JSON.parse(sessionStorage.getItem(KEY)) || {}); } catch (e) {}
+const save = () => { store.touched = true; try { sessionStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+const crateCount = () => Object.values(store.items).reduce((a, b) => a + b, 0);
+const setQty = (id, n) => { if (n > 0) store.items[id] = n; else delete store.items[id]; store.placed = false; save(); };
+
+/* ---------- icons ---------- */
+const stroke = (d, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  plus: stroke('<path d="M10 4v12M4 10h12"/>'),
+  minus: stroke('<path d="M4 10h12"/>'),
+  bin: stroke('<path d="M3.5 5.5h13M8 5V3h4v2M5.5 5.5l.8 11h7.4l.8-11"/>'),
+  back: stroke('<path d="M12.5 4 6.5 10l6 6"/>', 22),
+  next: stroke('<path d="m7.5 5 5 5-5 5"/>', 14),
+  tick: stroke('<path d="m4 10.5 4 4 8-9"/>')
+};
+
+/* ---------- produce, drawn on a 100 x 100 tile ---------- */
+const leaf = (x, y, r, c) => `<g fill="${c}"><circle cx="${x}" cy="${y - r * .7}" r="${r * .72}"/><circle cx="${x - r * .8}" cy="${y + r * .3}" r="${r * .66}"/><circle cx="${x + r * .8}" cy="${y + r * .3}" r="${r * .66}"/></g>`;
+const spokes = Array.from({ length: 10 }, (_, i) => {
+  const a = i * Math.PI / 5, b = a + .5, r = 37, p = (t, k) => (50 + Math.cos(t) * k).toFixed(1) + ' ' + (50 + Math.sin(t) * k).toFixed(1);
+  return `<path d="M${p((a + b) / 2, 7)}L${p(a, r - 3)}Q${p((a + b) / 2, r + 5)} ${p(b, r - 3)}Z" fill="${['#8c0f2c', '#b01c33', '#9b1430', '#c5342f'][i % 4]}"/>`;
+}).join('');
+const ART = {
+  oranges: '<circle cx="50" cy="50" r="49" fill="#ea5f1e"/><path d="M92 25A49 49 0 1 1 14 83 46 46 0 0 0 92 25Z" fill="#c43a19"/><path d="M22 34a34 34 0 0 1 22-16" stroke="#ff9d5c" stroke-width="7" stroke-linecap="round" fill="none"/><path d="m50 41 3 6 6 1-5 4 2 7-6-4-6 4 2-7-5-4 6-1Z" fill="#5d7a2c"/>',
+  half: `<circle cx="50" cy="50" r="49" fill="#ea5f1e"/><circle cx="50" cy="50" r="44" fill="#fde9d3"/>${spokes}<circle cx="50" cy="50" r="4" fill="#fde9d3"/>`,
+  tomatoes: '<circle cx="50" cy="50" r="49" fill="#d92a1f"/><path d="M92 25A49 49 0 1 1 14 83 46 46 0 0 0 92 25Z" fill="#a81616"/><path d="M20 38a34 34 0 0 1 18-20" stroke="#ff8a76" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M50 50 44 22M50 50l27-10M50 50l17 23M50 50 32 73M50 50 23 41" stroke="#3f7a2a" stroke-width="8" stroke-linecap="round"/><path d="M50 50 66 8" stroke="#6a9a3c" stroke-width="7" stroke-linecap="round"/>',
+  lemons: '<path d="M2 50c5-2 8-6 13-13C24 23 36 16 51 16c17 0 28 9 35 21 4 7 7 11 12 13-5 2-8 6-12 13-7 12-18 21-35 21-15 0-27-7-36-21C10 56 7 52 2 50Z" fill="#f7cc1d"/><path d="M98 50c-5 2-8 6-12 13-7 12-18 21-35 21-14 0-25-6-34-18 30 10 55 0 69-29 4 7 7 11 12 13Z" fill="#dba50c"/><path d="M28 36c6-6 13-9 21-9" stroke="#fff0a0" stroke-width="6" stroke-linecap="round" fill="none"/>',
+  aubergines: '<path d="M50 14c14 0 17 12 20 26 3 13 11 21 11 34 0 16-14 26-31 26S19 90 19 74c0-13 8-21 11-34 3-14 6-26 20-26Z" fill="#43194f"/><path d="M36 42c-2 12-9 20-8 32" stroke="#93659f" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M50 0v12" stroke="#5f8a34" stroke-width="10"/><path d="M29 24c4-11 12-15 21-15s17 4 21 15l-11-3-4 11-6-10-6 10-4-11Z" fill="#6f9c3f"/>',
+  fennel: '<g stroke="#7fb04f" stroke-width="9" stroke-linecap="round"><path d="M50 50V14M40 52 24 18M60 52l16-34"/></g><g stroke="#4c8a34" stroke-width="4" stroke-linecap="round" fill="none"><path d="M24 20 12 14M24 20l-3-14M24 24l10-14M50 16 42 3M50 16l8-13M50 18V2M76 20l12-6M76 20l3-14M76 24 66 10"/></g><path d="M50 40c8 0 14 3 20 9 10 8 18 16 18 28 0 15-16 21-38 21s-38-6-38-21c0-12 8-20 18-28 6-6 12-9 20-9Z" fill="#eef4dc"/><path d="M50 98c22 0 38-6 38-21 0-8-4-15-10-21 0 18-8 32-28 42Z" fill="#cfe0b0"/><path d="M50 46v48M36 50c-8 14-9 28-2 42M64 50c8 14 9 28 2 42" stroke="#a9c583" stroke-width="3" fill="none" stroke-linecap="round"/>',
+  parsley: '<g stroke="#8dbb58" stroke-width="5" stroke-linecap="round"><path d="M46 60 34 97M49 60l-5 38M51 60l3 38M54 60l11 37"/></g>'
+    + leaf(24, 48, 17, '#23682f') + leaf(76, 48, 17, '#23682f') + leaf(50, 52, 18, '#1d5a29') + leaf(34, 28, 17, '#2f8139') + leaf(66, 28, 17, '#2f8139') + leaf(50, 18, 15, '#45993f') + leaf(50, 40, 15, '#45993f')
+    + '<path d="M38 74h23" stroke="#1f43d0" stroke-width="8" stroke-linecap="round"/>'
+};
+/* rows, columns, tile size and turn for each kind of produce */
+const PACK = {
+  oranges: [3, 4, 27, 22], tomatoes: [3, 4, 27, 35], lemons: [3, 4, 30, 35],
+  aubergines: [2, 5, 40, 14], fennel: [2, 4, 38, 10], parsley: [2, 4, 39, 12]
+};
+/* A crate seen from above, as it stands on the market floor. */
+function crateSVG(id, o = {}) {
+  const w = o.w || 120, h = o.h || 90, [rows, cols, size, turn] = o.pack || PACK[id], halves = o.halves || [], rim = o.rim || 8;
+  const iw = w - rim * 2, ih = h - rim * 2, uid = 'c' + id + w;
+  let art = '', n = 0;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++, n++) {
+    const jx = ((n * 37) % 5 - 2) * size / 60, jy = ((n * 23) % 5 - 2) * size / 60;
+    const x = rim + iw * (c + .5) / cols + jx, y = rim + ih * (r + .5) / rows + jy;
+    const t = ((n * 53) % 11 - 5) / 5 * turn;
+    art += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${t.toFixed(0)}) scale(${size / 100}) translate(-50 -50)">${ART[halves.includes(n) ? 'half' : id]}</g>`;
+  }
+  const slot = w * .14;
+  return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs><clipPath id="${uid}"><rect x="${rim}" y="${rim}" width="${iw}" height="${ih}" rx="${rim * .5}"/></clipPath></defs>
+    <rect width="${w}" height="${h}" rx="${rim}" fill="#1f43d0"/><rect x="${rim * .28}" y="${rim * .28}" width="${w - rim * .56}" height="${h - rim * .56}" rx="${rim * .8}" fill="none" stroke="#6f8cf0" stroke-width="${rim * .16}"/>
+    <g fill="#17339f"><rect x="${w / 2 - slot}" y="${rim * .36}" width="${slot * 2}" height="${rim * .36}" rx="${rim * .18}"/><rect x="${w / 2 - slot}" y="${h - rim * .72}" width="${slot * 2}" height="${rim * .36}" rx="${rim * .18}"/></g>
+    <g clip-path="url(#${uid})"><rect x="${rim}" y="${rim}" width="${iw}" height="${ih}" fill="#101a45"/>${art}</g></svg>`;
+}
+
+/* ---------- tab bar ---------- */
+function drawTabs(current) {
+  const el = document.querySelector('.tabs');
+  if (!el) return;
+  const n = crateCount();
+  const tab = (key, href, label, icon, extra = '') => `<a href="${href}"${key === current ? ' aria-current="page"' : ''}>${icon}<span>${label}</span>${extra}</a>`;
+  el.innerHTML =
+    tab('market', 'catalogue.html', 'Market', stroke('<path d="M3 8h14l-1.4 8.5H4.400zM6 8l2.500-5M14 8l-2.500-5"/>', 24)) +
+    tab('order', 'order.html', 'Order', stroke('<path d="M4.500 2.500h11v15l-2.700-1.700L10 17.500l-2.800-1.700-2.700 1.700zM7.500 7h5M7.500 10.500h5"/>', 24), n ? `<b>${n}<span class="sr"> crates</span></b>` : '') +
+    tab('delivery', 'delivery.html', 'Delivery', stroke('<path d="M5 14.500H2v-9h10v9H8.500M12 8h3.500L18 11v3.500h-1M12 14.500h1.500"/><circle cx="6.700" cy="15" r="1.700"/><circle cx="15.200" cy="15" r="1.700"/>', 24));
+}
+let toastTimer;
+function toast(text, action, fn) {
+  const el = document.getElementById('toast');
+  el.innerHTML = '';
+  el.append(Object.assign(document.createElement('span'), { textContent: text }));
+  if (action) el.append(Object.assign(document.createElement('button'), { textContent: action, onclick: () => { el.hidden = true; fn(); } }));
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 5000);
+}
+
+/* ---------- market list ---------- */
+const list = document.getElementById('list'), q = document.getElementById('q'), none = document.getElementById('none');
+let type = 'all';
+
+function control(id) {
+  const p = PRODUCTS[id], n = store.items[id] || 0;
+  if (!n) return `<button class="add" data-id="${id}" data-d="1" aria-label="Add a crate of ${p.name}">${ICON.plus}</button>`;
+  return `<div class="stepper"><button data-id="${id}" data-d="-1" aria-label="One crate fewer of ${p.name}">${ICON.minus}</button><output aria-label="${crates(n)} in your order">${n}</output><button data-id="${id}" data-d="1" aria-label="Add a crate of ${p.name}">${ICON.plus}</button></div>`;
+}
+function price(id) {
+  const n = store.items[id] || 0, now = priceFor(id, n), base = PRODUCTS[id].price;
+  return euro(base) + (now < base ? `<small>${euro(now)} for ${n}</small>` : '');
+}
+function draw() {
+  const term = q.value.trim().toLowerCase();
+  const ids = Object.keys(PRODUCTS).filter(id => (type === 'all' || PRODUCTS[id].type === type) && PRODUCTS[id].name.toLowerCase().includes(term));
+  list.innerHTML = ids.map(id => {
+    const p = PRODUCTS[id], open = id === 'oranges';
+    const body = `<span class="pic">${crateSVG(id)}</span><div><div class="name">${p.name}${open ? ICON.next : ''}</div><div class="unit">${p.unit.replace('crate of ', '')}</div><div class="price">${price(id)}</div></div>`;
+    return `<li data-row="${id}">${open ? `<a class="item" href="product.html">${body}</a>` : `<div class="item">${body}</div>`}<div class="ctl">${control(id)}</div></li>`;
+  }).join('');
+  none.hidden = ids.length > 0;
+  none.querySelector('p').textContent = term ? `No “${q.value.trim()}” ${type === 'all' ? 'on today’s list' : 'under ' + type + ' today'}.` : 'Nothing here today.';
+}
+list.addEventListener('click', e => {
+  const b = e.target.closest('button[data-id]');
+  if (!b) return;
+  const { id, d } = b.dataset, n = Math.min(99, (store.items[id] || 0) + Number(d)), row = b.closest('li');
+  setQty(id, n);
+  row.querySelector('.ctl').innerHTML = control(id);
+  row.querySelector('.price').innerHTML = price(id);
+  (row.querySelector(`button[data-d="${d}"]`) || row.querySelector('button')).focus({ preventScroll: true });
+  drawTabs('market');
+});
+document.querySelector('.filters').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  type = b.dataset.type;
+  document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  draw();
+});
+q.addEventListener('input', draw);
+none.querySelector('button').onclick = () => { q.value = ''; document.querySelector('[data-type=all]').click(); };
+draw();
+drawTabs('market');
+</script>
+</body>
+</html>

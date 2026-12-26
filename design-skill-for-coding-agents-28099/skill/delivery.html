@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#D9E6F3">
+<title>Your delivery | Cratefield</title>
+<style>
+:root {
+  --paper: #CFE2F5; --ink: #0E2036; --muted: #46596F; --line: #CBD7E4; --white: #fff;
+  --accent: #1450B5; --accent-press: #0D3C8C; --wash: #E8F0F9; --r: 6px;
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+body {
+  font: 400 16px/1.3 -apple-system, "SF Pro Text", Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink); -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased;
+}
+main { max-width: 480px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; background: var(--white); display: flex; flex-direction: column; }
+button, input, textarea { font: inherit; color: inherit; }
+button { border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
+a { color: var(--accent); }
+svg { display: block; }
+h1, h2 { font-weight: 700; text-wrap: balance; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 20px;
+  border-radius: var(--r); background: var(--accent); color: var(--white); font-weight: 700; font-size: 17px; text-decoration: none;
+}
+.btn:active { background: var(--accent-press); }
+.btn.quiet { background: var(--wash); color: var(--accent); }
+.btn.quiet:active { background: var(--paper); }
+.btn:disabled { background: var(--wash); color: var(--muted); cursor: default; }
+.foot { position: sticky; bottom: 0; background: var(--white); border-top: 1px solid var(--line); padding: 12px 16px max(20px, env(safe-area-inset-bottom)); z-index: 2; }
+.map { position: relative; flex: 1 0 280px; overflow: hidden; background: #D9E6F3; }
+.map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map text { font: 700 14px/1 -apple-system, "SF Pro Text", Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+.back { position: absolute; left: 16px; top: 54px; display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 14px 0 8px; border-radius: var(--r); background: var(--white); font-weight: 700; text-decoration: none; }
+.body { padding: 16px 16px 14px; }
+.eta { display: flex; justify-content: space-between; align-items: flex-end; }
+h1 { font-size: 16px; line-height: 20px; }
+h1 b { display: block; font-size: 44px; line-height: 46px; letter-spacing: -.03em; }
+.eta p { text-align: right; line-height: 22px; padding-bottom: 4px; color: var(--muted); }
+.eta strong { color: var(--ink); display: block; }
+.steps { list-style: none; padding: 0; display: flex; gap: 4px; margin-top: 14px; }
+.steps li { flex: 1 1 auto; border-top: 5px solid var(--line); padding-top: 7px; font-size: 14px; line-height: 18px; color: var(--muted); white-space: nowrap; }
+.steps .past { border-color: var(--accent); color: var(--ink); }
+.steps .now { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.load { margin-top: 16px; }
+.load svg { width: 100%; max-height: 100px; }
+.load p { margin-top: 8px; font-size: 15px; line-height: 21px; color: var(--muted); }
+.load strong { color: var(--ink); }
+.foot .btn { width: 100%; }
+.sent { text-align: center; padding-bottom: 10px; font-size: 15px; }
+dialog { width: 100%; max-width: 480px; margin: auto auto 0; border: 0; padding: 20px 16px max(20px, env(safe-area-inset-bottom)); background: var(--white); color: var(--ink); max-height: 90dvh; overflow: auto; }
+dialog::backdrop { background: rgba(14, 32, 54, .55); }
+dialog h2 { font-size: 22px; line-height: 28px; }
+fieldset { border: 0; padding: 0; margin-top: 8px; min-width: 0; }
+.pick { display: flex; align-items: center; gap: 12px; min-height: 50px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.pick input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); flex: none; }
+.note { display: block; margin-top: 16px; font-weight: 700; }
+.note span { font-weight: 400; color: var(--muted); }
+textarea { display: block; width: 100%; height: 76px; margin-top: 6px; padding: 10px 12px; border: 1px solid #7E95AD; border-radius: var(--r); resize: none; font-weight: 400; background: var(--white); }
+.err { margin-top: 12px; font-weight: 700; }
+.acts { display: flex; gap: 8px; margin-top: 16px; }
+.acts .btn { flex: 1; }
+</style>
+</head>
+<body>
+<main>
+  <div class="map">
+    <svg viewBox="0 0 390 430" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Route map. The van has two stops to make, then your kitchen is the third.">
+      <path fill="#D9E6F3" d="M-200 -200H600V700H-200Z"/>
+      <path fill="#CBDFCB" d="M262 100L400 78V158L272 182Z"/>
+      <path fill="#CBDFCB" d="M-10 266L82 249L104 348L-10 376Z"/>
+      <path fill="none" stroke="#A9C9E8" stroke-width="34" d="M150 480C190 392 330 410 420 346"/>
+      <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke-width="5" d="M-10 184L89 165M89 165L240 145M150 220L130 100M150 220L172 349M200 210L214 339M-10 320L112 312M112 312L268 272M330 185L352 310M330 185L312 76M268 272L400 244M30 114L20 -10M320 75L330 -10M30 242L46 380L52 460M340 313L372 460"/>
+        <path stroke-width="13" d="M-10 392L120 360L400 300M120 360L96 230L70 -10M-10 250L96 230L250 200L400 172M212 -10L226 90L250 200L276 326L306 460M-10 120L226 90L400 62"/>
+        <path stroke="#8BA2BA" stroke-width="6" d="M-10 392L60 374.800"/>
+        <path stroke="#1450B5" stroke-width="7" d="M60 374.800L120 360L96 230L250 200L330 185"/>
+      </g>
+      <g font-weight="700" text-anchor="middle">
+        <g transform="translate(107 290)"><circle r="14" fill="#fff" stroke="#1450B5" stroke-width="4"/><text y="5" fill="#0E2036">1</text></g>
+        <g transform="translate(180 213.600)"><circle r="14" fill="#fff" stroke="#1450B5" stroke-width="4"/><text y="5" fill="#0E2036">2</text></g>
+        <g transform="translate(330 185)"><circle r="19" fill="#1450B5" stroke="#fff" stroke-width="4"/><text y="5" fill="#fff">3</text></g>
+        <text x="330" y="226" fill="#0E2036" stroke="#D9E6F3" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Your kitchen</text>
+      </g>
+      <g transform="translate(58 375.300) rotate(-13.800)">
+        <path fill="#0E2036" opacity=".22" d="M-25 -10H27V17H-25Z"/>
+        <path fill="#fff" stroke="#0E2036" stroke-width="2.500" stroke-linejoin="round" d="M-27 -13H10V13H-27Z"/>
+        <path fill="#1450B5" stroke="#0E2036" stroke-width="2.500" stroke-linejoin="round" d="M10 -12H20Q27 -12 27 -5V5Q27 12 20 12H10Z"/>
+        <path fill="#CFE2F5" d="M15 -8H19V8H15Z"/>
+        <path stroke="#CBD7E4" stroke-width="1.500" d="M-18 -11V11M-9 -11V11M0 -11V11"/>
+      </g>
+    </svg>
+    <a class="back" href="catalogue.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Market list</a>
+  </div>
+  <div class="body">
+    <div class="eta">
+      <h1>Expected <b class="num">06:20</b></h1>
+      <p><strong>3 stops away</strong>Noor is driving</p>
+    </div>
+    <ol class="steps" aria-label="Delivery progress">
+      <li class="past">Picked<span class="vh">, done</span></li>
+      <li class="past">Loaded<span class="vh">, done</span></li>
+      <li class="now" aria-current="step">On the road</li>
+      <li>Delivered</li>
+    </ol>
+    <div class="load">
+      <div id="stack"></div>
+      <p><strong>15 crates:</strong> 6 blood oranges, 3 vine tomatoes, 2 lemons, 4 flat parsley</p>
+    </div>
+  </div>
+  <div class="foot">
+    <p class="sent" id="sent" role="status" hidden></p>
+    <button class="btn quiet" id="report" type="button">Report a problem</button>
+  </div>
+</main>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <form id="form" novalidate>
+    <h2 id="sheetTitle">What is the problem?</h2>
+    <fieldset aria-labelledby="sheetTitle">
+      <label class="pick"><input type="radio" name="p" value="Nobody can receive at 06:20">Nobody can receive at 06:20</label>
+      <label class="pick"><input type="radio" name="p" value="Crates missing">Crates missing</label>
+      <label class="pick"><input type="radio" name="p" value="Damaged produce">Damaged produce</label>
+      <label class="pick"><input type="radio" name="p" value="Something else">Something else</label>
+    </fieldset>
+    <label class="note">Details <span>(optional)</span><textarea id="note"></textarea></label>
+    <p class="err" id="err" role="alert" hidden></p>
+    <div class="acts">
+      <button class="btn quiet" type="button" id="cancel">Cancel</button>
+      <button class="btn" type="submit">Send report</button>
+    </div>
+  </form>
+</dialog>
+<script>
+// Crates seen from the side, stacked three high on a pallet. One box per crate ordered.
+const SIDE = { oranges: '#EC7A1C', tomatoes: '#DB3322', lemons: '#F7CB23', aubergines: '#40204F', fennel: '#DDEBB8', parsley: '#3A8A3C' };
+function pallet(lines) {
+  const all = lines.flatMap(([id, n]) => Array(n).fill(id));
+  if (!all.length) return '';
+  const cols = Math.ceil(all.length / 3), w = Math.min(66, 350 / cols), x0 = (358 - cols * w) / 2;
+  const box = (id, i) => {
+    const x = x0 + Math.floor(i / 3) * w, y = 58 - (i % 3) * 29, n = Math.max(1, Math.round(w / 11)), r = (w - 4) / n / 2;
+    const fruit = Array.from({ length: n }, (_, k) => `<circle cx="${(x + 2 + r + k * 2 * r).toFixed(1)}" cy="${y + 8}" r="${(r + .4).toFixed(1)}"/>`).join('');
+    return `<g fill="${SIDE[id]}">${fruit}</g><path fill="#DDB881" d="M${x + .7} ${y + 9}h${w - 1.4}v19h${1.4 - w}z"/><path fill="#B48748" d="M${x + .7} ${y + 17.5}h${w - 1.4}v2h${1.4 - w}zM${x + .7} ${y + 26.5}h${w - 1.4}v1.5h${1.4 - w}z"/>`;
+  };
+  const W = cols * w;
+  return `<svg viewBox="0 0 358 100" aria-hidden="true">${all.map(box).join('')}<path fill="#9C7238" d="M${x0 - 4} 87h${W + 8}v4h${-W - 8}z"/><path fill="#7C5827" d="M${x0} 91h${Math.min(14, W / 4)}v8h${-Math.min(14, W / 4)}zM${x0 + W / 2 - Math.min(7, W / 8)} 91h${Math.min(14, W / 4)}v8h${-Math.min(14, W / 4)}zM${x0 + W - Math.min(14, W / 4)} 91h${Math.min(14, W / 4)}v8h${-Math.min(14, W / 4)}z"/></svg>`;
+}
+
+const $ = id => document.getElementById(id);
+$('stack').innerHTML = pallet([['oranges', 6], ['tomatoes', 3], ['lemons', 2], ['parsley', 4]]);
+
+document.querySelector('.back').href = 'catalogue.html' + location.search; // keep tomorrow's order in the link
+
+const fail = text => { $('err').textContent = text; $('err').hidden = !text; };
+$('report').addEventListener('click', () => { fail(''); $('sheet').showModal(); });
+$('cancel').addEventListener('click', () => $('sheet').close());
+$('sheet').addEventListener('click', e => { if (e.target === $('sheet')) $('sheet').close(); });
+$('form').addEventListener('change', () => fail(''));
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const pick = $('form').elements.p.value;
+  if (!pick) return fail('Choose what went wrong first.');
+  if (pick === 'Something else' && !$('note').value.trim()) { fail('Add a few details so we know what to fix.'); return $('note').focus(); }
+  $('sheet').close();
+  $('form').reset();
+  $('sent').textContent = `Report sent: ${pick.replace(/^[A-Z]/, c => c.toLowerCase())}.`;
+  $('sent').hidden = false;
+  $('report').textContent = 'Report another problem';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cratefield, through the glass</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stage" aria-label="Scrolling phone screens under a glass lens. Move the lens to see each screen as built with the skill." role="img"></canvas>
+<div class="side">
+  <h1>Same brief. <br>Same model. <br><b>Inside the glass, <br>with the skill.</b></h1>
+  <nav aria-label="Open a screen">
+    <button data-open="0">Catalogue</button>
+    <button data-open="1">Product</button>
+    <button data-open="2">Order</button>
+    <button data-open="3">Delivery</button>
+  </nav>
+</div>
+<dialog id="pair" aria-label="Screen without and with the skill">
+  <div class="bar">
+    <div class="tabs" role="group" aria-label="Screen">
+      <button data-tab="0">Catalogue</button><button data-tab="1">Product</button><button data-tab="2">Order</button><button data-tab="3">Delivery</button>
+    </div>
+    <button class="close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg></button>
+  </div>
+  <div class="which" role="group" aria-label="Version"><button data-which="plain">Without</button><button data-which="skill">With skill</button></div>
+  <div class="phones">
+    <figure data-side="plain"><figcaption>Without</figcaption><div class="slot"><div class="phone"><iframe title="Without the skill"></iframe><i class="status"></i></div></div></figure>
+    <figure data-side="skill"><figcaption>With skill</figcaption><div class="slot"><div class="phone"><iframe title="With the skill"></iframe><i class="status"></i></div></div></figure>
+  </div>
+</dialog>
+<script src="screens.js"></script>
+<script src="lens.js"></script>
+</body>
+</html>

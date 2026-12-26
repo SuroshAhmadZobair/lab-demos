@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#CFE2F5">
+<title>Blood oranges | Cratefield</title>
+<style>
+:root {
+  --paper: #CFE2F5; --ink: #0E2036; --muted: #46596F; --line: #CBD7E4; --white: #fff;
+  --accent: #1450B5; --accent-press: #0D3C8C; --wash: #E8F0F9; --r: 6px;
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+body {
+  font: 400 16px/1.3 -apple-system, "SF Pro Text", Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink); -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased;
+}
+main { max-width: 480px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; background: var(--white); display: flex; flex-direction: column; }
+button, input, textarea { font: inherit; color: inherit; }
+button { border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
+a { color: var(--accent); }
+svg { display: block; }
+h1, h2 { font-weight: 700; text-wrap: balance; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 20px;
+  border-radius: var(--r); background: var(--accent); color: var(--white); font-weight: 700; font-size: 17px; text-decoration: none;
+}
+.btn:active { background: var(--accent-press); }
+.btn.quiet { background: var(--wash); color: var(--accent); }
+.btn.quiet:active { background: var(--paper); }
+.btn:disabled { background: var(--wash); color: var(--muted); cursor: default; }
+.foot { position: sticky; bottom: 0; background: var(--white); border-top: 1px solid var(--line); padding: 12px 16px max(20px, env(safe-area-inset-bottom)); z-index: 2; }
+.hero { position: relative; height: clamp(250px, calc(100vh - 412px), 470px); height: clamp(250px, calc(100dvh - 412px), 470px); overflow: hidden; background: var(--paper); flex: none; }
+.hero > svg { position: absolute; left: 0; top: 0; width: 100%; height: 480px; }
+.back { position: absolute; left: 6px; top: 50px; z-index: 1; display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 12px 0 6px; font-weight: 700; text-decoration: none; }
+.rail { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; background: #DDB881; border-top: 2px solid #F0D3A6; border-bottom: 3px solid #B48748; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; color: #5A3A10; font-weight: 700; font-size: 15px; }
+.body { flex: 1; padding: 16px 16px 14px; }
+h1 { font-size: 28px; line-height: 34px; letter-spacing: -.02em; }
+.facts { color: var(--muted); line-height: 22px; }
+h2 { font-size: 16px; line-height: 20px; }
+.tiers { margin-top: 20px; }
+.tiers div { display: flex; gap: 6px; margin-top: 8px; }
+.tiers button { flex: 1; min-height: 64px; border-radius: var(--r); background: var(--wash); text-align: left; padding: 0 12px; }
+.tiers span { display: block; font-size: 14px; line-height: 19px; color: var(--muted); }
+.tiers b { display: block; font-size: 20px; line-height: 25px; }
+.tiers button[aria-pressed=true] { background: var(--ink); color: var(--white); }
+.tiers button[aria-pressed=true] span { color: var(--paper); }
+.qty { display: flex; align-items: center; justify-content: space-between; margin-top: 22px; }
+.qty label { font-weight: 700; line-height: 20px; }
+.qty p { color: var(--muted); font-size: 15px; line-height: 21px; }
+.step { display: flex; gap: 6px; flex: none; }
+.step button { width: 52px; height: 52px; border-radius: var(--r); background: var(--wash); color: var(--accent); display: grid; place-items: center; }
+.step button:active { background: var(--paper); }
+.step button:disabled { color: #8698AB; cursor: default; }
+.step input { width: 56px; height: 52px; border: 1px solid #7E95AD; border-radius: var(--r); text-align: center; font-size: 22px; font-weight: 700; background: var(--white); padding: 0; appearance: textfield; -moz-appearance: textfield; }
+.hint { margin-top: 10px; font-size: 15px; line-height: 20px; }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.total b { display: block; font-size: 26px; line-height: 30px; letter-spacing: -.01em; }
+.total span { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.foot .btn { flex: 0 1 196px; padding: 0 12px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <svg id="art" viewBox="0 0 390 480" preserveAspectRatio="xMidYMin slice" role="img" aria-label="A crate of blood oranges, two cut open to show dark red flesh"></svg>
+    <a class="back" id="back" href="catalogue.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Market list</a>
+    <div class="rail" aria-hidden="true"><span>Cratefield</span><span>Sicily</span></div>
+  </div>
+  <div class="body">
+    <h1>Blood oranges</h1>
+    <p class="facts">10 kg crate from Sicily, about 55 pieces</p>
+    <div class="tiers">
+      <h2 id="ppc">Price per crate</h2>
+      <div role="group" aria-labelledby="ppc" class="num">
+        <button type="button" data-from="1"><span>1-4 crates</span><b>€18.40</b></button>
+        <button type="button" data-from="5"><span>5-9 crates</span><b>€17.20</b></button>
+        <button type="button" data-from="10"><span>10 or more</span><b>€15.90</b></button>
+      </div>
+    </div>
+    <div class="qty">
+      <div><label for="n">Crates</label><p class="num" id="weight"></p></div>
+      <div class="step">
+        <button type="button" id="less" aria-label="One crate fewer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <input id="n" class="num" inputmode="numeric" maxlength="2" value="1" autocomplete="off">
+        <button type="button" id="more" aria-label="One crate more"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+    </div>
+    <p class="hint num" id="hint" role="status"></p>
+  </div>
+  <div class="foot">
+    <div class="total num" aria-live="polite"><b id="total"></b><span id="each"></span></div>
+    <button class="btn" id="add" type="button">Add to order</button>
+    <a class="btn" id="view" href="order.html" hidden>View order</a>
+  </div>
+</main>
+<script>
+// Produce drawings. Each fruit is drawn around 0,0 at a radius of about 10.
+const at = (x, y, k, r, s) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${s}</g>`;
+const turn = (r, s) => `<g transform="rotate(${r})">${s}</g>`;
+const seeded = s => () => (s = s * 16807 % 2147483647) / 2147483647;
+const SHADE = 'M8.66 -5A10 10 0 0 1 -5 8.66A12.5 12.5 0 0 0 8.66 -5Z';
+const SHINE = '<ellipse rx="2.6" ry="1.4" transform="translate(-4.4 -5) rotate(-42)" fill="#fff" opacity=".42"/>';
+
+const orange = r => `<circle r="10" fill="#EC7A1C"/>` +
+  turn(r, `<path d="M-9 -2C-6 -9 3 -10 6 -6C8 -2 2 0 -1 3C-5 7 -9 4 -9 -2Z" fill="#C5341A" opacity=".55"/><path d="M4 2.2L5 3.4L6.5 3.2L5.7 4.5L6.3 5.9L4.8 5.5L3.7 6.6L3.6 5.1L2.2 4.4L3.6 3.8Z" fill="#5F7328"/>`) +
+  `<path d="${SHADE}" fill="#8F2A0C" opacity=".42"/>${SHINE}`;
+const FLESH = ['#A5142C', '#C4243B', '#8C1027', '#B81C34', '#D03A44'];
+const half = r => `<circle r="10" fill="#EC7A1C"/><circle r="9.1" fill="#FFE6C9"/>` + turn(r,
+  Array.from({ length: 10 }, (_, i) => turn(i * 36, `<path d="M0 -1.5L2 -7.3Q0 -8.4 -2 -7.3Z" fill="${FLESH[i % 5]}" stroke="${FLESH[i % 5]}" stroke-width=".55" stroke-linejoin="round"/><path d="M-.5 -4L-.8 -6.6M.6 -3.6L.8 -5.6" stroke="#F0806F" stroke-width=".28" stroke-linecap="round" opacity=".7"/>`)).join(''));
+const tomato = r => `<circle r="10" fill="#DB3322"/><path d="${SHADE}" fill="#7E0F12" opacity=".5"/>${SHINE}` +
+  turn(r, [0, 72, 144, 216, 288].map(a => turn(a, '<path d="M0 0L1.3 -2.6L0 -6.4L-1.3 -2.6Z" fill="#3C7434"/>')).join('') + '<circle r="1.5" fill="#28532A"/>');
+const lemon = () => `<path d="M-13 0C-11 -1 -10 -9 0 -9C9 -9 10 -2 13 0C10 2 9 9 0 9C-10 9 -11 1 -13 0Z" fill="#F7CB23"/><path d="M13 0C10 2 9 9 0 9C-5 9 -8 6.6 -9.6 4C-4 7 6 6 13 0Z" fill="#CF930A" opacity=".75"/><ellipse cx="-3" cy="-5" rx="4" ry="1.3" transform="rotate(-10)" fill="#fff" opacity=".5"/>`;
+const aubergine = () => `<path d="M-16 -1C-16 -9 -8 -9 0 -7C8 -5 13 -5 13 0C13 5 8 5 0 7C-8 9 -16 8 -16 -1Z" fill="#40204F"/><path d="M-15.5 2C-14 9 -7 8.6 0 7C8 5 13 5 13 0C6 4 -8 6 -15.5 2Z" fill="#1E0C2A" opacity=".7"/><path d="M-12 -4C-8 -7 -2 -5.6 4 -3.8" fill="none" stroke="#B79AC6" stroke-width="1.3" stroke-linecap="round"/><path d="M14 -4.6L7 -5.4L9.6 -2.4L6.4 0L9.6 2.4L7 5.4L14 4.6L15 1.4L19 1L19 -1L15 -1.4Z" fill="#5C8638"/>`;
+const fennel = () => `<path d="M7 -3L18 -6M8 0L19 0M7 3L18 6" stroke="#8DB45A" stroke-width="3" stroke-linecap="round"/><path d="M17 -6L22 -9M17 -6L23 -5M18 0L23 -2M18 0L23 2M17 6L23 5M17 6L22 9" stroke="#3F7F35" stroke-width="1.5" stroke-linecap="round"/><path d="M-11 0C-11 -9 2 -10 9 -4.5L9 4.5C2 10 -11 9 -11 0Z" fill="#EDF4D6"/><path d="M-10 3C-7 9.6 3 8.6 9 4.5L9 2C2 6 -6 6 -10 3Z" fill="#B7CD8C"/><path d="M-9.5 -1.5C-4 -5 3 -5 9 -2.4M-10 .8C-3 -.8 3 -.6 9 .4" fill="none" stroke="#A3BF74" stroke-width=".9"/>`;
+const LEAF = '<path d="M0 4L-1 1L-4.6 1.6L-3.2 -.4L-4.4 -2.6L-1.6 -2L-1.8 -4.4L0 -5.6L1.8 -4.4L1.6 -2L4.4 -2.6L3.2 -.4L4.6 1.6L1 1Z"/>';
+const parsley = rnd => `<circle r="10.5" fill="#1F5227"/>` + Array.from({ length: 9 }, (_, i) =>
+  `<g fill="${['#2F7A35', '#4B9A45', '#3A8A3C'][i % 3]}">${at((i ? 7.6 * Math.cos(i * .785) : 0).toFixed(1), (i ? 7.6 * Math.sin(i * .785) : 0).toFixed(1), 1.05, Math.round(rnd() * 360), LEAF)}</g>`).join('');
+
+// Rows of fruit offset like a packed tray: [xs for even rows], [xs for odd rows], ys
+const packed = (even, odd, ys, draw) => ys.map((y, j) => (j % 2 ? odd : even).map((x, i) => draw(x, y, i, j)).join('')).join('');
+const FILL = {
+  oranges: r => packed([17, 40.5, 64, 87.5], [28.7, 52.2, 75.7], [17, 42, 67], (x, y, i, j) => at(x, y, 1.18, 0, j === 1 && i === 1 ? half(10) : orange(r() * 360 | 0))),
+  tomatoes: r => packed([15, 33.5, 52, 70.5, 89], [24, 42.7, 61.2, 79.8], [15, 33, 51, 69], (x, y) => at(x, y, .95, 0, tomato(r() * 360 | 0))),
+  lemons: r => packed([20, 52, 84], [4, 36, 68, 100], [15, 33, 51, 69], (x, y) => at(x, y, 1.12, (r() - .5) * 36 | 0, lemon())),
+  aubergines: () => packed([28, 77], [30, 79], [16, 33.5, 51, 68.5], (x, y, i, j) => at(x, y, 1.3, j % 2 ? 180 : 0, aubergine())),
+  fennel: () => packed([20, 66], [38, 84], [17, 42, 67], (x, y, i, j) => at(x, y, 1.25, j % 2 ? 180 : 0, fennel())),
+  parsley: r => packed([17, 40.5, 64, 87.5], [17, 40.5, 64, 87.5], [17, 42, 67], (x, y) => at(x, y, 1.12, 0, parsley(r)))
+};
+// A crate seen from above, lined with blue paper.
+const crateTop = id => `<svg viewBox="0 0 104 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#DDB881" d="M0 0H104V84H0Z"/><path fill="#B48748" d="M0 82.6H104V84H0ZM3.6 3.6H100.4V80H3.6Z"/><svg x="5" y="5" width="94" height="74" viewBox="5 5 94 74"><path fill="#8DB9E8" d="M0 0H104V84H0Z"/>${FILL[id](seeded(id.length * 971 + 13))}<path fill="#0E2036" opacity=".16" d="M0 0H104V8H0Z"/></svg></svg>`;
+
+const $ = id => document.getElementById(id);
+const eur = n => '€' + n.toFixed(2);
+const crates = n => n + (n === 1 ? ' crate' : ' crates');
+
+// Hero: the open crate. Some fruit still in its printed tissue, two cut open.
+const wrapped = r => turn(r, `<path d="M0 -10.200L3 -9.300L5.600 -8.500L8 -6L9.500 -3.500L10.100 0L9.200 3.600L8.100 6.100L5.400 8.400L3.200 9.600L0 10L-3.500 9.400L-6 8.200L-8.300 5.700L-9.400 3.200L-10.100 0L-9.300 -3.700L-7.900 -6.200L-5.700 -8.300L-3.100 -9.500Z" fill="#F7FAFD"/><circle r="5.900" fill="none" stroke="#1450B5" stroke-width=".7"/><circle r="4.900" fill="none" stroke="#1450B5" stroke-width=".25"/><circle r="2.300" fill="#EC7A1C"/>` +
+  [0, 45, 90, 135, 180, 225, 270, 315].map(a => turn(a, '<path d="M0 -2.900L.45 -4.200H-.45Z" fill="#EC7A1C"/>')).join('') +
+  `<path d="M-1.500 -9.500L-2.600 -6.500L-1.200 -3M5.500 -8L4 -4.500L6.500 -1.500M9 2L5.500 3L3 6.500M-3 9L-2.600 5.500L-6 3M-9.300 -1L-6.500 -1.500L-5 -5" fill="none" stroke="#B4C6DA" stroke-width=".45" stroke-linejoin="round"/>`) +
+  `<path d="${SHADE}" fill="#6E8FB4" opacity=".35"/>`;
+const rnd = seeded(77);
+const pores = () => Array.from({ length: 26 }, () => {
+  const a = rnd() * 6.28, d = Math.sqrt(rnd()) * 8.8;
+  return `<circle cx="${(d * Math.cos(a)).toFixed(1)}" cy="${(d * Math.sin(a)).toFixed(1)}" r=".22"/>`;
+}).join('');
+const KIND = { '0,1': 'w', '1,2': 'h', '2,1': 'h', '2,3': 'w', '3,0': 'w' };
+$('art').innerHTML = `<path fill="#CFE2F5" d="M0 0H390V100H0Z"/><path fill="#DDB881" d="M0 98H390V112H0Z"/><path fill="#8DB9E8" d="M0 110H390V480H0Z"/><path fill="#6C9DD2" d="M0 110H390V122H0Z"/>` +
+  packed([27, 111, 195, 279, 363], [-15, 69, 153, 237, 321, 405], [156, 229, 302, 375, 448], (x, y, i, j) => {
+    const k = KIND[j + ',' + (j % 2 ? i - 1 : i)], turnBy = rnd() * 360 | 0;
+    return `<ellipse cx="${x + 5}" cy="${y + 8}" rx="42" ry="41" fill="#1D4E86" opacity=".35"/>` +
+      at(x, y, 4.15, 0, k === 'w' ? wrapped(turnBy) : k === 'h' ? half(turnBy) : orange(turnBy) + `<g fill="#7E2A08" opacity=".5">${pores()}</g>`);
+  });
+
+const price = n => n >= 10 ? 15.9 : n >= 5 ? 17.2 : 18.4;
+const lines = (new URLSearchParams(location.search).get('o') || '').split(',').filter(Boolean).map(s => s.split(':'));
+const mine = lines.find(l => l[0] === 'oranges');
+let inOrder = mine ? Math.min(99, Math.max(0, parseInt(mine[1], 10) || 0)) : 0;
+let n = inOrder || 1;
+
+function draw(typing) {
+  const p = price(n), next = n < 5 ? 5 : n < 10 ? 10 : 0;
+  if (!typing) $('n').value = n;
+  $('less').disabled = n <= 1;
+  $('more').disabled = n >= 99;
+  document.querySelectorAll('.tiers button').forEach(b => b.setAttribute('aria-pressed', price(+b.dataset.from) === p));
+  $('weight').textContent = `${n * 10} kg, about ${n * 55} pieces`;
+  $('total').textContent = eur(n * p);
+  $('each').textContent = `${crates(n)} at ${eur(p)}`;
+  const same = inOrder === n;
+  $('hint').textContent = same ? `${crates(n)} in tomorrow's order.` : next ? `${next - n} more for ${eur(price(next))} a crate.` : 'You are on the lowest price.';
+  $('add').hidden = same;
+  $('add').textContent = inOrder ? 'Update order' : 'Add to order';
+  $('view').hidden = !same;
+  const rest = lines.filter(l => l[0] !== 'oranges').map(l => l.join(':'));
+  if (inOrder) rest.unshift('oranges:' + inOrder);
+  const q = rest.length ? '?o=' + encodeURIComponent(rest.join(',')) : '';
+  $('back').href = 'catalogue.html' + q;
+  $('view').href = 'order.html' + q;
+}
+const set = v => { n = Math.min(99, Math.max(1, v)); draw(); };
+$('less').addEventListener('click', () => set(n - 1));
+$('more').addEventListener('click', () => set(n + 1));
+document.querySelectorAll('.tiers button').forEach(b => b.addEventListener('click', () => set(+b.dataset.from)));
+$('n').addEventListener('focus', () => $('n').select());
+$('n').addEventListener('input', () => {
+  const v = $('n').value.replace(/\D/g, '');
+  $('n').value = v;
+  if (+v) { n = +v; draw(true); }
+});
+$('n').addEventListener('blur', () => draw());
+$('add').addEventListener('click', () => { inOrder = n; draw(); $('view').focus({ preventScroll: true }); });
+draw();
+</script>
+</body>
+</html>
