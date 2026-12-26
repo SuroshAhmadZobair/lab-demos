@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Grey living room</title><link rel="icon" href="data:,">
+<style>
+:root{--ink:#17191b;--paper:#f3f4f3;--jute:#c9b592;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--paper);font:500 14px/1.3 ui-sans-serif,"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;opacity:0;transition:opacity .5s}#c:active{cursor:grabbing}.ready #c{opacity:1}
+#photo{position:fixed;object-fit:cover;pointer-events:none}
+#hit{position:fixed;touch-action:none;cursor:ew-resize}
+#bar{position:fixed;width:44px;margin-left:-22px;touch-action:none;cursor:ew-resize;outline:none}
+#bar:before{content:"";position:absolute;left:21px;width:2px;top:0;bottom:0;background:var(--paper)}
+#bar:after{content:"";position:absolute;left:1px;top:50%;width:42px;height:42px;margin-top:-21px;border-radius:50%;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='42' fill='none' stroke='%2317191b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 15l-6 6 6 6M26 15l6 6-6 6'/%3E%3C/svg%3E")}
+#bar:focus-visible:after{outline:3px solid var(--jute);outline-offset:2px}
+.tag{position:fixed;top:20px;padding:7px 11px;background:var(--ink);border-radius:4px;pointer-events:none;transition:opacity .2s;white-space:nowrap}
+#lp{left:20px}#lr{right:20px}#pa{left:20px}#pb{left:calc(50% + 21px)}
+#dock{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:10px}
+.seg{display:flex;background:var(--ink);border-radius:8px;padding:4px}
+button{font:inherit;color:#b9bdbd;background:none;border:0;border-radius:5px;padding:0 15px;height:40px;cursor:pointer;white-space:nowrap}
+button:hover{color:#fff}button[aria-pressed=true]{background:var(--paper);color:var(--ink)}button:focus-visible{outline:2px solid var(--jute);outline-offset:1px}
+#keys{position:fixed;left:20px;top:20px}
+#stick{position:fixed;left:24px;bottom:150px;width:112px;height:112px;border-radius:50%;background:#17191b8c;border:2px solid #f3f4f3b0;touch-action:none}#knob{position:absolute;left:32px;top:32px;width:44px;height:44px;border-radius:50%;background:var(--paper)}
+.m,.p,.w{display:none}[data-mode=match] .m,[data-mode=pair] .p,[data-mode=walk] .w{display:block}
+#photo.m,#hit.m{display:none}[data-mode=match] #photo,[data-mode=match] #hit{display:block}
+#stick{display:none}
+@media(pointer:coarse){[data-mode=walk] #stick,[data-mode=pair] #stick{display:block}#keys{display:none!important}}
+@media(max-width:700px){#dock{flex-direction:column;gap:8px;align-items:center;width:calc(100% - 24px)}.seg{width:100%}.seg button{flex:1;padding:0 6px}.tag{font-size:13px}#lp{left:12px}#lr{right:12px}}
+@media(max-aspect-ratio:1/1){#pa{left:12px;top:12px}#pb{left:12px;top:calc(50% + 13px)}}
+</style></head>
+<body data-mode="match">
+<canvas id="c" aria-label="Walkable 3D room"></canvas>
+<img id="photo" class="m" src="photo.jpg" alt="Photograph of a grey living room with a black TV cabinet, coffee table and jute rug" draggable="false">
+<div id="hit" class="m"></div>
+<div id="bar" class="m" role="slider" tabindex="0" aria-label="Photo to 3D room" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div>
+<div class="tag m" id="lp">Photo</div><div class="tag m" id="lr">3D room</div>
+<div class="tag p" id="pa">Without the skill</div><div class="tag p" id="pb">With the skill</div>
+<div class="tag w" id="keys">WASD to move, drag to look, Esc to exit</div>
+<div id="stick" aria-label="Move"><div id="knob"></div></div>
+<div id="dock"><div class="seg" role="group" aria-label="View"><button data-m="match" aria-pressed="true">Photo match</button><button data-m="pair" aria-pressed="false">Side by side</button><button data-m="walk" aria-pressed="false">Walk</button></div>
+<div class="seg" role="group" aria-label="Stage"><button data-c="1" aria-pressed="false">Rough layout</button><button data-c="0" aria-pressed="true">Final</button></div></div>
+<script src="room-data.js"></script><script src="viewer.js"></script>
+</body></html>
