@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casewell: wholesale pantry goods for restaurant kitchens</title>
+<meta name="description" content="Tins, oils, dry goods and seasoning by the case. Unit prices fall as you order more.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231b3a9c'/%3E%3Cpath d='M6 8h6v18H6zM13 14h6v12h-6zM20 20h6v6h-6z' fill='%23ffc933'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Bricolage;src:url(../fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Hanken;src:url(../fonts/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --blue:#1b3a9c; --blue-2:#3452b3; --blue-3:#d3dcf8;
+  --tint:#edf1fb; --line:#d5dcec; --ink:#111a38; --mute:#535d7d;
+  --yellow:#ffc933; --r:6px;
+  --display:Bricolage,"Trebuchet MS",sans-serif; --body:Hanken,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.45 var(--body);font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.panel :focus-visible{outline-color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+/* Header, edged like a striped kitchen cloth */
+header{position:sticky;top:0;z-index:5;background:#fff;padding-bottom:12px;
+  background-image:linear-gradient(var(--blue),var(--blue)),linear-gradient(var(--blue),var(--blue));
+  background-size:100% 5px,100% 2px;background-position:0 100%,0 calc(100% - 8px);background-repeat:no-repeat}
+header .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.brand{font:800 27px/1 var(--display);letter-spacing:-.03em;color:var(--blue);text-decoration:none}
+.tag{color:var(--mute);font-size:15px}
+.open{margin-left:auto;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:var(--r);background:var(--tint);color:var(--blue);font-weight:650;white-space:nowrap}
+.open:hover{background:var(--blue-3)}
+.open.full{background:var(--blue);color:#fff}
+.open.full:hover{background:#142d7c}
+
+main{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:40px;padding-top:26px;padding-bottom:56px;align-items:start}
+h1{font:700 36px/1.1 var(--display);letter-spacing:-.025em;text-wrap:balance}
+.tools{display:flex;align-items:center;gap:14px;margin:20px 0 10px}
+.cats{display:flex;gap:2px;margin-left:-11px}
+.cats button{min-height:44px;padding:0 11px;border-radius:var(--r);font-size:15px;font-weight:550;color:var(--mute);white-space:nowrap}
+.cats button:hover{color:var(--blue);background:var(--tint)}
+.cats button[aria-pressed=true]{color:var(--blue);font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+.search{flex:1;min-width:150px;height:44px;padding:0 13px;border:1px solid #8390b4;border-radius:var(--r);background:#fff}
+.search::placeholder{color:var(--mute);opacity:1}
+
+.row{width:100%;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;align-items:center;text-align:left;padding:9px 14px 9px 9px;border-radius:var(--r)}
+#list li{border-top:1px solid var(--line);padding:3px 0;scroll-margin-top:76px}
+#list li:last-child{border-bottom:1px solid var(--line)}
+.row:hover{background:#f6f8fd}
+.row[aria-pressed=true]{background:var(--blue-3)}
+.art{display:block;width:56px;height:56px;border-radius:var(--r);background:var(--tint);padding:4px}
+.row[aria-pressed=true] .art{background:#fff}
+.art svg{display:block;width:100%;height:100%}
+.row b{display:block;font-weight:650;font-size:17px;line-height:1.25}
+.row small{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.row[aria-pressed=true] small{color:#3d486c}
+.row .inorder{color:var(--blue);font-weight:650}
+.row .p{text-align:right;white-space:nowrap}
+.row .p b small{display:inline;font-weight:400}
+.none{padding:36px 0;color:var(--mute)}
+.none button{color:var(--blue);font-weight:650;text-decoration:underline;min-height:44px}
+
+/* Order panel */
+#dock{align-self:stretch}
+.panel{position:sticky;top:98px;background:var(--blue);color:#fff;border-radius:10px;padding:22px 24px 24px}
+.p-head{display:flex;gap:14px;align-items:center}
+.p-head .art{flex:none;width:64px;height:64px;background:#fff}
+.p-head h2{font:700 23px/1.12 var(--display);letter-spacing:-.015em;text-wrap:balance}
+.p-head p{color:var(--blue-3);font-size:15px;margin-top:4px}
+.price{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:18px 0 14px}
+.price strong{font:750 54px/.9 var(--display);letter-spacing:-.04em}
+.price span{font-size:17px;margin-left:4px}
+.price p:last-child{color:var(--blue-3);font-size:14px;line-height:1.3;text-align:right}
+.stairs{display:flex;align-items:flex-end;height:136px;gap:2px}
+.stairs button{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;padding:9px 2px 8px;background:var(--blue-2);color:#fff;text-align:center;border-radius:4px 4px 0 0;transition:background-color .15s,color .15s}
+.stairs button:hover{background:#4a69cd}
+.stairs button[aria-pressed=true]{background:var(--yellow);color:var(--ink)}
+.stairs b{font-weight:700;font-size:16px;line-height:1.2}
+.stairs span{font-size:13px;line-height:1.2}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--blue-3);padding-top:6px;border-top:2px solid #fff}
+.buy{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.step{display:inline-flex;border-radius:var(--r);background:#fff;color:var(--ink);overflow:hidden}
+.step button{width:46px;height:46px;font-size:22px;line-height:1;font-weight:500;color:var(--blue)}
+.step button:hover{background:var(--tint)}
+.step button:disabled{color:#a3adc8;cursor:default;background:none}
+.step input{width:56px;height:46px;border:0;text-align:center;font-weight:700;font-size:18px;background:none;appearance:textfield;-moz-appearance:textfield}
+.step input::-webkit-inner-spin-button,.step input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.panel .step :focus-visible,.step :focus-visible{outline-color:var(--blue);outline-offset:-3px}
+.buy label{font-size:15px;margin-left:10px}
+.sum{text-align:right;line-height:1.2}
+.sum b{display:block;font-size:21px;font-weight:700}
+.sum span{font-size:14px;color:var(--blue-3)}
+.hint{display:flex;align-items:center;min-height:44px;margin:4px 0;font-size:15px;color:#fff;text-align:left}
+button.hint{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--yellow)}
+.cta{display:block;width:100%;min-height:52px;padding:8px 16px;border-radius:var(--r);background:var(--yellow);color:var(--ink);font-weight:700;font-size:17px}
+.cta:hover{background:#ffd766}
+
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{padding-top:20px;padding-bottom:28px}
+
+/* Order drawer */
+dialog{width:min(500px,100%);height:100%;max-height:none;max-width:none;margin:0 0 0 auto;padding:0;border:0;color:var(--ink);background:#fff}
+dialog::backdrop{background:rgb(14 24 62/.55)}
+body:has(dialog[open]){overflow:hidden}
+.d{min-height:100%;display:flex;flex-direction:column;padding:0 26px}
+.d-head{display:flex;justify-content:space-between;align-items:center;padding:16px 0 10px}
+.d-head h2,.done h2{font:700 28px/1.1 var(--display);letter-spacing:-.02em}
+.text{min-height:44px;color:var(--blue);font-weight:650}
+.text:hover{text-decoration:underline}
+#lines li{border-top:1px solid var(--line);padding:13px 0;display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center}
+#lines b{font-weight:650;line-height:1.25}
+#lines small{display:block;font-size:14px;color:var(--mute)}
+#lines .t{text-align:right;font-weight:650;align-self:start}
+#lines .step{border:1px solid #8390b4}
+#lines .step button{width:44px;height:44px}
+#lines output{min-width:78px;display:grid;place-items:center;font-size:15px;font-weight:650}
+#lines .text{justify-self:end;font-size:15px}
+.fields{border-top:1px solid var(--line);padding:20px 0 24px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fields h3{grid-column:1/-1;font:700 20px/1.2 var(--display)}
+.fields label{font-size:14px;font-weight:600;min-width:0}
+.fields .w{grid-column:1/-1}
+.fields input{display:block;width:100%;min-width:0;height:46px;margin-top:5px;padding:0 12px;border:1px solid #8390b4;border-radius:var(--r);background:#fff;font-size:16px;font-weight:400}
+.fields i{font-style:normal;font-weight:400;color:var(--mute)}
+.pay{position:sticky;bottom:0;margin:auto -26px 0;padding:14px 26px 20px;background:var(--tint)}
+.pay div{display:flex;justify-content:space-between;align-items:baseline}
+.pay .tot{font-weight:700;font-size:22px}
+.pay .sub{font-size:14px;color:var(--mute);margin-bottom:12px}
+.empty,.done{padding:24px 0}
+.empty p,.done p{margin:10px 0 20px;max-width:42ch}
+.done ul{border-top:1px solid var(--line);margin-bottom:24px}
+.done li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+
+@media (min-width:901px) and (max-width:1140px){
+  main{grid-template-columns:minmax(0,1fr) 400px;gap:28px}
+  .tools{flex-wrap:wrap}.search{flex-basis:100%;order:-1}
+}
+@media (min-width:901px) and (max-height:690px){.panel{position:static}}
+@media (max-width:900px){
+  .wrap{padding-left:16px;padding-right:16px}
+  .tag{display:none}
+  header .wrap{height:56px}
+  main{display:block;padding-top:20px}
+  h1{font-size:29px}
+  .tools{flex-wrap:wrap;gap:6px;margin:16px 0 8px}
+  .search{flex:1 0 100%;order:-1;font-size:16px}
+  .cats{overflow-x:auto;margin:0 -16px;padding:0 5px;max-width:100vw;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .cats button:focus-visible{outline-offset:-3px}
+  .row{gap:12px;padding:8px 6px}
+  .row b{font-size:16px}
+  .row[aria-pressed=true]{border-radius:var(--r) var(--r) 0 0}
+  .panel{position:static;border-radius:0 0 10px 10px;padding:18px 16px;margin-bottom:8px}
+  .p-head{display:none}
+  .price{margin-top:0}
+  .price strong{font-size:46px}
+  .d{padding:0 18px}.pay{margin-inline:-18px;padding-inline:18px}
+}
+@media (max-width:380px){
+  .stairs b{font-size:14px}.stairs span{font-size:12px}
+  .step input{width:44px}.buy label{margin-left:7px}
+  .price strong{font-size:40px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#top">Casewell</a>
+  <span class="tag">Wholesale pantry goods for restaurant kitchens</span>
+  <button class="open" id="open" type="button"></button>
+</div></header>
+
+<main class="wrap" id="top">
+  <section aria-label="Products">
+    <h1>Pantry goods by the case. Every price drops as you buy more.</h1>
+    <div class="tools">
+      <div class="cats" id="cats" role="group" aria-label="Filter by category"></div>
+      <input class="search" id="search" type="search" placeholder="Search products" aria-label="Search products" autocomplete="off">
+    </div>
+    <ul id="list"></ul>
+    <p class="none" id="none" hidden>No products match that search. <button type="button" id="clear">Show all products</button></p>
+  </section>
+
+  <div id="dock">
+    <section class="panel" id="panel" aria-label="Choose cases">
+      <div class="p-head"><span class="art" id="pArt"></span><div><h2 id="pName"></h2><p id="pPack"></p></div></div>
+      <div class="price"><p><strong id="pPrice"></strong><span id="pUnit"></span></p><p id="pOff"></p></div>
+      <div class="stairs" id="stairs" role="group" aria-label="Unit price by number of cases"></div>
+      <div class="axis"><span>Cases ordered</span><span id="pAxis"></span></div>
+      <div class="buy">
+        <div><span class="step">
+          <button type="button" id="less" aria-label="One case fewer">−</button><input id="qty" type="number" inputmode="numeric" min="1" max="999" step="1"><button type="button" id="more" aria-label="One case more">+</button>
+        </span><label for="qty" id="qtyL">cases</label></div>
+        <p class="sum"><b id="pTotal"></b><span id="pCount"></span></p>
+      </div>
+      <button class="hint" id="hint" type="button"></button>
+      <p class="hint" id="best">This is the lowest unit price.</p>
+      <button class="cta" id="add" type="button"></button>
+      <p class="sr" id="live" aria-live="polite"></p>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap">Casewell. Prices are in US dollars and exclude tax and delivery.</div></footer>
+
+<dialog id="drawer" aria-labelledby="dTitle"><div class="d">
+  <div class="d-head"><h2 id="dTitle" tabindex="-1">Your order</h2><button class="text" id="close" type="button">Close</button></div>
+  <div class="empty" id="empty"><p>Nothing here yet. Pick a product, choose your cases and add it to the order.</p><button class="cta" type="button" id="browse">Browse products</button></div>
+  <form id="form" style="display:contents">
+    <ul id="lines"></ul>
+    <div class="fields" id="fields">
+      <h3>Delivery details</h3>
+      <label class="w">Restaurant name<input name="business" required autocomplete="organization"></label>
+      <label class="w">Delivery address<input name="address" required autocomplete="street-address"></label>
+      <label class="w">Email for confirmation<input name="email" type="email" required autocomplete="email"></label>
+      <label>Delivery date<input name="date" type="date" required></label>
+      <label>PO number <i>(optional)</i><input name="po" autocomplete="off"></label>
+    </div>
+    <div class="pay" id="pay">
+      <div class="tot"><span>Total</span><span id="dTotal"></span></div>
+      <div class="sub"><span>Excludes tax and delivery</span><span id="dSave"></span></div>
+      <button class="cta">Place order</button>
+    </div>
+  </form>
+  <div class="done" id="done" hidden></div>
+</div></dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const CATS = ['All','Tins','Oils & vinegars','Dry goods','Seasoning'];
+// Case breaks and the discount that starts at each one
+const A = [[1,0],[3,.04],[6,.08],[12,.13],[24,.18]];
+const B = [[1,0],[2,.03],[5,.07],[10,.12],[20,.16]];
+const C = [[1,0],[2,.05],[4,.1],[8,.15],[16,.21]];
+// id, name, category, size, unit, units per case, price in cents, breaks, pack shape, colour
+const P = [
+  ['tomato','Whole peeled tomatoes',1,'No. 10 can','can',6,540,A,'can','#d23b2c'],
+  ['evoo','Extra virgin olive oil',2,'3 L tin','tin',4,3150,B,'tin','#5c7a26'],
+  ['spag','Spaghetti',3,'1 lb box','box',20,165,A,'box','#2857b8'],
+  ['flour','Bread flour',3,'10 lb bag','bag',4,780,A,'bag','#c98a1b'],
+  ['chick','Chickpeas',1,'No. 10 can','can',6,485,A,'can','#d9992b'],
+  ['salt','Kosher salt',4,'3 lb box','box',12,345,C,'box','#1f7f86'],
+  ['basmati','Basmati rice',3,'10 lb bag','bag',4,1420,A,'bag','#7a3f8f'],
+  ['redwine','Red wine vinegar',2,'1 gal jug','jug',4,1180,B,'jug','#8e2340'],
+  ['paste','Tomato paste',1,'No. 10 can','can',6,890,A,'can','#a82420'],
+  ['pepper','Whole black peppercorns',4,'18 oz jar','jar',6,1495,C,'jar','#3b3a40'],
+  ['canola','Canola oil',2,'1 gal jug','jug',4,1290,B,'jug','#e0ae22'],
+  ['arborio','Arborio rice',3,'10 lb bag','bag',4,1860,A,'bag','#2f7d57'],
+  ['beans','Cannellini beans',1,'No. 10 can','can',6,515,A,'can','#4d8a55'],
+  ['paprika','Smoked paprika',4,'16 oz jar','jar',6,1340,C,'jar','#b8401f'],
+  ['soy','Soy sauce',2,'1 gal jug','jug',4,1525,B,'jug','#4a2b22'],
+  ['capers','Capers in brine',4,'32 oz jar','jar',12,980,C,'jar','#6f8a3a']
+].map(([id,name,cat,size,unit,per,base,br,shape,col]) => ({id,name,cat,size,unit,per,base,shape,col,
+  tiers: br.map(([from,d]) => ({from, d, price: Math.round(base*(1-d))}))}));
+const byId = Object.fromEntries(P.map(p => [p.id,p]));
+
+const usd = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+const money = c => usd.format(c/100);
+const cases = n => n + (n === 1 ? ' case' : ' cases');
+const plural = u => /x$/.test(u) ? u+'es' : u+'s';
+const tierAt = (p,n) => p.tiers.findLastIndex(t => n >= t.from);
+const unitPrice = (p,n) => p.tiers[tierAt(p,n)].price;
+const total = (p,n) => unitPrice(p,n)*p.per*n;
+const clamp = n => Math.min(999,Math.max(1,Math.round(n)||1));
+
+function art(p){
+  const c = p.col, m = '#aeb9d0', dot = f => `<circle cx="32" cy="38" r="5" fill="${f}"/>`;
+  const s = {
+    can:`<path d="M14 13v38c0 4 8 7 18 7s18-3 18-7V13z" fill="${m}"/><path d="M14 20v25c0 4 8 7 18 7s18-3 18-7V20c0 4-8 7-18 7s-18-3-18-7z" fill="${c}"/><ellipse cx="32" cy="13" rx="18" ry="6.5" fill="#8c99b6"/><ellipse cx="32" cy="13" rx="15" ry="4.6" fill="#dbe1ee"/><circle cx="32" cy="39" r="7" fill="#fff"/>`,
+    tin:`<path d="M27 6h10v9H27z" fill="#8c99b6"/><rect x="15" y="13" width="34" height="46" rx="2" fill="${c}"/><path d="M15 28h34v20H15z" fill="#fff"/>${dot(c)}`,
+    jug:`<path d="M26 12h12v5l9 8c2 1 3 3 3 5v25a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V30c0-2 1-4 3-5l9-8z" fill="${c}"/><rect x="24" y="5" width="16" height="8" rx="1.5" fill="#8c99b6"/><path d="M14 31h36v15H14z" fill="#fff"/>${dot(c)}`,
+    bag:`<path d="M15 13h34l3 42c0 3-2 4-4 4H16c-2 0-4-1-4-4z" fill="#cbb994"/><rect x="14" y="6" width="36" height="9" rx="1.5" fill="${c}"/><rect x="20" y="26" width="24" height="24" rx="1" fill="${c}"/>${dot('#fff')}`,
+    box:`<path d="M46 7l7 5v43l-7 4z" fill="${c}"/><path d="M46 7l7 5v43l-7 4z" fill="#000" opacity=".28"/><path d="M14 7h32v52H14z" fill="${c}"/><path d="M14 28h32v20H14z" fill="#fff"/><circle cx="30" cy="38" r="5" fill="${c}"/>`,
+    jar:`<path d="M18 17h28c3 2 5 5 5 8v29a5 5 0 0 1-5 5H18a5 5 0 0 1-5-5V25c0-3 2-6 5-8z" fill="${c}"/><rect x="17" y="6" width="30" height="10" rx="2" fill="#8c99b6"/><path d="M13 30h38v17H13z" fill="#fff"/>${dot(c)}`
+  };
+  return `<svg viewBox="0 0 64 64" aria-hidden="true">${s[p.shape]}</svg>`;
+}
+
+/* State */
+const KEY = 'casewell-order';
+let order = {}, cat = 0, sel = P[0].id;
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY)) || {};
+  for (const id in saved) if (Object.hasOwn(byId,id)) order[id] = clamp(saved[id]);
+} catch {}
+const draft = {[P[0].id]:6, ...order};
+const save = () => { try { localStorage.setItem(KEY,JSON.stringify(order)); } catch {} };
+const orderTotal = () => Object.entries(order).reduce((s,[id,n]) => s+total(byId[id],n),0);
+const phone = matchMedia('(max-width:900px)');
+
+/* Product list */
+function renderList(){
+  const q = $('search').value.trim().toLowerCase();
+  const show = P.filter(p => (!cat || p.cat === cat) && (p.name+' '+p.size+' '+CATS[p.cat]).toLowerCase().includes(q));
+  $('dock').append($('panel')); // keep the panel safe while the list is rebuilt
+  if (phone.matches && show.length && !show.some(p => p.id === sel)) { sel = show[0].id; buildPanel(); }
+  $('list').innerHTML = show.map(p => {
+    const last = p.tiers.at(-1);
+    return `<li data-li="${p.id}"><button type="button" class="row" data-id="${p.id}" aria-pressed="${p.id===sel}">
+      <span class="art">${art(p)}</span>
+      <span><b>${p.name}</b><small>${p.size}, ${p.per} per case</small>${order[p.id] ? `<small class="inorder">${cases(order[p.id])} in your order</small>` : ''}</span>
+      <span class="p"><b>${money(p.base)} <small>/ ${p.unit}</small></b><small>${money(last.price)} at ${last.from}+ cases</small></span></button></li>`;
+  }).join('');
+  $('none').hidden = show.length > 0;
+  placePanel();
+}
+function placePanel(){
+  const li = phone.matches && document.querySelector(`[data-li="${sel}"]`);
+  (li || $('dock')).append($('panel'));
+  $('panel').hidden = phone.matches && !li;
+}
+function renderCats(){
+  $('cats').innerHTML = CATS.map((c,i) => `<button type="button" data-cat="${i}" aria-pressed="${i===cat}">${c}</button>`).join('');
+}
+
+/* Order panel */
+function buildPanel(){
+  const p = byId[sel];
+  $('pArt').innerHTML = art(p);
+  $('pName').textContent = p.name;
+  $('pPack').textContent = `${p.size}, ${p.per} per case`;
+  $('pUnit').textContent = `per ${p.unit}`;
+  $('pAxis').textContent = `Price per ${p.unit}`;
+  const hi = p.base, lo = p.tiers.at(-1).price;
+  $('stairs').innerHTML = p.tiers.map((t,i) => {
+    const next = p.tiers[i+1], end = next && next.from-1;
+    const range = !next ? t.from+'+' : end === t.from ? t.from : `${t.from}–${end}`;
+    return `<button type="button" data-from="${t.from}" style="height:${44+56*(t.price-lo)/(hi-lo)}%" aria-label="${range} cases: ${money(t.price)} per ${p.unit}"><b>${money(t.price)}</b><span>${range}</span></button>`;
+  }).join('');
+  draft[sel] ??= 1;
+  updatePanel();
+}
+function updatePanel(typing){
+  const p = byId[sel], n = draft[sel], i = tierAt(p,n), t = p.tiers[i], next = p.tiers[i+1];
+  if (!typing) $('qty').value = n;
+  $('qtyL').textContent = n === 1 ? 'case' : 'cases';
+  $('less').disabled = n <= 1; $('more').disabled = n >= 999;
+  $('pPrice').textContent = money(t.price);
+  $('pOff').innerHTML = t.d ? `${Math.round(t.d*100)}% less than<br>${money(p.base)} for 1 case` : 'Single-case<br>price';
+  [...$('stairs').children].forEach((b,j) => b.setAttribute('aria-pressed',j===i));
+  $('pTotal').textContent = money(total(p,n));
+  $('pCount').textContent = `${n*p.per} ${plural(p.unit)}`;
+  $('hint').hidden = !next; $('best').hidden = !!next;
+  if (next) {
+    const diff = total(p,n)-total(p,next.from), gap = next.from-n;
+    $('hint').textContent = diff > 0
+      ? `${next.from} cases cost ${money(diff)} less in total than ${n}`
+      : `Add ${gap} more ${gap===1?'case':'cases'} to pay ${money(next.price)} per ${p.unit}`;
+  }
+  const had = order[sel];
+  $('add').textContent = !had ? `Add ${cases(n)} to order` : had === n ? 'Added. Review and place order' : `Update order to ${cases(n)}`;
+  $('live').textContent = `${cases(n)}, ${money(t.price)} per ${p.unit}, ${money(total(p,n))} total`;
+}
+function setQty(n,typing){ draft[sel] = clamp(n); updatePanel(typing); }
+
+/* Header and drawer */
+function renderHeader(){
+  const n = Object.values(order).reduce((a,b) => a+b,0);
+  $('open').classList.toggle('full',n>0);
+  $('open').innerHTML = n ? `<span>${cases(n)}</span><span>${money(orderTotal())}</span>` : 'Your order';
+  $('open').setAttribute('aria-label', n ? `Your order: ${cases(n)}, ${money(orderTotal())}` : 'Your order, empty');
+}
+function renderDrawer(){
+  const ids = Object.keys(order), any = ids.length > 0;
+  $('empty').hidden = any;
+  for (const id of ['lines','fields','pay']) $(id).hidden = !any;
+  $('lines').innerHTML = ids.map(id => {
+    const p = byId[id], n = order[id];
+    return `<li><div><b>${p.name}</b><small>${p.size}, ${money(unitPrice(p,n))} per ${p.unit}</small></div><span class="t">${money(total(p,n))}</span>
+    <span class="step"><button type="button" data-line="${id}" data-d="-1" aria-label="One case fewer, ${p.name}" ${n<=1?'disabled':''}>−</button><output>${cases(n)}</output><button type="button" data-line="${id}" data-d="1" aria-label="One case more, ${p.name}" ${n>=999?'disabled':''}>+</button></span>
+    <button type="button" class="text" data-rm="${id}" aria-label="Remove ${p.name}">Remove</button></li>`;
+  }).join('');
+  const full = ids.reduce((s,id) => s+byId[id].base*byId[id].per*order[id],0), sum = orderTotal();
+  $('dTotal').textContent = money(sum);
+  $('dSave').textContent = full > sum ? `${money(full-sum)} saved on volume` : '';
+}
+function changed(){ save(); renderHeader(); renderList(); updatePanel(); renderDrawer(); }
+function openDrawer(){
+  $('done').hidden = true; $('form').hidden = false; $('dTitle').textContent = 'Your order';
+  renderDrawer(); $('drawer').showModal(); $('drawer').scrollTop = 0; $('dTitle').focus({preventScroll:true});
+}
+
+/* Events */
+$('cats').onclick = e => {
+  const b = e.target.closest('[data-cat]'); if (!b) return;
+  cat = +b.dataset.cat;
+  [...$('cats').children].forEach((x,i) => x.setAttribute('aria-pressed',i===cat));
+  renderList();
+};
+$('search').oninput = renderList;
+$('clear').onclick = () => { $('search').value = ''; cat = 0; renderCats(); renderList(); $('search').focus(); };
+$('list').onclick = e => {
+  const b = e.target.closest('.row'); if (!b) return;
+  sel = b.dataset.id;
+  document.querySelectorAll('.row').forEach(r => r.setAttribute('aria-pressed',r===b));
+  buildPanel(); placePanel();
+  if (phone.matches) b.parentNode.scrollIntoView({block:'start'});
+};
+$('stairs').onclick = e => { const b = e.target.closest('button'); if (b) setQty(+b.dataset.from); };
+$('less').onclick = () => setQty(draft[sel]-1);
+$('more').onclick = () => setQty(draft[sel]+1);
+$('qty').oninput = e => { if (e.target.value !== '') setQty(+e.target.value,true); };
+$('qty').onchange = () => updatePanel();
+$('qty').onfocus = e => e.target.select();
+$('hint').onclick = () => { const p = byId[sel]; setQty(p.tiers[tierAt(p,draft[sel])+1].from); };
+$('add').onclick = () => {
+  updatePanel();
+  if (order[sel] === draft[sel]) return openDrawer();
+  order[sel] = draft[sel]; changed(); $('add').focus({preventScroll:true});
+};
+$('open').onclick = openDrawer;
+$('close').onclick = $('browse').onclick = () => $('drawer').close();
+$('drawer').onclick = e => { if (e.target === $('drawer')) $('drawer').close(); };
+$('lines').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const {line,d,rm} = b.dataset;
+  if (rm) { delete order[rm]; changed(); $('dTitle').focus(); return; }
+  order[line] = draft[line] = clamp(order[line]+ +d); changed();
+  const same = $('lines').querySelector(`[data-line="${line}"][data-d="${d}"]`);
+  (same.disabled ? $('lines').querySelector(`[data-line="${line}"]:not(:disabled)`) : same).focus();
+};
+
+// Connect this to your order system. It receives the full order as an object.
+async function submitOrder(data){ return {ref: 'CW-' + String(Date.now()).slice(-6)}; }
+
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  const btn = $('pay').querySelector('button'); if (btn.disabled) return;
+  btn.disabled = true;
+  try {
+    const details = Object.fromEntries(new FormData($('form')));
+    const lines = Object.entries(order).map(([id,n]) => ({id, name:byId[id].name, cases:n, unitCents:unitPrice(byId[id],n), totalCents:total(byId[id],n)}));
+    const sum = orderTotal(), {ref} = await submitOrder({...details,lines,totalCents:sum});
+    const day = new Date(details.date+'T00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+    $('form').hidden = true;
+    $('done').innerHTML = `<h2>${ref}</h2><p id="doneMsg"></p><ul>${lines.map(l => `<li><span>${l.name}, ${cases(l.cases)}</span><span>${money(l.totalCents)}</span></li>`).join('')}<li><b>Total before tax and delivery</b><b>${money(sum)}</b></li></ul><button type="button" class="cta" id="again">Start another order</button>`;
+    $('doneMsg').textContent = `Delivery to ${details.business}, ${details.address}, on ${day}.`;
+    $('again').onclick = () => $('drawer').close();
+    for (const id in order) draft[id] = 1;
+    order = {}; changed();
+    $('empty').hidden = true; $('done').hidden = false;
+    $('dTitle').textContent = 'Order placed'; $('drawer').scrollTop = 0; $('dTitle').focus();
+  } finally { btn.disabled = false; }
+};
+
+/* Earliest delivery is tomorrow; suggest the first weekday from then */
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const day = new Date(); day.setDate(day.getDate()+1);
+const dateField = $('form').elements.date;
+dateField.min = iso(day);
+while (day.getDay()%6 === 0) day.setDate(day.getDate()+1);
+dateField.value = iso(day);
+
+phone.addEventListener('change',placePanel);
+renderCats(); buildPanel(); renderList(); renderHeader();
+</script>
+</body>
+</html>

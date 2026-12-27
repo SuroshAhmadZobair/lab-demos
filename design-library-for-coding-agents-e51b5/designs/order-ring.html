@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order ring</title>
+<style>
+@font-face{font-family:'Hanken Grotesk';src:url(../fonts/hanken.woff2) format('woff2');font-weight:100 900;font-display:swap}
+
+*{box-sizing:border-box;margin:0}body{height:100vh;display:grid;place-items:center;background:#efefec;font-family:'Hanken Grotesk',sans-serif;color:#131313;overflow:hidden}
+.w{position:relative;width:230px;height:230px}svg{width:100%;height:100%;overflow:visible}path{fill:none;stroke-width:17;stroke-linecap:round;cursor:pointer;transition:stroke .35s,stroke-width .35s}
+.c{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}.n{font-size:13.5px;font-weight:500;color:#444}.n:before{content:'';display:inline-block;width:8px;height:8px;border-radius:9px;background:var(--c);margin-right:7px}
+.v{font-size:36px;font-weight:600;letter-spacing:-.04em;line-height:1.2;font-variant-numeric:tabular-nums}.p{font-size:12.5px;color:#8b8b87}
+</style>
+<div class="w"><svg viewBox="-115 -115 230 230" id="s" role="img" aria-label="Order value by department"></svg><div class="c"><div class="n" id="n"></div><div class="v" id="v"></div><div class="p" id="p"></div></div></div>
+<script>
+const D=[['Produce',1850,'#2f6bff'],['Dry goods',1120,'#ff7a1a'],['Dairy',760,'#12a150'],['Frozen',480,'#8b5cf6'],['Bar',320,'#e5267a']],T=D.reduce((a,d)=>a+d[1],0),R=96,$=i=>document.getElementById(i);
+let a=-Math.PI*.82,cur=0,shown=0;const P=D.map((d,i)=>{const w=d[1]/T*Math.PI*2,g=.13,s=a+g,e=a+w-g;a+=w;const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',`M${R*Math.cos(s)} ${R*Math.sin(s)}A${R} ${R} 0 ${e-s>Math.PI?1:0} 1 ${R*Math.cos(e)} ${R*Math.sin(e)}`);p.onpointerenter=p.onclick=()=>{pick(i);clearInterval(h);h=setInterval(next,2600)};$('s').append(p);return p});
+function pick(i){cur=i;P.forEach((p,k)=>{p.style.stroke=k==i?D[i][2]:'#d4d4d0';p.style.strokeWidth=k==i?21:15});$('n').textContent=D[i][0];$('n').style.setProperty('--c',D[i][2]);$('p').textContent=Math.round(D[i][1]/T*100)+'% of €'+T.toLocaleString('en');const f=shown,t0=performance.now();(function r(n){const k=Math.min(1,(n-t0)/450),e=1-(1-k)**3;shown=f+(D[i][1]-f)*e;$('v').textContent='€'+Math.round(shown).toLocaleString('en');k<1&&cur==i&&requestAnimationFrame(r)})(t0)}
+const next=()=>pick((cur+1)%D.length);let h=setInterval(next,2600);pick(0)
+</script>

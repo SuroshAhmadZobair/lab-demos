@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thursday order</title>
+<style>
+@font-face{font-family:'Hanken Grotesk';src:url(../fonts/hanken.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(../fonts/jetbrains.woff2) format('woff2');font-weight:100 800;font-display:swap}
+
+*{box-sizing:border-box;margin:0}body{height:100vh;min-height:760px;font-family:'Hanken Grotesk',sans-serif;color:#161212;background:#fff6ea;position:relative;overflow:hidden;padding:62px 22px 26px;display:flex;flex-direction:column}
+#m{position:absolute;inset:0;width:100%;height:78%;-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}body>*:not(#m){position:relative}
+.t{display:flex;justify-content:space-between}.t b{font-size:25px;font-weight:600;letter-spacing:-.04em;display:block;line-height:1.1}.t span{font-size:13.5px}.t div:last-child{text-align:right;font-weight:600;font-size:15px}
+.a{height:262px;margin-top:20px;touch-action:none;cursor:grab}.a svg.o{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.n{position:absolute;left:0;right:0;top:78px;text-align:center}.n p{font-weight:600;font-size:16px;margin-top:18px}.n small{font-size:13px;font-weight:500;opacity:.65}
+.l{display:flex;justify-content:space-between;font-size:14px;padding:10px 2px;border-top:1px solid #16121222}.l b{font-weight:600}.l span{font-variant-numeric:tabular-nums}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.c{background:#ffffffa8;border-radius:22px;padding:13px 14px;height:164px;font-size:13px;display:flex;flex-direction:column;justify-content:space-between}.c b{font-size:14px}.c div{display:flex;justify-content:space-between}
+button{margin-top:auto;font:600 16.5px 'Hanken Grotesk';background:#161212;color:#fff;border:0;border-radius:30px;padding:17px;cursor:pointer;width:100%}
+</style>
+<canvas id="m" width="39" height="66"></canvas>
+<div class="t"><div><b>Thursday order</b><span>Kitchen, back door</span></div><div>€<span id="e" style="font-size:15px"></span><br><span style="font-weight:400">of €1,200</span></div></div>
+<div class="a" id="a"><svg class="o" viewBox="0 0 346 262" id="s"></svg><div class="n"><div id="d"></div><p>cases, the usual mix</p><small id="u"></small></div></div>
+<div class="l"><b>Tomatoes, olives, lemons</b><span id="x"></span></div><div class="l"><b>Pasta, rice, beans</b><span id="y"></span></div>
+<div class="g"><div class="c"><div><b>Van space</b><span id="v"></span></div><svg id="w" viewBox="0 0 130 74" width="100%"></svg></div><div class="c"><div><b>Cut-off</b><span>today</span></div><div id="z"></div></div></div>
+<button id="b">Send the order</button>
+<script>
+// Runs f(seconds) only while the piece is on screen.
+const live=(f,fps=30)=>{let on=0,last=0;const t=n=>{if(!on)return;if(n-last>1000/fps-3){last=n;f(n/1000)}requestAnimationFrame(t)};new IntersectionObserver(e=>{const v=e.at(-1).isIntersecting;if(v&&!on){on=1;requestAnimationFrame(t)}else if(!v)on=0}).observe(document.body)};
+// 5x7 dot digits, one string of rows per character.
+const DOT={0:'01110 10001 10001 10001 10001 10001 01110',1:'00100 01100 00100 00100 00100 00100 01110',2:'01110 10001 00001 00110 01000 10000 11111',3:'01110 10001 00001 00110 00001 10001 01110',4:'00010 00110 01010 10010 11111 00010 00010',5:'11111 10000 11110 00001 00001 10001 01110',6:'01110 10000 10000 11110 10001 10001 01110',7:'11111 00001 00010 00100 00100 01000 01000',8:'01110 10001 10001 01110 10001 10001 01110',9:'01110 10001 10001 01111 00001 00001 01110'};
+const dots=(s,g,r,fill,ghost)=>{let o='';[...String(s)].forEach((c,k)=>DOT[c].split(' ').forEach((row,y)=>[...row].forEach((v,x)=>{if(v=='1'||ghost)o+=`<circle cx="${(k*6+x+.5)*g}" cy="${(y+.5)*g}" r="${r}" fill="${v=='1'?fill:ghost}"/>`})));return `<svg width="${(String(s).length*6-1)*g}" height="${7*g}" aria-hidden="true">${o}</svg>`};
+const $=i=>document.getElementById(i),g=$('m').getContext('2d'),im=g.createImageData(39,66),C=[[255,64,40],[255,40,130],[255,176,30],[255,238,120],[255,246,234]];let n=36,k=.6,last=-1,hold=0,want=.6;
+$('z').innerHTML=dots('18',7.4,3,'#161212','#16121214');
+const mv=e=>{const r=$('a').getBoundingClientRect();want=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));hold=performance.now()+4000};$('a').onpointerdown=mv;$('a').onpointermove=e=>{if(e.buttons)mv(e)};$('b').onclick=()=>{$('b').textContent='Sent, see you Thursday';setTimeout(()=>$('b').textContent='Send the order',2500)};
+function ui(){n=Math.round(k*60);if(n==last)return;last=n;$('d').innerHTML=dots(String(n).padStart(2,'0'),13.5,5.6,'#161212');$('e').textContent=(n*24).toLocaleString('en');$('u').textContent=n<24?'Below the free delivery line':'Free delivery';$('x').textContent=Math.round(n*.58);$('y').textContent=n-Math.round(n*.58);$('v').textContent=Math.round(n/60*82)+'%';let o='',f=n/60*.82*78;for(let i=0;i<78;i++)o+=`<circle cx="${5+(i%13)*10}" cy="${69-(i/13|0)*12}" r="3.6" fill="${i<f?'#161212':'#16121222'}"/>`;$('w').innerHTML=o}
+function arc(){let o='';for(let i=0;i<=60;i++){const a=Math.PI*(1+i/60),q=i/60<=k,r=i%10?160:154;o+=`<line x1="${173+166*Math.cos(a)}" y1="${190+166*Math.sin(a)}" x2="${173+r*Math.cos(a)}" y2="${190+r*Math.sin(a)}" stroke="#161212" stroke-width="1.6" opacity="${q?1:.25}"/>`}const a=Math.PI*(1+k);$('s').innerHTML=o+`<circle cx="${173+166*Math.cos(a)}" cy="${190+166*Math.sin(a)}" r="19" fill="#fff" opacity=".35"/><circle cx="${173+166*Math.cos(a)}" cy="${190+166*Math.sin(a)}" r="11" fill="#fff"/>`}
+live(t=>{if(performance.now()>hold)want=.6+.28*Math.sin(t*.5);k+=(want-k)*.12;ui();arc();const B=[[.2+k*.6,.2+.08*Math.sin(t*.7),.33,0],[.75-.2*Math.sin(t*.4),.42,.34,1],[.12+.1*Math.cos(t*.5),.55,.36,2],[.1,.02,.3,3],[.9,.95,.42,4],[.35,1,.35,4]];for(let y=0;y<66;y++)for(let x=0;x<39;x++){let s=0,r=0,G=0,b=0;for(const[u,v,z,c]of B){const d=((x/39-u)**2+((y/66-v)*1.5)**2)/(z*z),w=Math.exp(-d*2.2)+1e-4;s+=w;r+=C[c][0]*w;G+=C[c][1]*w;b+=C[c][2]*w}const i=(y*39+x)*4;im.data[i]=r/s;im.data[i+1]=G/s;im.data[i+2]=b/s;im.data[i+3]=255}g.putImageData(im,0,0)},24)
+</script>

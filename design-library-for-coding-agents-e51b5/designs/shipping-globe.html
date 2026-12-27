@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shipping globe</title>
+<style>*{margin:0}body{height:100vh;background:#0b0d12;overflow:hidden;display:grid;place-items:center;touch-action:pan-y;cursor:grab}canvas{width:min(100vw,100vh);height:min(100vw,100vh)}</style>
+<canvas id="c" width="650" height="650"></canvas>
+<script>
+// Runs f(seconds) only while the piece is on screen.
+const live=(f,fps=30)=>{let on=0,last=0;const t=n=>{if(!on)return;if(n-last>1000/fps-3){last=n;f(n/1000)}requestAnimationFrame(t)};new IntersectionObserver(e=>{const v=e.at(-1).isIntersecting;if(v&&!on){on=1;requestAnimationFrame(t)}else if(!v)on=0}).observe(document.body)};
+// 9,000 points on a golden spiral. One bit each: land or sea.
+const B=atob('AAAAAICQEJJCBkJICggIIUMg5gAMhIADMnIAJszMkJhxEvP2ZlNee4t/f+Xt7/2dv7329v73ytp9f3t/f+2tvL2Vt/v3Vt7Oyln5Oysz5+ak3J2VlTNzWmbOyMm5OSE75+70zJyQnzNzen5OzM25OTk35+b03JyWm3Nzem5Oze25OTUn5+b0nJyak3Nzek5Oze25OTUnp+Z23Jyak3Nzam5Ozci4OT0nJ2bUnJyYkzEyek5Pzag4GTGn5ubUnJyYU3FyYkZNyKk4OTGnZsTknJiQUzFiYkZNyYkYMTGnZuTEjJyQkTNiakZMyOgZOSWjZ8TUjJiQUTNiSkZPiKkZMSWjJsSUjJ6SUXNiSkZNyCk5NSWnpsSUnJqSU3NqSk5BiSk5JSWnpMSUnJISU3NKSk5BqSkpJSWjoJSUnJISU1BKSk5BKSkoJSWipJQUnJJSUVJKCkxJKSkoJYWippQUkJJSQ0FKCgxJKSkgNYWCpJQUmJJSQUBqCgwJKSkgJYWCgNQUEBJSQUBKCg8BqSkgJIWCgNQUEIJSUkBoCgkBqSkgFIWAgNAUFoJSQkAoCgkBKSggBIWEgBAUEgJSQEAoCgsBIaAgBIWEgpAQEgJSUlEoKgkBIaEgBKSEghBQEgpSUkEIKAkFIaAoBJSEghBQEApSUkEIKAlFIaAgBJSEggBQEAoKUEEAKEhFBaAgABSAggBQEIoKUEEAKEgFBaAgEBWgggBQEIoKQFEgKkAFAaAgFBWggkBUAAoKQEEgKkJFBaAAFBWggkJUAAqKQAEhKkJFRaCAFBShAkJQAIqKQAEhKABFxaCAFBSBAmJQQAqKQAEhKAAHxaiAFBSBAmJQQAqKQAEhKgBFhKCAFBSAAmJQAAoKQAEpKAAFhKAAFBSAAkJQAAoKQAEpKAAFhKAIFBSBIlJQAAoIQFEoKAAFhKAAFBSBIlBQAIoIQFEoKAJFpaAIFBGBolBQAIoIQBEoIgJFIaAIFBGBolBABIoIQBEoIgJFIagIFBGBIlBEBIoCUBEoIgJFoIgIFAWhIlBEBIoCUBEoAkJFoIgIFAWhIlAEBIrAEREoAkJFoAgIFAEhIlAEBIpAEREoAkJFoAgIFAEjIlAEBIpAERAoAkJEoAgIFAEjIFAEhIhAERAoAEZAoAAIEAAiIFAAhIBAARAgAARAgAAIAAACIEAACAAAARAgAARAgAAIAAACIEAACAAAARAAAAQCAAAQAAACAAAACAAAABAAAAQCAAAQAAACIAAACAAAAAAAAAQAAAAQAAAAACAACAAAACAAAAAAAAAQAAAAQAAACAAAACAAAAAAAAAQAAAAQAAAAAAAACAAAAAAAAAAAAAAQAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'),N=9000,L=[];for(let i=0;i<N;i++)if(B.charCodeAt(i>>3)>>(i&7)&1){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*137.50776405*Math.PI/180;L.push([r*Math.sin(a),y,r*Math.cos(a)])}
+const pt=(la,lo)=>{la*=Math.PI/180;lo*=Math.PI/180;return[Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)]},P=[pt(38,-9),pt(41,29),pt(-23,-46),pt(6,3),pt(19,73),pt(40,-74),pt(35,139),pt(-34,18)],R=[[0,2],[0,5],[0,3],[1,4],[1,7],[0,1],[4,6]];
+const g=c.getContext('2d'),C=325,Q=262;let rot=.35,v=.006,drag=null;const T=.32,ct=Math.cos(T),st=Math.sin(T);
+const pr=([x,y,z],k=1)=>{const X=x*Math.cos(rot)+z*Math.sin(rot),Z=-x*Math.sin(rot)+z*Math.cos(rot);return[C+X*Q*k,C-(y*ct-Z*st)*Q*k,(y*st+Z*ct)*k]};
+const mix=(a,b,t)=>{const d=Math.acos(Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2])),s=Math.sin(d),p=Math.sin((1-t)*d)/s,q=Math.sin(t*d)/s;return[0,1,2].map(i=>a[i]*p+b[i]*q)};
+onpointerdown=e=>drag=e.clientX;onpointerup=()=>drag=null;onpointermove=e=>{if(drag!==null){v=(e.clientX-drag)*.006;rot+=v;drag=e.clientX}};
+live(t=>{if(drag===null){v+=(.006-v)*.04;rot+=v}g.clearRect(0,0,650,650);let h=g.createRadialGradient(C,C,Q*.9,C,C,Q*1.2);h.addColorStop(0,'#3d63ff00');h.addColorStop(.32,'#3d63ff66');h.addColorStop(.36,'#3d63ff33');h.addColorStop(1,'#3d63ff00');g.fillStyle=h;g.fillRect(0,0,650,650);
+h=g.createRadialGradient(C-90,C-110,30,C,C,Q);h.addColorStop(0,'#232833');h.addColorStop(.75,'#0d1017');h.addColorStop(1,'#142058');g.fillStyle=h;g.beginPath();g.arc(C,C,Q,0,7);g.fill();
+for(const p of L){const[x,y,z]=pr(p);if(z<.02)continue;const e=Math.max(0,(x-C)/Q*.6+(y-C)/Q*.35);g.fillStyle=`rgba(${235-e*190|0},${236-e*150|0},${240},${.25+z*.75})`;const s=1.3+z*1.7;g.fillRect(x-s/2,y-s/2,s,s)}
+R.forEach(([a,b],i)=>{const u=(t*.22+i*.27)%1.5;g.lineWidth=2;let o=null;for(let k=0;k<=36;k++){const s=k/36,q=pr(mix(P[a],P[b],s),1+.22*Math.sin(Math.PI*s));if(o&&q[2]>0&&s<u&&s>u-.55){g.strokeStyle=`rgba(255,122,48,${1-(u-s)/.55})`;g.beginPath();g.moveTo(o[0],o[1]);g.lineTo(q[0],q[1]);g.stroke()}o=q}});
+P.forEach((p,i)=>{const[x,y,z]=pr(p);if(z<.05)return;const u=(t*.6+i*.3)%1;g.strokeStyle=`rgba(255,150,90,${1-u})`;g.lineWidth=1.6;g.beginPath();g.arc(x,y,4+u*17,0,7);g.stroke();g.fillStyle='#ff7a30';g.beginPath();g.arc(x,y,4,0,7);g.fill()})},24)
+</script>

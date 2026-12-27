@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Split gate</title>
+<style>
+@font-face{font-family:'Hanken Grotesk';src:url(../fonts/hanken.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(../fonts/jetbrains.woff2) format('woff2');font-weight:100 800;font-display:swap}
+
+*{box-sizing:border-box;margin:0}body{height:100vh;display:grid;place-items:center;background:#efefec;font-family:'Hanken Grotesk',sans-serif;color:#111;overflow:hidden}
+.g{position:relative;width:352px;height:250px;cursor:pointer}.h{position:absolute;left:0;right:0;top:94px;height:62px;overflow:hidden;transition:transform .8s cubic-bezier(.7,0,.15,1);font-size:70px;font-weight:700;letter-spacing:-.065em;line-height:62px;text-align:center;white-space:nowrap}
+.a{clip-path:inset(0 0 50% 0)}.b{clip-path:inset(50% 0 0 0)}.on .a{transform:translateY(-84px)}.on .b{transform:translateY(84px)}
+.k{position:absolute;left:0;right:0;top:50%;height:176px;margin-top:-88px;background:#121212;color:#fff;border-radius:20px;padding:14px 16px;clip-path:inset(82px 50px round 10px);transition:clip-path .8s cubic-bezier(.7,0,.15,1);font-size:12px}
+.on .k{clip-path:inset(0 round 20px)}.m{display:flex;justify-content:space-between;color:#8d8d8d;padding-bottom:8px}
+.r{display:flex;align-items:baseline;gap:12px;border-top:1px solid #ffffff1c;padding:5px 0;opacity:0;transform:translateY(8px);transition:.4s}.on .r{opacity:1;transform:none;transition-delay:calc(.35s + var(--i)*.07s)}.r i{font:500 11px 'JetBrains Mono';color:#8d8d8d}.r b{font-size:14.5px;font-weight:500;flex:1}.r span{color:#8d8d8d}
+button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;width:100%;background:#fff;color:#111;border-radius:20px;padding:7px 14px;font-weight:600;font-size:12.5px;margin-top:5px;cursor:pointer}
+</style>
+<div class="g" id="g"><div class="h a">THURSDAY</div><div class="h b" aria-hidden="true">THURSDAY</div>
+<div class="k"><div class="m"><span>12 March</span><span>3 cut-offs</span></div>
+<div class="r" style="--i:0"><i>16:00</i><b>Fresh produce</b><span>6 slots</span></div><div class="r" style="--i:1"><i>19:30</i><b>Dry goods</b><span>Open</span></div><div class="r" style="--i:2"><i>22:00</i><b>Frozen</b><span>2 slots</span></div>
+<button id="b"><span>Book a delivery · €9</span><span>→</span></button></div></div>
+<script>
+const g=document.getElementById('g'),b=document.getElementById('b');let h;const go=()=>{g.classList.toggle('on');h=setTimeout(go,g.classList.contains('on')?4200:1300)};h=setTimeout(go,900);
+g.onclick=()=>{clearTimeout(h);g.classList.toggle('on')};b.onclick=e=>{e.stopPropagation();clearTimeout(h);b.firstChild.textContent='Booked for Thursday';b.lastChild.textContent='✓'}
+</script>

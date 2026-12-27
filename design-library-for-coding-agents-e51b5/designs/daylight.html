@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daylight</title>
+<style>
+@font-face{font-family:'Hanken Grotesk';src:url(../fonts/hanken.woff2) format('woff2');font-weight:100 900;font-display:swap}
+
+*{box-sizing:border-box;margin:0}body{min-height:100vh;font-family:'Hanken Grotesk',sans-serif;color:#fff;background:linear-gradient(160deg,#3f7cff,#1746d8 55%,#0c2a9a);overflow:hidden;position:relative}
+.bl{position:absolute;inset:-20%;pointer-events:none;background:repeating-linear-gradient(100deg,#fff0 0 60px,#bfe0ff55 90px 170px,#fff0 200px 260px);filter:blur(22px);animation:sw 14s ease-in-out infinite alternate}@keyframes sw{to{transform:translateX(90px) skewX(-5deg)}}
+nav{position:relative;display:flex;align-items:center;gap:28px;padding:22px 34px;font-size:14px;font-weight:500}nav b{font-size:18px;font-weight:700;letter-spacing:-.03em;margin-right:16px}nav button{margin-left:auto}button{font:600 14px 'Hanken Grotesk';border:0;cursor:pointer}.cta{background:#fff;color:#0c2a9a;border-radius:30px;padding:10px 18px}
+.h{position:relative;display:flex;justify-content:space-between;padding:20px 34px;gap:30px}h1{font-size:64px;font-weight:600;letter-spacing:-.05em;line-height:.99}h1 span{color:#b9d3ff}.h div{max-width:270px;font-size:15px;line-height:1.5;padding-top:6px}.h .cta{margin-top:14px;padding:12px 20px}
+.st{position:absolute;left:0;right:0;top:225px;height:640px;perspective:1700px}
+.sh{position:absolute;left:12%;top:20px;width:930px;background:#fdfdfb;color:#10183a;border-radius:20px;transform:rotateX(38deg) rotateZ(-15deg);box-shadow:-30px 60px 80px -20px #04134f99;overflow:hidden;padding:22px 26px 40px}
+.sh h2{font-size:21px;letter-spacing:-.03em;font-weight:600;display:flex;justify-content:space-between}.sh h2 em{font-style:normal;font-variant-numeric:tabular-nums}
+.r{display:grid;grid-template-columns:44px 1.7fr 1fr 1fr 130px 90px;align-items:center;gap:14px;border-top:1px solid #10183a17;padding:11px 8px;font-size:16px;margin:0 -8px;transition:background .5s}.r:first-of-type{margin-top:14px}.r.hit{background:#dfe9ff}.r i{width:40px;height:40px;border-radius:11px;background:var(--c)}.r span{color:#6b7192;font-size:14px}.r b{font-weight:600}.r .p{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.q{display:flex;align-items:center;justify-content:space-between;background:#eef1fa;border-radius:20px;padding:3px}.q button{width:32px;height:32px;border-radius:50%;background:#fff;color:#10183a;font-size:17px}.q u{text-decoration:none;font-weight:600;font-variant-numeric:tabular-nums}
+.bar{height:7px;border-radius:9px;background:#e6e9f3;overflow:hidden}.bar s{display:block;height:100%;border-radius:9px;background:#2458f0;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.lv{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.42;filter:blur(4px);animation:lv 7s ease-in-out infinite alternate;transform-origin:100% 100%}@keyframes lv{to{transform:rotate(2.5deg) translate(12px,6px)}}
+@media(max-width:760px){nav a{display:none}nav{padding:18px 20px}.h{flex-direction:column;padding:10px 20px;gap:12px}h1{font-size:44px}.st{top:360px}.sh{left:6%;width:640px;transform:rotateX(30deg) rotateZ(-12deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<div class="bl"></div><nav><b>Daylight</b><a>Orders</a><a>Stock</a><a>Depots</a><a>Pricing</a><button class="cta">Open an account</button></nav>
+<div class="h"><h1>One order sheet.<br><span>Every shelf counted.</span></h1><div>Change a quantity and the depot sees it. No phone call, no second list, no surprise on the van.<br><button class="cta">Try it with your list →</button></div></div>
+<div class="st"><div class="sh"><h2>Friday, depot north <em id="t"></em></h2><div id="l"></div><svg class="lv" viewBox="0 0 930 560" preserveAspectRatio="xMaxYMax slice"><g fill="#3558c4" id="g"></g></svg></div></div>
+<script>
+const D=[['Olive oil, 5 l','Tin, case of 4',38,12,60,'#a8b545'],['San Marzano, 2.5 kg','Tin, case of 6',21,24,140,'#ee4b2b'],['Carnaroli rice, 1 kg','Bag, case of 12',34,8,52,'#ecd9a8'],['Capers in salt','Jar, case of 6',27,4,30,'#4f8a5b'],['Cultured butter','Block, case of 20',62,10,44,'#ffd24a'],['Sea salt flakes','Tub, case of 8',29,6,75,'#c9d6e8'],['Anchovy fillets','Tin, case of 12',71,3,25,'#93a4bd']],$=i=>document.getElementById(i);
+$('l').innerHTML=D.map((d,i)=>`<div class="r"><i style="--c:${d[5]}"></i><b>${d[0]}</b><span>${d[1]}</span><div class="bar"><s></s></div><div class="q"><button aria-label="Less">−</button><u></u><button aria-label="More">+</button></div><div class="p"></div></div>`).join('');const R=[...document.querySelectorAll('.r')];
+const draw=()=>{R.forEach((r,i)=>{const d=D[i];r.querySelector('u').textContent=d[3];r.querySelector('s').style.width=(1-d[3]/d[4])*100+'%';r.querySelector('.p').textContent='€'+(d[2]*d[3]).toLocaleString('en')});$('t').textContent='€'+D.reduce((a,d)=>a+d[2]*d[3],0).toLocaleString('en')};
+const add=(i,n)=>{D[i][3]=Math.max(0,Math.min(D[i][4],D[i][3]+n));R[i].classList.add('hit');setTimeout(()=>R[i].classList.remove('hit'),500);draw()};R.forEach((r,i)=>{const b=r.querySelectorAll('button');b[0].onclick=()=>add(i,-1);b[1].onclick=()=>add(i,1)});
+let o='';for(const[x,y,a,s]of[[900,560,-115,1.5],[760,600,-80,1.25],[930,330,-160,1.2]]){o+=`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0-2 330-1 330 1 0 3z"/>`;for(let k=0;k<11;k++){const p=40+k*27,l=88-k*4;o+=`<path transform="translate(${p} 0) rotate(${k%2?48:-48})" d="M0 0Q${l*.4} -24 ${l} 0Q${l*.4} 24 0 0"/>`}o+='</g>'}$('g').innerHTML=o;draw();
+const S=[1,4,0,2,6,1,3];let k=0;setInterval(()=>add(S[k++%7],k%5==0?-3:2),1500)
+</script>

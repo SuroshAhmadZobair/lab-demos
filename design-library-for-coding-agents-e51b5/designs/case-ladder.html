@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case ladder</title>
+<style>
+@font-face{font-family:'Hanken Grotesk';src:url(../fonts/hanken.woff2) format('woff2');font-weight:100 900;font-display:swap}
+
+*{box-sizing:border-box;margin:0}body{height:100vh;display:grid;place-items:center;background:#efefec;font-family:'Hanken Grotesk',sans-serif;color:#131313;overflow:hidden;user-select:none}
+.w{width:320px;height:262px}.t{display:flex;justify-content:space-between;align-items:flex-end}.v{font-size:46px;font-weight:600;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}.v small{font-size:14px;letter-spacing:0;font-weight:500;color:#8a8a85;margin-left:4px}.q{text-align:right;font-size:13px;color:#8a8a85;line-height:1.35}.q b{color:#131313;font-size:15px}
+.b{display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:18px;touch-action:none;cursor:ew-resize}.b i{flex:1;border-radius:4px;background:#d5d5d0;transition:background .15s}.b i.on{background:#ff5a1f}.b i.e{background:#131313}
+.k{display:flex;font-size:11.5px;color:#9a9a95;margin-top:8px;font-variant-numeric:tabular-nums}.k span{transition:color .2s}.k .on{color:#131313;font-weight:600}
+</style>
+<div class="w"><div class="t"><div class="v"><span id="p"></span><small>a tin</small></div><div class="q"><b id="q"></b><br><span id="s"></span></div></div><div class="b" id="b"></div><div class="k" id="k"></div></div>
+<script>
+const TIERS=[[1,2.4],[6,2.15],[12,1.9],[24,1.62],[36,1.45]],N=48,$=i=>document.getElementById(i),pr=n=>TIERS.findLast(t=>n>=t[0])[1];
+for(let i=1;i<=N;i++){const e=document.createElement('i');e.style.height=(pr(i)-.75)/1.65*100+'%';$('b').append(e)}
+$('k').innerHTML=TIERS.map((t,i)=>`<span style="flex:${(TIERS[i+1]?.[0]??N+1)-t[0]}">${t[0]}${i==4?'+':''}</span>`).join('');let shown=2.4,n=1;
+function set(v){n=Math.max(1,Math.min(N,Math.round(v)));[...$('b').children].forEach((e,i)=>e.className=i+1==n?'e':i<n?'on':'');const t=TIERS.findLastIndex(t=>n>=t[0]);[...$('k').children].forEach((e,i)=>e.className=i==t?'on':'');$('q').textContent=n+(n>1?' cases':' case');const sv=Math.round((2.4-pr(n))*n*12);$('s').textContent=sv?'You save €'+sv:'List price'}
+const mv=e=>{const r=$('b').getBoundingClientRect();clearInterval(h);set((e.clientX-r.left)/r.width*N+.5)};$('b').onpointerdown=mv;$('b').onpointermove=e=>{if(e.buttons||e.pointerType=='mouse')mv(e)};
+const t0=performance.now();let h=setInterval(()=>set(24.5-23.5*Math.cos((performance.now()-t0)/2300)),60);setInterval(()=>{shown+=(pr(n)-shown)*.25;$('p').textContent='€'+shown.toFixed(2)},33);set(1)
+</script>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night dock</title>
+<style>
+@font-face{font-family:'Hanken Grotesk';src:url(../fonts/hanken.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(../fonts/jetbrains.woff2) format('woff2');font-weight:100 800;font-display:swap}
+
+*{box-sizing:border-box;margin:0}body{height:100vh;min-height:760px;font-family:'Hanken Grotesk',sans-serif;color:#eafff6;background:radial-gradient(130% 60% at 108% 34%,#19e08d 0,#0a8f77 24%,#075063 48%,#071d3a 72%,#050b1d);position:relative;overflow:hidden;padding:66px 24px 26px;display:flex;flex-direction:column;user-select:none;touch-action:none}
+.t{font-size:15px;font-weight:600}.t span{font-weight:400;opacity:.65;margin-left:6px}#d{margin-top:24px}#d svg{display:block;margin-bottom:26px}
+#r{position:absolute;right:0;top:80px;width:190px;height:470px;cursor:grab}
+.g{margin-top:4px;display:flex;justify-content:space-between;align-items:center}.g b{font-size:19px;font-weight:600;letter-spacing:-.02em;display:block}.g small{font-size:13.5px;opacity:.7}.s{width:56px;height:33px;border-radius:20px;background:#1fe59a;border:0;position:relative;cursor:pointer;transition:.3s}.s:after{content:'';position:absolute;width:27px;height:27px;border-radius:50%;background:#fff;top:3px;right:3px;transition:.3s}.s.f{background:#ffffff30}.s.f:after{right:26px}
+.w{display:flex;justify-content:space-between;margin:24px 0}.w button{all:unset;cursor:pointer;text-align:center;font-size:13px;font-weight:600;width:30px;opacity:.4}.w button:before{content:'';display:block;width:9px;height:9px;border-radius:9px;background:#fff;margin:0 auto 11px}.w .on{opacity:1}
+.c{margin-top:auto;border-radius:26px;background:#04102899;border:1px solid #ffffff1f;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}.c b{font-size:17px;font-weight:600}.c p{font-size:13.5px;opacity:.7;margin-top:3px}.c i{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#071d3a;font:600 15px 'JetBrains Mono'}
+</style>
+<div class="t">Next delivery<span>Friday 13 March</span></div><div id="d"></div><canvas id="r" width="380" height="940"></canvas>
+<div class="g"><div><b id="h"></b><small>Someone at the dock to sign</small></div><button class="s" id="q" aria-label="Signature on delivery"></button></div>
+<div class="w" id="w"></div><div class="c"><div><b>Bay 2, cold side</b><p id="p"></p></div><i id="v">14</i></div>
+<script>
+// Runs f(seconds) only while the piece is on screen.
+const live=(f,fps=30)=>{let on=0,last=0;const t=n=>{if(!on)return;if(n-last>1000/fps-3){last=n;f(n/1000)}requestAnimationFrame(t)};new IntersectionObserver(e=>{const v=e.at(-1).isIntersecting;if(v&&!on){on=1;requestAnimationFrame(t)}else if(!v)on=0}).observe(document.body)};
+// 5x7 dot digits, one string of rows per character.
+const DOT={0:'01110 10001 10001 10001 10001 10001 01110',1:'00100 01100 00100 00100 00100 00100 01110',2:'01110 10001 00001 00110 01000 10000 11111',3:'01110 10001 00001 00110 00001 10001 01110',4:'00010 00110 01010 10010 11111 00010 00010',5:'11111 10000 11110 00001 00001 10001 01110',6:'01110 10000 10000 11110 10001 10001 01110',7:'11111 00001 00010 00100 00100 01000 01000',8:'01110 10001 10001 01110 10001 10001 01110',9:'01110 10001 10001 01111 00001 00001 01110'};
+const dots=(s,g,r,fill,ghost)=>{let o='';[...String(s)].forEach((c,k)=>DOT[c].split(' ').forEach((row,y)=>[...row].forEach((v,x)=>{if(v=='1'||ghost)o+=`<circle cx="${(k*6+x+.5)*g}" cy="${(y+.5)*g}" r="${r}" fill="${v=='1'?fill:ghost}"/>`})));return `<svg width="${(String(s).length*6-1)*g}" height="${7*g}" aria-hidden="true">${o}</svg>`};
+const $=i=>document.getElementById(i),g=$('r').getContext('2d');let m=400,want=400,hold=0,last=-1,dr=null;
+[...'MTWTFSS'].forEach((c,i)=>{const b=document.createElement('button');b.textContent=c;b.className=i<5&&i!=2?'on':'';b.onclick=()=>b.classList.toggle('on');$('w').append(b)});$('q').onclick=()=>$('q').classList.toggle('f');
+$('r').onpointerdown=e=>{dr=e.clientY;$('r').setPointerCapture(e.pointerId)};$('r').onpointermove=e=>{if(dr!==null){want=Math.max(240,Math.min(660,want-(e.clientY-dr)*.7));dr=e.clientY;hold=performance.now()+4000}};$('r').onpointerup=()=>dr=null;
+live(t=>{if(performance.now()>hold)want=420+115*Math.sin(t*.45);m+=(want-m)*.14;const s=Math.round(m/5)*5;if(s!=last){last=s;const f=n=>String(n).padStart(2,'0');$('d').innerHTML=dots(f(s/60|0),20,8.4,'#fff','#ffffff14')+dots(f(s%60),20,8.4,'#fff','#ffffff14');$('h').textContent='Van leaves '+f((s-85)/60|0)+':'+f((s-85)%60);$('p').textContent=s<390?'Chilled first, 9 cages':s<450?'Mixed load, 11 cages':'Dry goods only, 6 cages'}
+g.clearRect(0,0,380,940);const X=560,Y=470,R=400;const l=g.createRadialGradient(X,Y,R*.6,X,Y,R);l.addColorStop(0,'#0bd48a');l.addColorStop(1,'#07b48066');g.fillStyle=l;g.beginPath();g.arc(X,Y,R,0,7);g.fill();g.textAlign='center';g.textBaseline='middle';
+for(let k=Math.floor((m-150)/5)*5;k<m+150;k+=5){const a=Math.PI+(m-k)*.0068*-1*-1,h=k%60==0,c=Math.cos(a),n=Math.sin(a);g.strokeStyle='#eafff6';g.globalAlpha=k%15?.45:1;g.lineWidth=2.4;g.beginPath();g.moveTo(X+(R-8)*c,Y+(R-8)*n);g.lineTo(X+(R-(h?44:k%15?22:32))*c,Y+(R-(h?44:k%15?22:32))*n);g.stroke();if(h){g.save();g.translate(X+(R-74)*c,Y+(R-74)*n);g.rotate(a-Math.PI);g.fillStyle='#fff';g.font='600 25px "JetBrains Mono"';g.fillText(String(k/60).padStart(2,'0'),0,0);g.restore()}}g.globalAlpha=1;g.fillStyle='#fff';g.fillRect(118,Y-2,90,4);g.beginPath();g.arc(118,Y,9,0,7);g.fill()},30)
+</script>

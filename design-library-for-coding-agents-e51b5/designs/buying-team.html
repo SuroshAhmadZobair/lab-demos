@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buying team</title>
+<style>
+@font-face{font-family:'Hanken Grotesk';src:url(../fonts/hanken.woff2) format('woff2');font-weight:100 900;font-display:swap}
+
+*{box-sizing:border-box;margin:0}body{height:100vh;display:grid;place-items:center;background:#efefec;font-family:'Hanken Grotesk',sans-serif;color:#141414;overflow:hidden;user-select:none}
+.w{position:relative;width:380px;height:280px;text-align:center;touch-action:none}h3{font-size:23px;font-weight:600;letter-spacing:-.035em;padding-top:12px}p{font-size:13.5px;color:#85857f;margin-top:3px;height:20px}
+.p{position:absolute;width:58px;height:58px;margin:-29px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;border:3px solid #fff;box-shadow:0 5px 12px #0002;cursor:grab;will-change:transform;left:0;top:0}.s{position:absolute;width:6px;height:6px;margin:-3px;border-radius:9px;background:#cfcfca;top:230px}
+</style>
+<div class="w" id="w"><h3>Approve the March order</h3><p id="t"></p></div>
+<script>
+// Runs f(seconds) only while the piece is on screen.
+const live=(f,fps=30)=>{let on=0,last=0;const t=n=>{if(!on)return;if(n-last>1000/fps-3){last=n;f(n/1000)}requestAnimationFrame(t)};new IntersectionObserver(e=>{const v=e.at(-1).isIntersecting;if(v&&!on){on=1;requestAnimationFrame(t)}else if(!v)on=0}).observe(document.body)};
+const w=document.getElementById('w'),T=document.getElementById('t'),D=[['Rosa','RO','#2f6bff','#fff'],['Imre','IM','#ff2f87','#fff'],['Ada','AD','#ffd60a','#141414'],['Joon','JO','#17171a','#fff'],['Tess','TE','#1fae54','#fff']],slot=[62,126,190,254,318];
+slot.forEach(x=>{const s=document.createElement('i');s.className='s';s.style.left=x+'px';w.append(s)});
+let on=[0,1];const P=D.map((d,i)=>{const e=document.createElement('div');e.className='p';e.textContent=d[1];e.style.background=d[2];e.style.color=d[3];w.append(e);const p={e,x:slot[i],y:230,vx:0,vy:0};e.onpointerdown=ev=>{e.setPointerCapture(ev.pointerId);p.d=[ev.clientX,ev.clientY,p.x,p.y];p.m=0;stop()};e.onpointermove=ev=>{if(p.d){const k=w.getBoundingClientRect().width/380;p.x=p.d[2]+(ev.clientX-p.d[0])/k;p.y=p.d[3]+(ev.clientY-p.d[1])/k;p.m+=1}};e.onpointerup=()=>{const add=p.m>3?p.y<190:!on.includes(i);p.d=null;on=on.filter(k=>k!=i);if(add)on.push(i);say()};return p});
+const say=()=>{const n=on.map(i=>D[i][0]);T.textContent=!n.length?'Nobody yet':n.length<3?n.join(' and '):n.length<4?n[0]+', '+n[1]+' and '+n[2]:n.slice(0,2).join(', ')+' and '+(n.length-2)+' more'};say();
+const S=[[0,1,2],[0,1,2,3],[1,2,3],[1,2,3,4],[4,0],[0,1]];let s=0,h=setInterval(()=>{on=[...S[s++%6]];say()},1600);const stop=()=>clearInterval(h);
+live(()=>P.forEach((p,i)=>{const k=on.indexOf(i),tx=k<0?slot[i]:190+(k-(on.length-1)/2)*44,ty=k<0?230:132;if(!p.d){p.vx=(p.vx+(tx-p.x)*.13)*.7;p.vy=(p.vy+(ty-p.y)*.13)*.7;p.x+=p.vx;p.y+=p.vy}p.e.style.zIndex=p.d?9:k<0?0:k+1;p.e.style.transform=`translate(${p.x}px,${p.y}px) scale(${k<0&&!p.d?.8:1.08})`}),60)
+</script>

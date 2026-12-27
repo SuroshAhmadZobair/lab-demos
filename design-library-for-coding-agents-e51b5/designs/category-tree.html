@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Category tree</title>
+<style>
+@font-face{font-family:'Hanken Grotesk';src:url(../fonts/hanken.woff2) format('woff2');font-weight:100 900;font-display:swap}
+
+*{box-sizing:border-box;margin:0}body{height:100vh;display:grid;place-items:center;background:#efefec;font-family:'Hanken Grotesk',sans-serif;color:#222;overflow:hidden;font-size:15px}
+ul{list-style:none;padding:0;width:236px}.f>ul{display:grid;grid-template-rows:1fr;transition:.4s cubic-bezier(.2,.8,.2,1);padding-left:24px;position:relative}.f>ul>div{overflow:hidden}.f.x>ul{grid-template-rows:0fr;opacity:0}
+.i{display:flex;align-items:center;gap:9px;height:32px;padding:0 11px;border-radius:9px;cursor:pointer;transition:background .2s,box-shadow .2s;width:100%;border:0;background:none;font:inherit;color:#6a6a66;text-align:left}.i.f0{color:#151515;font-weight:600;padding-left:0}
+.i.on{background:#fff;color:#111;font-weight:600;box-shadow:0 2px 8px #0000000f}.i em{margin-left:auto;font-style:normal;font-size:12.5px;color:#a5a5a0;font-variant-numeric:tabular-nums;font-weight:400}
+.d{width:7px;height:7px;border-radius:9px;background:var(--c)}.v{width:14px;color:#aaa;transition:transform .3s;font-size:11px}.x .v{transform:rotate(-90deg)}
+svg.l{position:absolute;left:5px;top:0;width:24px;height:100%;overflow:visible;pointer-events:none}svg.l path{fill:none;stroke:#2f6bff;stroke-width:1.6;transition:d .35s cubic-bezier(.2,.8,.2,1)}svg.l line{stroke:#d8d8d3}
+</style>
+<ul id="t"></ul>
+<script>
+const D=[['Pantry',[['Olive oil',24,'#7ba428'],['Tinned tomato',18,'#e5341d'],['Pasta',42,'#ffb400'],['Beans',31,'#a0522d']]],['Chilled',[['Butter',9,'#ffd45e'],['Hard cheese',27,'#ff8a1f'],['Yoghurt',12,'#5aa9ff']]]],t=document.getElementById('t');
+D.forEach(([n,c],k)=>{const f=document.createElement('li');f.className='f'+(k?' x':'');f.innerHTML=`<button class="i f0"><span class="v">▾</span>${n}<em>${c.length}</em></button><ul><div>${c.map(x=>`<li><button class="i" style="--c:${x[2]}"><span class="d"></span>${x[0]}<em>${x[1]}</em></button></li>`).join('')}</div><svg class="l"><line x1="1" x2="1" y1="0" y2="${c.length*32-10}"/><path/></svg></ul>`;t.append(f);f.firstChild.onclick=()=>{stop();fold(k)}});
+const F=[...t.children],L=F.map(f=>[...f.querySelectorAll(':scope ul button')]);const fold=k=>F.forEach((f,i)=>f.classList.toggle('x',i!=k?true:!f.classList.contains('x')&&i==k));
+function pick(k,i){L.flat().forEach(b=>b.classList.remove('on'));L[k][i].classList.add('on');F[k].querySelector('path').setAttribute('d',`M1 0V${i*32+8}Q1 ${i*32+16} 9 ${i*32+16}H14`);F.forEach((f,j)=>{f.classList.toggle('x',j!=k);if(j!=k)f.querySelector('path').setAttribute('d','M1 0')})}
+L.forEach((l,k)=>l.forEach((b,i)=>b.onclick=()=>{stop();pick(k,i)}));let s=0;const S=[[0,0],[0,1],[0,2],[1,0],[1,1],[0,3]];pick(0,1);let h=setInterval(()=>pick(...S[s++%6]),1700);const stop=()=>clearInterval(h)
+</script>
