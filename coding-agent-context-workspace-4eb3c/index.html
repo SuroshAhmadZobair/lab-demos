@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quick order · Context terminal</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./outputs/plain.js"></script>
+  <script defer src="./outputs/session.js"></script>
+  <script defer src="./outputs/context.js"></script>
+  <script defer src="./runtime/pyodide.asm.js"></script>
+  <script defer src="./runtime/pyodide.js"></script>
+  <script defer src="./runtime/offline-data.js"></script>
+  <script defer src="./runtime/project.js"></script>
+  <script defer src="./terminal.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">❯_</span> Context terminal</div>
+      <span class="top-separator">/</span><span class="repo-name">quick-order</span>
+      <span class="runtime"><i></i><span id="runtime-text">Starting Python…</span></span>
+    </div>
+  </header>
+  <main>
+    <div class="workspace-header">
+      <div>
+        <div class="eyebrow"><span aria-hidden="true">⌘</span> WORKSPACE <span aria-hidden="true">/</span> WHOLESALE</div>
+        <h1>Quick order</h1>
+      </div>
+      <button id="restart" class="button secondary" disabled><span aria-hidden="true">↻</span> Reset workspace</button>
+    </div>
+    <div class="workspace-grid">
+      <section class="panel terminal" aria-labelledby="terminal-heading">
+        <div class="panel-heading">
+          <h2 id="terminal-heading"><span class="terminal-mark" aria-hidden="true">›_</span> Terminal</h2>
+          <span class="version">tenx <span id="version"></span></span>
+        </div>
+        <div class="command-buttons">
+          <button type="button" class="button command" id="context" disabled>Agent context</button>
+          <button type="button" class="button command" id="validate" disabled>Run validation</button>
+          <button class="button command" id="packet" disabled>Full packet ↗</button>
+        </div>
+        <div class="terminal-body" id="terminal-output" tabindex="0" role="log" aria-label="Command output">
+          <p class="muted">Loading the local workspace…</p>
+        </div>
+        <form class="terminal-input" id="command-form">
+          <label for="command" aria-label="tenx command"><span aria-hidden="true">❯</span></label>
+          <input id="command" autocomplete="off" spellcheck="false" placeholder="type a tenx command" disabled>
+          <button type="submit" class="enter" aria-label="Run command" disabled>↵</button>
+        </form>
+      </section>
+      <section class="panel record" aria-labelledby="record-heading">
+        <div class="panel-heading">
+          <h2 id="record-heading"><span class="record-mark" aria-hidden="true">▤</span> Project record</h2>
+          <button id="import" class="button command" disabled>Import .md</button>
+          <input id="upload" type="file" accept=".md,.markdown,text/markdown" multiple hidden>
+        </div>
+        <div class="record-body">
+          <div class="files" aria-label="Project files">
+          </div>
+          <div class="record-details">
+            <div class="status-grid">
+              <div><span class="field-label">Authored</span><strong id="authored">—</strong></div>
+              <span class="status-arrow" aria-hidden="true">→</span>
+              <div><span class="field-label">Derived</span><strong id="derived">—</strong></div>
+              <span class="drift-state" id="drift-state"></span>
+            </div>
+            <div class="tickets" id="tickets"></div>
+            <div class="record-action">
+              <button id="edit" class="button" disabled>Edit spec &amp; tickets</button>
+              <button type="button" class="button align" id="align" disabled>Align authored status <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <section class="comparison" aria-labelledby="comparison-heading">
+      <div class="session-bar">
+        <div><h2>Codex session <span>SPC-001-T2</span></h2>
+        <p id="run-state">Check units and cost before adding stock.</p></div>
+        <div class="actions">
+          <button class="button" id="session" disabled>Session &amp; diff</button>
+          <button class="button primary" id="verify" disabled>▷ Run checks</button>
+        </div>
+      </div>
+      <div class="comparison-heading">
+        <h2 id="comparison-heading">Agent outputs</h2>
+        <p>Build a quick-order form for wholesale buyers to add products by SKU and quantity.</p>
+      </div>
+      <div class="output-grid">
+        <article class="output-card plain">
+          <div class="output-label"><span class="output-icon" aria-hidden="true">○</span> Without context</div>
+          <div id="plain-order" class="order"></div>
+        </article>
+        <article class="output-card contextual">
+          <div class="output-label"><span class="output-icon" aria-hidden="true">✦</span> With context <span class="spec-ref">SPC-001</span></div>
+          <div id="context-order" class="order"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <dialog id="modal">
+    <header class="panel-heading"><h2 id="modal-title"></h2><button class="button" id="close" aria-label="Close">✕</button></header>
+    <div id="modal-body"></div>
+    <div id="notice" role="status"></div>
+    <footer class="actions" id="modal-actions"></footer>
+  </dialog>
+</body>
+</html>
